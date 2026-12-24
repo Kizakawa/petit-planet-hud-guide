@@ -1,0 +1,412 @@
+# PEP HUD — Copyright (c) 2026 LongLeo (https://github.com/LongLeo287/PEP-HUD)
+# SPDX-License-Identifier: AGPL-3.0-or-later
+"""Controller coordinating the floating Guide Overlay state machine and hotkeys."""
+
+from __future__ import annotations
+
+import argparse
+import queue
+import sys
+import tkinter as tk
+from typing import Any, Sequence
+
+from .crop_tree_engine import CropTreeGuideEngine
+from .flower_engine import FlowerBreedingEngine
+from .hotkeys import GlobalHotkeyManager
+from .models import GridScanResult, OcrMatchResult
+from .recipe_engine import RecipeLookupEngine
+from .repository import GuideRepository, get_default_repository
+from .scanner import FlowerGridVisionScanner, TooltipOcrScanner
+from .views.crop_tree_view import CropTreeGuideView
+from .views.flower_view import FlowerGuideView
+from .views.pin_card import PinCardWindow
+from .views.recipe_view import RecipeGuideView
+from .views.scan_reticle import ScanReticleWindow
+from .views.window import (
+    GuidePalette,
+    IconLoader,
+    apply_overlay_window_styles,
+    compute_drawer_geometry,
+    make_draggable,
+    resolve_guide_palette,
+)
+
+
+class GuideOverlayController:
+    """Manages Hidden ↔ InteractiveDrawer ↔ ClickThroughPin ↔ ScanReticle transitions."""
+
+    def __init__(
+        self,
+        master: tk.Misc,
+        *,
+        theme: str = "dark",
+        enable_hotkeys: bool = True,
+        repo: GuideRepository | None = None,
+    ) -> None:
+        self.master = master
+        self.theme = str(theme or "dark")
+        self.palette: GuidePalette = resolve_guide_palette(self.theme)
+        self.repo = repo or get_default_repository()
+
+        self.flower_engine = FlowerBreedingEngine(self.repo)
+        self.recipe_engine = RecipeLookupEngine(self.repo)
+        self.crop_engine = CropTreeGuideEngine(self.repo)
+        self.ocr_scanner = TooltipOcrScanner(self.repo, self.recipe_engine, self.flower_engine, self.crop_engine)
+        self.grid_scanner = FlowerGridVisionScanner(self.repo)
+
+        self._state = "hidden"  # "hidden" | "drawer" | "pin" | "reticle"
+        self._active_tab = "flowers"
+        self._last_pin_payload: dict[str, Any] | None = None
+        self._ui_queue: queue.Queue[Any] = queue.Queue()
+        self._pump_job: str | None = None
+        self._destroyed = False
+
+        # Drawer window
+        self.window = tk.Toplevel(master)
+        self.window.withdraw()
+        self.window.overrideredirect(True)
+        self.window.attributes("-topmost", True)
+        self.icons = IconLoader(self.window, max_entries=240)
+        self._build_drawer()
+
+        # Auxiliary windows
+        self.pin_card = PinCardWindow(master, theme=self.theme)
+        self.reticle = ScanReticleWindow(
+            master,
+            on_capture=self._on_grid_capture_done,
+            on_cancel=self.show_drawer,
+            species_options=self.flower_engine.list_species(),
+            theme=self.theme,
+        )
+
+        # Global hotkeys
+        self.hotkeys: GlobalHotkeyManager | None = None
+        if enable_hotkeys:
+            self.hotkeys = GlobalHotkeyManager(
+                on_toggle_drawer=self.toggle_drawer,
+                on_toggle_pin=self.toggle_pin,
+                on_trigger_scan=self.trigger_quick_scan,
+                dispatch=lambda fn: self._ui_queue.put(fn),
+            )
+            self.hotkeys.start()
+        self._schedule_pump()
+
+    @property
+    def state(self) -> str:
+        return self._state
+
+    @property
+    def visible(self) -> bool:
+        return self._state in ("drawer", "pin", "reticle")
+
+    def _build_drawer(self) -> None:
+        p = self.palette
+        self._outer = tk.Frame(
+            self.window, bg=p.window_bg, highlightbackground=p.accent, highlightthickness=1, bd=0
+        )
+        self._outer.pack(fill="both", expand=True)
+
+        # Titlebar
+        self._titlebar = tk.Frame(self._outer, bg=p.header_bg, padx=10, pady=6)
+        self._titlebar.pack(fill="x")
+        make_draggable(self._titlebar, self.window)
+
+        self._title_lbl = tk.Label(
+            self._titlebar,
+            text="🌸 PEP-HUD Sổ Tay",
+            bg=p.header_bg,
+            fg=p.accent,
+            font=(p.font_family, 9, "bold"),
+        )
+        self._title_lbl.pack(side="left")
+        make_draggable(self._title_lbl, self.window)
+
+        tk.Button(
+            self._titlebar, text="✕", command=self.hide, bg=p.header_bg, fg=p.muted,
+            bd=0, padx=5, font=(p.font_family, 9, "bold"), cursor="hand2",
+        ).pack(side="right")
+        tk.Button(
+            self._titlebar, text="📌", command=self.toggle_pin, bg=p.header_bg, fg=p.fg,
+            bd=0, padx=5, font=(p.font_family, 9), cursor="hand2",
+        ).pack(side="right")
+        tk.Button(
+            self._titlebar, text="📷", command=self.trigger_quick_scan, bg=p.header_bg, fg=p.fg,
+            bd=0, padx=5, font=(p.font_family, 9), cursor="hand2",
+        ).pack(side="right")
+
+        # Tabs
+        self._tab_bar = tk.Frame(self._outer, bg=p.header_bg, padx=8, pady=(0 if False else 3))
+        self._tab_bar.pack(fill="x")
+        self._tab_btns: dict[str, tk.Button] = {}
+        for key, label in (("flowers", "🌸 Hoa"), ("recipes", "🍳 Món Ăn"), ("crops", "🌱 Cây & Quả")):
+            b = tk.Button(
+                self._tab_bar,
+                text=label,
+                command=lambda k=key: self.switch_tab(k),
+                bd=0,
+                padx=12,
+                pady=4,
+                font=(p.font_family, 8, "bold"),
+                cursor="hand2",
+            )
+            b.pack(side="left", padx=(0, 4))
+            self._tab_btns[key] = b
+
+        self._tab_host = tk.Frame(self._outer, bg=p.window_bg)
+        self._tab_host.pack(fill="both", expand=True)
+
+        self.flower_view = FlowerGuideView(
+            self._tab_host,
+            self.flower_engine,
+            self.icons,
+            p,
+            on_pin_payload=self.pin_payload,
+            on_request_grid_scan=self.start_grid_scan,
+            on_request_ocr_scan=self.run_ocr_scan,
+        )
+        self.recipe_view = RecipeGuideView(
+            self._tab_host,
+            self.recipe_engine,
+            self.icons,
+            p,
+            on_pin_payload=self.pin_payload,
+            on_request_ocr_scan=self.run_ocr_scan,
+        )
+        self.crop_view = CropTreeGuideView(
+            self._tab_host,
+            self.crop_engine,
+            self.icons,
+            p,
+            on_pin_payload=self.pin_payload,
+        )
+        self._views = {
+            "flowers": self.flower_view,
+            "recipes": self.recipe_view,
+            "crops": self.crop_view,
+        }
+
+        self._status_var = tk.StringVar(value="100% chỉ đọc · Alt+G ẩn/hiện · Alt+P ghim · Alt+S quét")
+        self._status_lbl = tk.Label(
+            self._outer,
+            textvariable=self._status_var,
+            bg=p.header_bg,
+            fg=p.muted,
+            font=(p.font_family, 7),
+            anchor="w",
+            padx=8,
+            pady=3,
+        )
+        self._status_lbl.pack(fill="x", side="bottom")
+
+        self.window.bind("<Escape>", lambda _e: self.hide())
+        self.switch_tab("flowers")
+
+    def _schedule_pump(self) -> None:
+        if self._destroyed:
+            return
+        try:
+            while True:
+                fn = self._ui_queue.get_nowait()
+                fn()
+        except queue.Empty:
+            pass
+        try:
+            self._pump_job = self.master.after(120, self._schedule_pump)
+        except tk.TclError:
+            self._pump_job = None
+
+    def switch_tab(self, key: str) -> None:
+        if key not in self._views:
+            return
+        self._active_tab = key
+        p = self.palette
+        for k, view in self._views.items():
+            if k == key:
+                view.pack(fill="both", expand=True)
+            else:
+                view.pack_forget()
+            self._tab_btns[k].configure(
+                bg=p.accent if k == key else p.surface_alt,
+                fg=p.accent_fg if k == key else p.fg,
+            )
+
+    def show_drawer(self) -> None:
+        if self._destroyed:
+            return
+        self.pin_card.hide()
+        self.reticle.hide()
+        w, h, x, y = compute_drawer_geometry()
+        self.window.geometry(f"{w}x{h}+{x}+{y}")
+        self.window.deiconify()
+        self.window.lift()
+        apply_overlay_window_styles(self.window, click_through=False, no_activate=False, tool_window=True)
+        self._state = "drawer"
+
+    def hide(self) -> None:
+        if self._destroyed:
+            return
+        self.window.withdraw()
+        self.pin_card.hide()
+        self.reticle.hide()
+        self._state = "hidden"
+
+    def toggle_drawer(self) -> None:
+        if self._state == "drawer":
+            self.hide()
+        else:
+            self.show_drawer()
+
+    def _current_pin_payload(self) -> dict[str, Any]:
+        if self._active_tab == "recipes":
+            return self.recipe_view.get_pin_payload()
+        if self._active_tab == "crops":
+            return self.crop_view.get_pin_payload()
+        return self.flower_view.get_pin_payload()
+
+    def pin_payload(self, payload: dict[str, Any]) -> None:
+        if self._destroyed:
+            return
+        self._last_pin_payload = payload
+        self.window.withdraw()
+        self.reticle.hide()
+        self.pin_card.show(payload)
+        self._state = "pin"
+
+    def toggle_pin(self) -> None:
+        if self._state == "pin":
+            self.show_drawer()
+        else:
+            payload = self._current_pin_payload()
+            self.pin_payload(payload)
+
+    def start_grid_scan(self, species_key: str | None = None, rows: int = 3, cols: int = 3) -> None:
+        if self._destroyed:
+            return
+        self.window.withdraw()
+        self.pin_card.hide()
+        self.reticle.show(species_key=species_key or self.flower_view._species_key, rows=rows, cols=cols)
+        self._state = "reticle"
+
+    def _on_grid_capture_done(self, bbox: tuple[int, int, int, int], species_key: str, rows: int, cols: int) -> None:
+        try:
+            result: GridScanResult = self.grid_scanner.scan_grid_bbox(bbox, species_key, rows=rows, cols=cols)
+            self.flower_view.apply_scan_result(result)
+            self.switch_tab("flowers")
+            self._status_var.set("✓ Đã quét luống hoa & dự báo hoa mọc (bấm ô viền vàng nếu cần chỉnh).")
+        except Exception as exc:
+            self._status_var.set(f"⚠ Không thể quét màn hình: {exc}")
+        self.show_drawer()
+
+    def run_ocr_scan(self) -> None:
+        """One-shot OCR scan of the active game screen to jump to matching recipe/flower/crop."""
+        was_drawer = self._state == "drawer"
+        if was_drawer:
+            self.window.withdraw()
+            self.window.update()
+        try:
+            match: OcrMatchResult | None = self.ocr_scanner.scan_screen(bbox=None)
+            if match is None:
+                self._status_var.set("ℹ Chưa nhận diện được tên món/hoa/cây rõ ràng trên màn hình.")
+            elif match.domain == "recipe":
+                self.recipe_view.select_recipe_from_external(int(match.item_id))
+                self.switch_tab("recipes")
+                self._status_var.set(f"✓ OCR khớp món: {match.name_vi} ({int(match.confidence*100)}%)")
+            elif match.domain == "flower":
+                self.flower_view.select_flower_from_external(int(match.item_id))
+                self.switch_tab("flowers")
+                self._status_var.set(f"✓ OCR khớp hoa: {match.name_vi} ({int(match.confidence*100)}%)")
+            elif match.domain == "crop":
+                self.crop_view.select_crop_from_external(str(match.item_id))
+                self.switch_tab("crops")
+                self._status_var.set(f"✓ OCR khớp cây: {match.name_vi} ({int(match.confidence*100)}%)")
+        except Exception as exc:
+            self._status_var.set(f"⚠ Lỗi quét OCR: {exc}")
+        self.show_drawer()
+
+    def trigger_quick_scan(self) -> None:
+        if self._active_tab == "flowers":
+            self.start_grid_scan(self.flower_view._species_key, self.flower_view._grid_size, self.flower_view._grid_size)
+        else:
+            self.run_ocr_scan()
+
+    def set_theme(self, theme: str) -> None:
+        self.theme = str(theme or "dark")
+        p = resolve_guide_palette(self.theme)
+        self.palette = p
+        self._outer.configure(bg=p.window_bg, highlightbackground=p.accent)
+        self._titlebar.configure(bg=p.header_bg)
+        self._title_lbl.configure(bg=p.header_bg, fg=p.accent)
+        self._tab_bar.configure(bg=p.header_bg)
+        self._tab_host.configure(bg=p.window_bg)
+        self._status_lbl.configure(bg=p.header_bg, fg=p.muted)
+        self.flower_view.apply_theme(p)
+        self.recipe_view.apply_theme(p)
+        self.crop_view.apply_theme(p)
+        self.pin_card.set_theme(self.theme)
+        self.switch_tab(self._active_tab)
+
+    def destroy(self) -> None:
+        if self._destroyed:
+            return
+        self._destroyed = True
+        if self._pump_job is not None:
+            try:
+                self.master.after_cancel(self._pump_job)
+            except tk.TclError:
+                pass
+            self._pump_job = None
+        if self.hotkeys is not None:
+            self.hotkeys.stop()
+            self.hotkeys = None
+        self.icons.clear()
+        for win in (self.pin_card, self.reticle):
+            win.destroy()
+        try:
+            self.window.destroy()
+        except tk.TclError:
+            pass
+
+
+def build_parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(
+        prog="pep-hud-guide",
+        description="PEP-HUD Read-Only Floating Guide Overlay (Flowers, Recipes, Special Crops & Screen Scan)",
+    )
+    parser.add_argument("--theme", choices=("dark", "light"), default="dark", help="overlay color theme")
+    parser.add_argument("--tab", choices=("flowers", "recipes", "crops"), default="flowers", help="initial tab")
+    parser.add_argument("--smoke-seconds", type=float, default=0.0, help="auto-exit after N seconds (for tests)")
+    parser.add_argument("--no-hotkeys", action="store_true", help="disable global Alt+G/P/S hotkeys")
+    return parser
+
+
+def main(argv: Sequence[str] | None = None) -> int:
+    args = build_parser().parse_args(list(sys.argv[1:] if argv is None else argv))
+    root = tk.Tk()
+    root.withdraw()
+    ctrl = GuideOverlayController(root, theme=args.theme, enable_hotkeys=not args.no_hotkeys)
+    ctrl.switch_tab(args.tab)
+    ctrl.show_drawer()
+
+    if args.smoke_seconds > 0:
+        ms = max(200, int(args.smoke_seconds * 1000))
+        # Cycle through tabs and pin card to smoke-check all views before exiting.
+        root.after(max(100, ms // 4), lambda: ctrl.switch_tab("recipes"))
+        root.after(max(150, ms // 2), lambda: ctrl.switch_tab("crops"))
+        root.after(max(200, (ms * 3) // 4), lambda: ctrl.toggle_pin())
+        root.after(ms, lambda: (ctrl.destroy(), root.quit()))
+    try:
+        root.mainloop()
+    finally:
+        ctrl.destroy()
+        try:
+            root.destroy()
+        except tk.TclError:
+            pass
+    return 0
+
+
+__all__ = ["GuideOverlayController", "build_parser", "main"]
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

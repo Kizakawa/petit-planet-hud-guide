@@ -1,0 +1,246 @@
+{
+  "version": "1.0.0",
+  "updated_at": "2026-12-24",
+  "flower_breeding_mechanics": {
+    "source_note": "Tổng hợp thực nghiệm cộng đồng (24/12/2026, 566 cây con tưới đủ nước)",
+    "per_neighbor_rates_full_water": {
+      "new_color": 0.0213,
+      "clone_parent": 0.0528,
+      "no_spawn": 0.9259
+    },
+    "water_multiplier_by_friends": {
+      "0": 0.35,
+      "1": 0.55,
+      "2": 0.72,
+      "3": 0.86,
+      "4": 1.0
+    },
+    "daily_reset_hour": 6,
+    "rules_vi": [
+      "Chỉ hoa CÙNG LOÀI đặt cạnh nhau mới có thể lai tạo ra màu mới.",
+      "Tưới nước mỗi ngày (hoặc trời mưa/tuyết) để kích hoạt xét mọc hoa con lúc 06:00.",
+      "Mời thêm bạn bè tưới giúp (tối đa 4/4 lượt) giúp tăng mạnh tỷ lệ ra màu mới và nhân bản.",
+      "Hoa con ưu tiên mọc vào 4 ô trống ngang/dọc trước; chỉ dùng 4 ô chéo khi cả 4 ô ngang/dọc đã kín.",
+      "Nên cách ly từng cụm lai 2 ô trống để tránh lẫn phấn / lai tạp màu phụ ngoài ý muốn.",
+      "Hái nhiều lần có thể khiến cây hoa hiếm suy giảm — nên giữ lại vài cây bố mẹ làm giống."
+    ],
+    "layouts": {
+      "checkerboard_2x2": {
+        "title_vi": "Lưới 2×2 so le (tối ưu số cặp)",
+        "description_vi": "Đặt xen kẽ [A, B / B, A] giữa vùng đất trống để mỗi cây ghép tối đa cặp và có nhiều ô trống mọc hoa con."
+      },
+      "isolated_pairs": {
+        "title_vi": "Tách cặp đôi (chống lai tạp màu)",
+        "description_vi": "Dùng khi A+A hoặc B+B tự lai ra màu phụ không mong muốn. Đặt 1 cặp A–B kề nhau, giữ khoảng cách với cặp khác."
+      },
+      "self_cross_2x2": {
+        "title_vi": "Tự lai 2×2 (A + A)",
+        "description_vi": "Đặt các cây cùng màu kề nhau trong khung 2×2 có vòng đất trống bên ngoài để vừa tự lai màu hiếm vừa chừa đủ ô mọc."
+      }
+    }
+  },
+  "crop_mutation_tiers": [
+    {
+      "tier": 0,
+      "code": "stunted",
+      "label_vi": "Nhỏ Còm",
+      "color": "#a0958a",
+      "unlock_level": 1,
+      "summary_vi": "Xảy ra khi cây thiếu nước kéo dài hoặc bị sâu bệnh.",
+      "how_to_vi": "Tránh để khô đất; tưới nước đủ mỗi ngày và đặt bù nhìn bảo vệ luống cây."
+    },
+    {
+      "tier": 1,
+      "code": "normal",
+      "label_vi": "Thường",
+      "color": "#8cb87e",
+      "unlock_level": 1,
+      "summary_vi": "Nông sản cơ bản thu hoạch từ hạt giống chuẩn.",
+      "how_to_vi": "Trồng bình thường, tưới đủ nước mỗi ngày."
+    },
+    {
+      "tier": 2,
+      "code": "lush",
+      "label_vi": "Tươi Tốt (Phong Thạc)",
+      "color": "#9b72cf",
+      "unlock_level": 1,
+      "summary_vi": "Biến dị phẩm Tím do trồng dày cùng loài.",
+      "how_to_vi": "Trồng liền khối 2×3 hoặc 3×3 CÙNG MỘT LOÀI cây, tưới nước đều đặn mỗi ngày."
+    },
+    {
+      "tier": 2,
+      "code": "odd",
+      "label_vi": "Kỳ Dị (Dị Hình)",
+      "color": "#b06cc8",
+      "unlock_level": 1,
+      "summary_vi": "Biến dị phẩm Tím do lai chéo khác loài cạnh nhau.",
+      "how_to_vi": "Trồng xen kẽ bàn cờ 3×3 các loài cây KHÁC NHAU tiếp giáp nhau, tưới nước đều mỗi ngày."
+    },
+    {
+      "tier": 3,
+      "code": "dream_king",
+      "label_vi": "Vua Mộng Ảo (Quả Vương)",
+      "color": "#e8b84b",
+      "unlock_level": 6,
+      "summary_vi": "Quả Vương phẩm Vàng, cần cấp Trồng Trọt Lv.6.",
+      "how_to_vi": "Đặt 1 cây Tươi Tốt + 1 cây Kỳ Dị cạnh 2 cây Thường CÙNG LOÀI trong cụm 2×2 (hoặc 2×3 cánh đôi). Không bón phân tăng tốc lên cây mẹ!"
+    },
+    {
+      "tier": 4,
+      "code": "chromatic_king",
+      "label_vi": "Vua Hoán Thải (Cầu Vồng / Đổi Màu)",
+      "color": "#f48fb1",
+      "unlock_level": 12,
+      "summary_vi": "Biến thể hiếm nhất của Quả Vương, cần cấp Trồng Trọt Lv.12.",
+      "how_to_vi": "Xếp 2, 4 hoặc 6 cây/hoa cùng hệ màu trong 8 ô bao quanh cây mục tiêu. Cơ chế bảo hiểm: 4 lần ra Vua Mộng Ảo thường liên tiếp → lần 5 chắc chắn ra Hoán Thải."
+    }
+  ],
+  "crop_pity_rule": {
+    "normal_kings_before_guarantee": 4,
+    "note_vi": "Chỉ tính những lần kết thành Quả Vương thành công. Lần thứ 5 (sau 4 lần Vua Mộng Ảo thường) chắc chắn ra Vua Hoán Thải; màu cụ thể phụ thuộc trọng số cây/hoa quanh 8 ô."
+  },
+  "crop_pitfalls_vi": [
+    "KHÔNG bón phân tăng tốc (Speed Fertilizer) lên cây mẹ Tươi Tốt / Kỳ Dị khi đang dùng làm cây kích đột biến.",
+    "Nên trồng sẵn Tươi Tốt và Kỳ Dị ở luống riêng, khi chín mới dùng xẻng chuyển vào cụm 2×2 / 2×3 kích Quả Vương.",
+    "Thiếu nước dù 1 ngày sẽ làm chậm chu kỳ đột biến và dễ sinh cây Nhỏ Còm."
+  ],
+  "crop_formations": [
+    {
+      "id": "lush_2x3",
+      "name_vi": "2×3 Tươi Tốt (Cơ bản)",
+      "tier": "lush",
+      "unlock_level": 1,
+      "grid": [
+        ["TH", "TH", "TH"],
+        ["TH", "TH", "TH"],
+        [".", ".", "."]
+      ],
+      "tip_vi": "Cả 6 ô đều CÙNG 1 loài cây. Tưới đủ nước mỗi ngày để ra quả Tươi Tốt (Tím)."
+    },
+    {
+      "id": "lush_3x3",
+      "name_vi": "3×3 Tươi Tốt (Tối đa mật độ)",
+      "tier": "lush",
+      "unlock_level": 1,
+      "grid": [
+        ["TH", "TH", "TH"],
+        ["TH", "TT", "TH"],
+        ["TH", "TH", "TH"]
+      ],
+      "tip_vi": "Ô trung tâm hưởng trọn 8 ô cùng loài xung quanh — hiệu suất ra Tươi Tốt cao nhất."
+    },
+    {
+      "id": "odd_3x3",
+      "name_vi": "3×3 Kỳ Dị (Xen kẽ khác loài)",
+      "tier": "odd",
+      "unlock_level": 1,
+      "grid": [
+        ["TH", "KH", "TH"],
+        ["KH", "KD", "KH"],
+        ["TH", "KH", "TH"]
+      ],
+      "tip_vi": "Xen kẽ cây mục tiêu [TH] với loài cây khác [KH] (vd Cà Chua + Bắp Cải) để kích Kỳ Dị."
+    },
+    {
+      "id": "dream_king_2x2",
+      "name_vi": "2×2 / 2×3 Kích Vua Mộng Ảo (Lv.6+)",
+      "tier": "dream_king",
+      "unlock_level": 6,
+      "grid": [
+        ["TT", "TH", "KD"],
+        ["TH", "VU", "TH"],
+        [".", ".", "."]
+      ],
+      "tip_vi": "Đặt cây Tươi Tốt [TT] và Kỳ Dị [KD] kề cạnh cây thường [TH] cùng loài. Tránh bón phân tăng tốc lên [TT]/[KD]."
+    },
+    {
+      "id": "chromatic_king_3x3",
+      "name_vi": "3×3 Kích Vua Hoán Thải (Lv.12)",
+      "tier": "chromatic_king",
+      "unlock_level": 12,
+      "grid": [
+        ["CL", "TT", "CL"],
+        ["CL", "VU", "CL"],
+        ["CL", "KD", "CL"]
+      ],
+      "tip_vi": "Đặt 2 / 4 / 6 hoa hoặc cây cùng hệ màu [CL] bao quanh cây mục tiêu cùng cặp [TT]+[KD] để kéo trọng số màu hiếm."
+    }
+  ],
+  "formation_legend": {
+    ".": {"label_vi": "Trống", "color": "#4b3d32"},
+    "TH": {"label_vi": "Thường (cùng loài)", "color": "#7cb369"},
+    "KH": {"label_vi": "Khác loài", "color": "#5ea8b5"},
+    "TT": {"label_vi": "Tươi Tốt (Tím)", "color": "#8e6bc8"},
+    "KD": {"label_vi": "Kỳ Dị (Tím)", "color": "#c062a8"},
+    "VU": {"label_vi": "Ô đích Quả Vương", "color": "#e5b84b"},
+    "CL": {"label_vi": "Cây/hoa cùng hệ màu", "color": "#e67c9b"}
+  },
+  "chromatic_color_tags": [
+    {"id": "pink_peach", "label_vi": "Hồng Đào / Đỏ", "hex": "#ec8da0", "examples_vi": "Dâu Tây, Cà Chua, Ớt, Hoa Hồng/Hồng Đào"},
+    {"id": "gold_yellow", "label_vi": "Vàng Óng / Ánh Dương", "hex": "#edc24e", "examples_vi": "Ngô, Dứa, Chanh Dây, Hướng Dương"},
+    {"id": "blue_lake", "label_vi": "Hồ Xanh / Thiên Thanh", "hex": "#5ea6e6", "examples_vi": "Việt Quất, Thanh Anh, Hoa Chuông Lam"},
+    {"id": "green_spring", "label_vi": "Xuân Xanh / Ngọc", "hex": "#66bd89", "examples_vi": "Bắp Cải, Dưa Chuột, Lúa, Hướng Dương Lục"},
+    {"id": "purple_lotus", "label_vi": "Tím Sen / Mây Tím", "hex": "#a579d6", "examples_vi": "Cà Tím, Tỏi, Violet, Nguyệt Quý Mây Tím"}
+  ],
+  "farming_levels": [
+    {"level": 1, "milestone_vi": "Mở trồng trọt cơ bản, hạt giống thường; có thể tạo Tươi Tốt & Kỳ Dị bằng bố trí luống."},
+    {"level": 4, "milestone_vi": "Mở hiệu quả tối ưu thùng ủ phân N-P-K (giới hạn 50 nguyên liệu / mẻ)."},
+    {"level": 6, "milestone_vi": "MỞ KHÓA Vua Mộng Ảo (Quả Vương phẩm Vàng) — ghép Tươi Tốt + Kỳ Dị + Thường."},
+    {"level": 8, "milestone_vi": "Tăng tỷ lệ ra nông sản phẩm cao và mở thêm hạt giống hiếm."},
+    {"level": 10, "milestone_vi": "Mở rộng quy mô canh tác và cải thiện năng suất phân bón cao cấp."},
+    {"level": 12, "milestone_vi": "MỞ KHÓA Vua Hoán Thải (68 biến thể màu hiếm toàn bộ 17 loài cây)."}
+  ],
+  "npk_fertilizer_recipes": [
+    {
+      "id": "compost_withered",
+      "name_vi": "Ủ tiết kiệm từ Cây Khô / Cỏ Dại",
+      "min_level": 1,
+      "goal_vi": "Phân cơ bản (số lượng lớn, không tốn nông sản quý)",
+      "npk_note": "Cân bằng N-P-K thấp, phù hợp bón dưỡng ẩm nền hằng ngày",
+      "materials_vi": "40× Cỏ Dại / Lá khô + 10× Nhỏ Còm (tổng 50/50 nguyên liệu)",
+      "tip_vi": "Dùng nguyên liệu dư thừa sau mỗi đợt thu hoạch để không lãng phí."
+    },
+    {
+      "id": "compost_quality_p",
+      "name_vi": "Ủ Tăng Phẩm Chất (Thiên P)",
+      "min_level": 4,
+      "goal_vi": "Ưu tiên kích biến dị Tươi Tốt & Kỳ Dị",
+      "npk_note": "Cao Phốt-pho (P), giảm hao hụt cây mẹ",
+      "materials_vi": "30× Quả/Củ Thường dư + 20× Cỏ Dại (tổng 50/50)",
+      "tip_vi": "Bón trực tiếp lên các ô đang chờ biến dị phẩm Tím."
+    },
+    {
+      "id": "compost_sap_fast",
+      "name_vi": "Ủ Nhanh Từ Nhựa Cây (Ít vật phẩm)",
+      "min_level": 4,
+      "goal_vi": "Phân sinh trưởng gọn nhẹ (rất ít nguyên liệu)",
+      "npk_note": "Cao Ni-tơ (N) giúp cây lớn nhanh",
+      "materials_vi": "15–20× Nhựa Cây / Quả rừng thường (≤ 50 ô)",
+      "tip_vi": "⚠ KHÔNG bón phân tăng tốc lên cây mẹ dùng để kích Quả Vương!"
+    },
+    {
+      "id": "compost_mutation_k",
+      "name_vi": "Ủ Hỗ Trợ Quả Vương (Thiên K)",
+      "min_level": 6,
+      "goal_vi": "Bổ trợ độ bền & dưỡng chất cho cụm kích Quả Vương",
+      "npk_note": "Cao Ka-li (K) kết hợp đủ N-P",
+      "materials_vi": "20× Nông sản Kỳ Dị/Tươi Tốt dư + 15× Hoa thường + 15× Cỏ (50/50)",
+      "tip_vi": "Dùng kết hợp với đội hình 2×2 / 3×3 và tưới đều lúc 06:00 mỗi ngày."
+    },
+    {
+      "id": "compost_mystery_boost",
+      "name_vi": "Ủ Đặc Biệt Từ Món Ăn Bí Ẩn / Hỏng",
+      "min_level": 8,
+      "goal_vi": "Tối đa điểm ủ ẩn trên 1 ô thùng phân",
+      "npk_note": "Điểm ẩn N-P-K rất cao khi còn dư Món Ăn Bí Ẩn",
+      "materials_vi": "Tối đa 50 nguyên liệu: chèn 5–10× Món Ăn Bí Ẩn + nông sản thường",
+      "tip_vi": "Giúp đạt ngưỡng mẻ 50 túi phân chất lượng cao với ít nguyên liệu nhất."
+    }
+  ],
+  "special_tree_tips": [
+    "Cây ăn quả (Táo, Mận...) thu hoạch định kỳ — không chặt bỏ nếu đang cần trái làm nguyên liệu nấu ăn.",
+    "Cây Tre cung cấp cả Măng Tre lẫn Gỗ đặc biệt dùng cho nhiều công thức món ăn và nội thất.",
+    "Quả Luca (Luca Fruits) giúp nâng cấp Cây Luca & mở khóa cảnh quan đặc biệt (Đồng Cỏ Tinh Tú, Thảm Cỏ Nụ Sao, Hexia, Taffeh...).",
+    "Cây vùng đặc biệt (Hexia, Taffeh, Đặc Sản Đảo Sao) có thể cho Gỗ hiếm & Nhựa Cây khi chăm sóc/chặt đúng loại công cụ."
+  ]
+}
