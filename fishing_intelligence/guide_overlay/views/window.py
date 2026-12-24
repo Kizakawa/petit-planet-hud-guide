@@ -47,6 +47,7 @@ class GuidePalette:
     ok_fg: str
     empty_tile: str
     font_family: str
+    is_dark: bool = True
 
 
 def resolve_guide_palette(theme: str = "dark") -> GuidePalette:
@@ -70,6 +71,7 @@ def resolve_guide_palette(theme: str = "dark") -> GuidePalette:
             ok_fg="#a5dfa6",
             empty_tile="#30261e",
             font_family="Segoe UI",
+            is_dark=True,
         )
     return GuidePalette(
         window_bg=tok.background,
@@ -88,6 +90,7 @@ def resolve_guide_palette(theme: str = "dark") -> GuidePalette:
         ok_fg="#2c5a33",
         empty_tile="#e4d8c3",
         font_family="Segoe UI",
+        is_dark=False,
     )
 
 
@@ -226,13 +229,110 @@ class IconLoader:
         self._cache.clear()
 
 
-def rarity_color(rarity_code: str) -> str:
+def rarity_color(rarity_code: str, *, is_dark: bool = True) -> str:
+    if is_dark:
+        return {
+            "base": "#9b9388",
+            "q-blue": "#5ea6e6",
+            "q-purple": "#a97cd8",
+            "q-gold": "#ecc14f",
+        }.get(rarity_code, "#9b9388")
     return {
-        "base": "#9b9388",
-        "q-blue": "#5ea6e6",
-        "q-purple": "#a97cd8",
-        "q-gold": "#ecc14f",
-    }.get(rarity_code, "#9b9388")
+        "base": "#6b6359",
+        "q-blue": "#2c6ea8",
+        "q-purple": "#7c49b5",
+        "q-gold": "#9b6d10",
+    }.get(rarity_code, "#6b6359")
+
+
+def _hex_relative_luminance(hex_color: str) -> float | None:
+    s = str(hex_color or "").strip().lstrip("#")
+    if len(s) != 6:
+        return None
+    try:
+        vals = [int(s[i : i + 2], 16) / 255.0 for i in (0, 2, 4)]
+    except ValueError:
+        return None
+    lin = [c / 12.92 if c <= 0.03928 else ((c + 0.055) / 1.055) ** 2.4 for c in vals]
+    return 0.2126 * lin[0] + 0.7152 * lin[1] + 0.0722 * lin[2]
+
+
+def readable_fg(swatch_hex: str, bg_hex: str, fallback: str, min_ratio: float = 3.0) -> str:
+    """Return ``swatch_hex`` if WCAG contrast against ``bg_hex`` meets ``min_ratio``, else ``fallback``."""
+    lum_fg = _hex_relative_luminance(swatch_hex)
+    lum_bg = _hex_relative_luminance(bg_hex)
+    if lum_fg is None or lum_bg is None:
+        return fallback
+    hi, lo = max(lum_fg, lum_bg), min(lum_fg, lum_bg)
+    ratio = (hi + 0.05) / (lo + 0.05)
+    return swatch_hex if ratio >= float(min_ratio) else fallback
+
+
+def style_option_menu(
+    menu_widget: tk.OptionMenu,
+    palette: GuidePalette,
+    *,
+    font_size: int = 8,
+    bold: bool = False,
+    width: int | None = None,
+) -> None:
+    """Style both an ``OptionMenu`` button and its dropdown popup menu."""
+    font = (palette.font_family, font_size, "bold") if bold else (palette.font_family, font_size)
+    cfg: dict[str, Any] = {
+        "bg": palette.surface_alt,
+        "fg": palette.fg,
+        "activebackground": palette.accent,
+        "activeforeground": palette.accent_fg,
+        "highlightthickness": 0,
+        "bd": 0,
+        "font": font,
+    }
+    if width is not None:
+        cfg["width"] = width
+    menu_widget.configure(**cfg)
+    try:
+        menu_widget["menu"].configure(
+            bg=palette.surface_alt,
+            fg=palette.fg,
+            activebackground=palette.accent,
+            activeforeground=palette.accent_fg,
+            bd=0,
+            tearoff=0,
+        )
+    except tk.TclError:
+        pass
+
+
+def bind_canvas_mousewheel(canvas: tk.Canvas) -> None:
+    """Bind scoped ``<MouseWheel>`` on the canvas's toplevel without global ``bind_all``."""
+    toplevel = canvas.winfo_toplevel()
+
+    def _on_wheel(event: tk.Event) -> None:
+        try:
+            if not canvas.winfo_exists() or not canvas.winfo_ismapped():
+                return
+            cx, cy = int(canvas.winfo_rootx()), int(canvas.winfo_rooty())
+            cw, ch = int(canvas.winfo_width()), int(canvas.winfo_height())
+            if not (cx <= int(event.x_root) <= cx + cw and cy <= int(event.y_root) <= cy + ch):
+                return
+            delta = int(getattr(event, "delta", 0))
+            if delta == 0:
+                return
+            step = (-1 if delta > 0 else 1) * max(1, abs(delta) // 120)
+            canvas.yview_scroll(step, "units")
+        except tk.TclError:
+            return
+
+    toplevel.bind("<MouseWheel>", _on_wheel, add="+")
+
+
+def safe_int_var(var: tk.IntVar, default: int, min_val: int, max_val: int) -> int:
+    """Safely read and clamp a ``tk.IntVar`` even if its Spinbox is temporarily empty."""
+    try:
+        val = int(var.get())
+    except (tk.TclError, ValueError):
+        val = int(default)
+    return max(int(min_val), min(int(max_val), val))
 
 
 def color_badge_hex(color_label_vi: str, fallback: str = "#d7b98e") -> str:

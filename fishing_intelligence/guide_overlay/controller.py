@@ -127,21 +127,27 @@ class GuideOverlayController:
         self._title_lbl.pack(side="left")
         make_draggable(self._title_lbl, self.window)
 
-        tk.Button(
+        self._btn_close = tk.Button(
             self._titlebar, text="✕", command=self.hide, bg=p.header_bg, fg=p.muted,
+            activebackground=p.surface_alt, activeforeground=p.fg,
             bd=0, padx=5, font=(p.font_family, 9, "bold"), cursor="hand2",
-        ).pack(side="right")
-        tk.Button(
+        )
+        self._btn_close.pack(side="right")
+        self._btn_pin = tk.Button(
             self._titlebar, text="📌", command=self.toggle_pin, bg=p.header_bg, fg=p.fg,
+            activebackground=p.surface_alt, activeforeground=p.fg,
             bd=0, padx=5, font=(p.font_family, 9), cursor="hand2",
-        ).pack(side="right")
-        tk.Button(
+        )
+        self._btn_pin.pack(side="right")
+        self._btn_scan = tk.Button(
             self._titlebar, text="📷", command=self.trigger_quick_scan, bg=p.header_bg, fg=p.fg,
+            activebackground=p.surface_alt, activeforeground=p.fg,
             bd=0, padx=5, font=(p.font_family, 9), cursor="hand2",
-        ).pack(side="right")
+        )
+        self._btn_scan.pack(side="right")
 
         # Tabs
-        self._tab_bar = tk.Frame(self._outer, bg=p.header_bg, padx=8, pady=(0 if False else 3))
+        self._tab_bar = tk.Frame(self._outer, bg=p.header_bg, padx=8, pady=3)
         self._tab_bar.pack(fill="x")
         self._tab_btns: dict[str, tk.Button] = {}
         for key, label in (
@@ -236,7 +242,10 @@ class GuideOverlayController:
         try:
             while True:
                 fn = self._ui_queue.get_nowait()
-                fn()
+                try:
+                    fn()
+                except Exception:
+                    pass
         except queue.Empty:
             pass
         try:
@@ -321,6 +330,8 @@ class GuideOverlayController:
         self._state = "reticle"
 
     def _on_grid_capture_done(self, bbox: tuple[int, int, int, int], species_key: str, rows: int, cols: int) -> None:
+        if self._destroyed:
+            return
         try:
             result: GridScanResult = self.grid_scanner.scan_grid_bbox(bbox, species_key, rows=rows, cols=cols)
             self.flower_view.apply_scan_result(result)
@@ -332,9 +343,12 @@ class GuideOverlayController:
 
     def run_ocr_scan(self) -> None:
         """One-shot OCR scan of the active game screen to jump to matching recipe/flower/crop."""
-        was_drawer = self._state == "drawer"
-        if was_drawer:
+        if self._destroyed:
+            return
+        if self._state in ("drawer", "pin", "reticle"):
             self.window.withdraw()
+            self.pin_card.hide()
+            self.reticle.hide()
             self.window.update()
         try:
             match: OcrMatchResult | None = self.ocr_scanner.scan_screen(bbox=None)
@@ -367,12 +381,17 @@ class GuideOverlayController:
             self.run_ocr_scan()
 
     def set_theme(self, theme: str) -> None:
+        if self._destroyed:
+            return
         self.theme = str(theme or "dark")
         p = resolve_guide_palette(self.theme)
         self.palette = p
         self._outer.configure(bg=p.window_bg, highlightbackground=p.accent)
         self._titlebar.configure(bg=p.header_bg)
         self._title_lbl.configure(bg=p.header_bg, fg=p.accent)
+        self._btn_close.configure(bg=p.header_bg, fg=p.muted, activebackground=p.surface_alt, activeforeground=p.fg)
+        self._btn_pin.configure(bg=p.header_bg, fg=p.fg, activebackground=p.surface_alt, activeforeground=p.fg)
+        self._btn_scan.configure(bg=p.header_bg, fg=p.fg, activebackground=p.surface_alt, activeforeground=p.fg)
         self._tab_bar.configure(bg=p.header_bg)
         self._tab_host.configure(bg=p.window_bg)
         self._status_lbl.configure(bg=p.header_bg, fg=p.muted)
@@ -382,6 +401,7 @@ class GuideOverlayController:
         self.creature_view.apply_theme(p)
         self.community_view.apply_theme(p)
         self.pin_card.set_theme(self.theme)
+        self.reticle.set_theme(self.theme)
         self.switch_tab(self._active_tab)
 
     def destroy(self) -> None:

@@ -4774,6 +4774,11 @@ class PepHudManagerWindow:
         self.theme = normalize_theme(self._theme_var.get())
         self._rebuild_preserving_state()
         self._persist_overlay_and_status_settings()
+        if self._guide_overlay is not None:
+            try:
+                self._guide_overlay.set_theme(self.theme)
+            except Exception:
+                pass
 
     def _on_opacity_changed(self) -> None:
         pct = max(20, min(100, int(round(float(self._opacity_var.get())))))

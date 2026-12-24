@@ -9,7 +9,16 @@ from typing import Any, Callable
 
 from ..flower_engine import FlowerBreedingEngine
 from ..models import BreedingPathNode, FlowerLayoutPlan, FlowerVariant, GridScanResult
-from .window import GuidePalette, IconLoader, color_badge_hex, rarity_color
+from .window import (
+    GuidePalette,
+    IconLoader,
+    bind_canvas_mousewheel,
+    color_badge_hex,
+    rarity_color,
+    readable_fg,
+    safe_int_var,
+    style_option_menu,
+)
 
 
 class FlowerGuideView(tk.Frame):
@@ -71,11 +80,11 @@ class FlowerGuideView(tk.Frame):
     def _build_shell(self) -> None:
         p = self.palette
         # Mode switcher row
-        top = tk.Frame(self, bg=p.window_bg, pady=4, padx=8)
-        top.pack(fill="x")
+        self._top_bar = tk.Frame(self, bg=p.window_bg, pady=4, padx=8)
+        self._top_bar.pack(fill="x")
 
         self._btn_rev = tk.Button(
-            top,
+            self._top_bar,
             text="🎯 Tìm cách trồng",
             command=lambda: self._switch_mode("reverse"),
             bd=0,
@@ -87,7 +96,7 @@ class FlowerGuideView(tk.Frame):
         self._btn_rev.pack(side="left", padx=(0, 4))
 
         self._btn_sbx = tk.Button(
-            top,
+            self._top_bar,
             text="🧪 Sa bàn",
             command=lambda: self._switch_mode("sandbox"),
             bd=0,
@@ -99,7 +108,7 @@ class FlowerGuideView(tk.Frame):
         self._btn_sbx.pack(side="left", padx=(0, 4))
 
         self._btn_dye = tk.Button(
-            top,
+            self._top_bar,
             text="🎨 Nhuộm Tóc",
             command=lambda: self._switch_mode("dye"),
             bd=0,
@@ -110,60 +119,56 @@ class FlowerGuideView(tk.Frame):
         )
         self._btn_dye.pack(side="left")
 
-        tk.Button(
-            top,
+        self._btn_ocr = tk.Button(
+            self._top_bar,
             text="📷 Quét hoa",
             command=self._on_ocr_scan,
             bg=p.surface_alt,
             fg=p.fg,
+            activebackground=p.accent,
+            activeforeground=p.accent_fg,
             bd=0,
             padx=7,
             pady=4,
             font=(p.font_family, 8),
             cursor="hand2",
-        ).pack(side="right")
+        )
+        self._btn_ocr.pack(side="right")
 
         # Species & quick search bar
-        filter_row = tk.Frame(self, bg=p.window_bg, padx=8, pady=2)
-        filter_row.pack(fill="x")
+        self._filter_row = tk.Frame(self, bg=p.window_bg, padx=8, pady=2)
+        self._filter_row.pack(fill="x")
+        self._sp_opt: tk.OptionMenu | None = None
         if self._species_list:
-            sp_opt = tk.OptionMenu(
-                filter_row,
+            self._sp_opt = tk.OptionMenu(
+                self._filter_row,
                 self._species_var,
                 *(name for _k, name in self._species_list),
                 command=self._on_species_change,
             )
-            sp_opt.configure(
-                bg=p.surface_alt,
-                fg=p.fg,
-                activebackground=p.accent,
-                activeforeground=p.accent_fg,
-                highlightthickness=0,
-                bd=0,
-                font=(p.font_family, 8, "bold"),
-                width=16,
-            )
-            sp_opt.pack(side="left", padx=(0, 6))
+            style_option_menu(self._sp_opt, p, font_size=8, bold=True, width=16)
+            self._sp_opt.pack(side="left", padx=(0, 6))
 
-        search_entry = tk.Entry(
-            filter_row,
+        self._search_entry = tk.Entry(
+            self._filter_row,
             textvariable=self._search_var,
             bg=p.surface,
             fg=p.fg,
             insertbackground=p.fg,
             relief="flat",
             highlightbackground=p.border,
+            highlightcolor=p.accent,
             highlightthickness=1,
             font=(p.font_family, 8),
         )
-        search_entry.pack(side="left", fill="x", expand=True, ipady=2)
+        self._search_entry.pack(side="left", fill="x", expand=True, ipady=2)
         self._search_var.trace_add("write", lambda *_: self._render_mode())
 
         # Scrollable content area
-        wrap = tk.Frame(self, bg=p.window_bg)
-        wrap.pack(fill="both", expand=True, padx=8, pady=(4, 6))
-        self._canvas = tk.Canvas(wrap, bg=p.window_bg, highlightthickness=0, bd=0)
-        sb = tk.Scrollbar(wrap, orient="vertical", command=self._canvas.yview)
+        self._wrap = tk.Frame(self, bg=p.window_bg)
+        self._wrap.pack(fill="both", expand=True, padx=8, pady=(4, 6))
+        self._canvas = tk.Canvas(self._wrap, bg=p.window_bg, highlightthickness=0, bd=0)
+        sb = tk.Scrollbar(self._wrap, orient="vertical", command=self._canvas.yview)
         self._body = tk.Frame(self._canvas, bg=p.window_bg)
         self._body.bind(
             "<Configure>",
@@ -177,11 +182,7 @@ class FlowerGuideView(tk.Frame):
         self._canvas.configure(yscrollcommand=sb.set)
         self._canvas.pack(side="left", fill="both", expand=True)
         sb.pack(side="right", fill="y")
-        self._canvas.bind("<Enter>", lambda _e: self._canvas.bind_all("<MouseWheel>", self._on_wheel))
-        self._canvas.bind("<Leave>", lambda _e: self._canvas.unbind_all("<MouseWheel>"))
-
-    def _on_wheel(self, event: tk.Event) -> None:
-        self._canvas.yview_scroll(int(-1 * (event.delta / 120)), "units")
+        bind_canvas_mousewheel(self._canvas)
 
     def _select_default_target(self) -> None:
         flowers = self.engine.list_species_flowers(self._species_key)
@@ -272,7 +273,7 @@ class FlowerGuideView(tk.Frame):
             }
         # Sandbox pin payload
         sim = self.engine.simulate_grid(
-            self._species_key, self._grid_state, friend_waters=int(self._waters_var.get())
+            self._species_key, self._grid_state, friend_waters=safe_int_var(self._waters_var, 4, 0, 4)
         )
         grid_data = []
         for r in range(self._grid_size):
@@ -343,11 +344,11 @@ class FlowerGuideView(tk.Frame):
         mrow = tk.Frame(mcard, bg=p.surface)
         mrow.pack(fill="x", pady=(0, 6))
         ma = tk.OptionMenu(mrow, self._dye_fl_a_var, *fl_colors, command=lambda _v: self._render_mode())
-        ma.configure(bg=p.surface_alt, fg=p.fg, highlightthickness=0, bd=0, font=(p.font_family, 8))
+        style_option_menu(ma, p, font_size=8)
         ma.pack(side="left")
         tk.Label(mrow, text="  +  ", bg=p.surface, fg=p.accent, font=(p.font_family, 9, "bold")).pack(side="left")
         mb = tk.OptionMenu(mrow, self._dye_fl_b_var, *fl_colors, command=lambda _v: self._render_mode())
-        mb.configure(bg=p.surface_alt, fg=p.fg, highlightthickness=0, bd=0, font=(p.font_family, 8))
+        style_option_menu(mb, p, font_size=8)
         mb.pack(side="left")
 
         mix = self.engine.mix_flower_colors_for_dye(self._dye_fl_a_var.get(), self._dye_fl_b_var.get())
@@ -379,11 +380,12 @@ class FlowerGuideView(tk.Frame):
         cgrid.pack(fill="x", pady=(0, 6))
         for idx, (dname, dhex, _shades) in enumerate(dye_colors):
             active = dname == self._target_dye_var.get()
+            btn_bg = p.surface_alt if active else p.surface
             tk.Button(
                 cgrid, text=f"● {dname}",
                 command=lambda n=dname: (self._target_dye_var.set(n), self._render_mode()),
-                bg=p.surface_alt if active else p.surface,
-                fg=dhex,
+                bg=btn_bg,
+                fg=readable_fg(dhex, btn_bg, p.fg),
                 highlightbackground=p.accent if active else p.border,
                 highlightthickness=2 if active else 1,
                 bd=0, padx=5, pady=2, font=(p.font_family, 7, "bold" if active else "normal"), cursor="hand2",
@@ -437,7 +439,7 @@ class FlowerGuideView(tk.Frame):
             btn_frame = tk.Frame(
                 chip_frame,
                 bg=p.surface_alt if selected else p.surface,
-                highlightbackground=p.accent if selected else rarity_color(fl.rarity_code),
+                highlightbackground=p.accent if selected else rarity_color(fl.rarity_code, is_dark=p.is_dark),
                 highlightthickness=2 if selected else 1,
                 padx=5,
                 pady=3,
@@ -491,7 +493,7 @@ class FlowerGuideView(tk.Frame):
             hinfo,
             text=f"Phẩm chất: {plan.target.quality_label}  ·  {plan.layout_title_vi}",
             bg=p.surface,
-            fg=rarity_color(plan.target.rarity_code),
+            fg=rarity_color(plan.target.rarity_code, is_dark=p.is_dark),
             font=(p.font_family, 8),
             anchor="w",
             wraplength=310,
@@ -721,14 +723,15 @@ class FlowerGuideView(tk.Frame):
             brushes.append((fl.entity_id, fl.color_label_vi or fl.name_vi, color_badge_hex(fl.color_label_vi)))
         for idx, (fid, label, hx) in enumerate(brushes):
             active = fid == self._brush_flower_id
+            btn_bg = p.surface_alt if active else p.surface
             r_idx = 1 + idx // 3
             c_idx = idx % 3
             b = tk.Button(
                 brush_box,
                 text=f"● {label[:12]}",
                 command=lambda x=fid: self._set_brush(x),
-                bg=p.surface_alt if active else p.surface,
-                fg=hx if fid is not None else p.muted,
+                bg=btn_bg,
+                fg=readable_fg(hx, btn_bg, p.fg) if fid is not None else p.muted,
                 activebackground=p.accent,
                 highlightbackground=p.accent if active else p.border,
                 highlightthickness=2 if active else 1,
@@ -743,7 +746,7 @@ class FlowerGuideView(tk.Frame):
 
         # Interactive grid + prediction summary
         sim = self.engine.simulate_grid(
-            self._species_key, self._grid_state, friend_waters=int(self._waters_var.get())
+            self._species_key, self._grid_state, friend_waters=safe_int_var(self._waters_var, 4, 0, 4)
         )
         pred_map = {(ep.row, ep.col): ep for ep in sim.empty_predictions}
 
@@ -812,7 +815,7 @@ class FlowerGuideView(tk.Frame):
                     res_box,
                     text=f"{tag} {ch.flower_name_vi} ({kind}): ~{ch.probability*100:.1f}%",
                     bg=p.surface,
-                    fg=rarity_color(ch.rarity_code) if not ch.is_clone else p.muted,
+                    fg=rarity_color(ch.rarity_code, is_dark=p.is_dark) if not ch.is_clone else p.muted,
                     font=(p.font_family, 8, "bold" if not ch.is_clone else "normal"),
                     wraplength=215,
                     justify="left",
@@ -886,6 +889,24 @@ class FlowerGuideView(tk.Frame):
     def apply_theme(self, palette: GuidePalette) -> None:
         self.palette = palette
         self.configure(bg=palette.window_bg)
+        self._top_bar.configure(bg=palette.window_bg)
+        self._btn_ocr.configure(
+            bg=palette.surface_alt,
+            fg=palette.fg,
+            activebackground=palette.accent,
+            activeforeground=palette.accent_fg,
+        )
+        self._filter_row.configure(bg=palette.window_bg)
+        if self._sp_opt is not None:
+            style_option_menu(self._sp_opt, palette, font_size=8, bold=True, width=16)
+        self._search_entry.configure(
+            bg=palette.surface,
+            fg=palette.fg,
+            insertbackground=palette.fg,
+            highlightbackground=palette.border,
+            highlightcolor=palette.accent,
+        )
+        self._wrap.configure(bg=palette.window_bg)
         self._canvas.configure(bg=palette.window_bg)
         self._body.configure(bg=palette.window_bg)
         self._render_mode()

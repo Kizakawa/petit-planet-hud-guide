@@ -2,22 +2,35 @@
 
 <img src="assets/branding/pep-hud-logo.png" alt="PEP HUD" width="140" />
 
-# PEP HUD
+# petit-planet-hud-guide (PEP HUD · Kizakawa Edition)
 
 [Tiếng Việt](README.md) · **English**
 
-Ultra-lightweight 100% read-only native HUD overlay & session tracker for **Petit Planet** (Windows)
+Ultra-lightweight **100% read-only** native HUD overlay, **Floating Guide & Sandbox Overlay** (Flowers / Recipes / Special Crops & King Fruits / Creatures / Neighbors, Gift Codes & Starsea / 1-Shot Screen Scan), and session tracker for **Petit Planet** (Windows).
 
-[![Release](https://img.shields.io/github/v/release/LongLeo287/PEP-HUD?include_prereleases&label=Release&color=2f7d57)](https://github.com/LongLeo287/PEP-HUD/releases)
-[![Stars](https://img.shields.io/github/stars/LongLeo287/PEP-HUD?color=d6a24a)](https://github.com/LongLeo287/PEP-HUD/stargazers)
-[![Downloads](https://img.shields.io/github/downloads/LongLeo287/PEP-HUD/total?color=4a9f76)](https://github.com/LongLeo287/PEP-HUD/releases)
-[![Build](https://img.shields.io/github/actions/workflow/status/LongLeo287/PEP-HUD/release.yml?branch=main&label=Build)](https://github.com/LongLeo287/PEP-HUD/actions/workflows/release.yml)
-[![Platform](https://img.shields.io/badge/Platform-Windows%2010%2F11%20x64-237483)](https://github.com/LongLeo287/PEP-HUD/releases)
+> **Origin & License (AGPL-3.0-or-later):** Extended by **Kizakawa** from [**LongLeo287/PEP-HUD**](https://github.com/LongLeo287/PEP-HUD) (`Copyright (c) 2026 LongLeo`, GNU **AGPL-3.0-or-later** — keeping [`LICENSE`](LICENSE) and [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) intact).
+
+[![Origin](https://img.shields.io/badge/Fork%20of-LongLeo287%2FPEP--HUD-2f7d57)](https://github.com/LongLeo287/PEP-HUD)
+[![Platform](https://img.shields.io/badge/Platform-Windows%2010%2F11%20x64-237483)](https://github.com/Kizakawa/petit-planet-hud-guide)
+[![Tests](https://img.shields.io/badge/Unit%20Tests-37%20Passed-4a9f76)](tests/)
 [![License](https://img.shields.io/badge/License-AGPL--3.0--or--later-54665e)](LICENSE)
 
-Pure-native Windows companion (zero Electron, zero WebView2) using read-only Windows Graphics Capture (WGC) and offline CPU OCR — automatically tracking catches, insects, shore creatures, gathering, stamina, coins, and per-UID session history across 15 languages.
+Pure-native Windows companion (zero Electron, zero WebView2) using read-only Windows Graphics Capture (WGC) and offline CPU OCR — automatically tracking catches, insects, shore creatures, gathering, stamina, coins, and per-UID session history across 15 languages, **with a built-in floating Guide & Sandbox Overlay**.
 
-[Website](https://pep-hud.vercel.app) · [Latest Release](https://github.com/LongLeo287/PEP-HUD/releases) · [Preview](#preview) · [Features](#features) · [Quick Start](#quick-start) · [Changelog](CHANGELOG.md) · [Support](#support) · [License & DMCA](#license)
+## ✨ New in `petit-planet-hud-guide` (Kizakawa Edition)
+
+- **🌸 Floating Guide & Sandbox Overlay (`fishing_intelligence/guide_overlay/`):**
+  - **2-Way Flower Breeding & Sandbox:** 13 species / 49 breeding rules / 87 variants — reverse ancestry tree + `4×4` anti-contamination layouts + interactive `3×3`/`4×4` forward prediction sandbox scaled by friend watering (`0/4 → 4/4`).
+  - **🎨 Hair Dye Mixer (45 combos × 6 shades):** Mix any 2 flower colors to preview the resulting hair dye & 6 hex shades at Nimue's Magic Hair Salon, or reverse-lookup flower combos for any target dye.
+  - **🍳 Smart Recipe Lookup:** 162 recipes (VI/EN diacritic-insensitive search), cookware & buff filters, **ingredient reverse-filter** (*Ready Now* / *Missing 1*), and OCR dish matching.
+  - **🌱 Special Crops, King Fruits & N-P-K Compost:** 17 crop families × 9 variants (`153` total), 5 preset formations (`2×3`, `3×3`, `2×2`) for **Lush → Odd → Dream King (Lv.6) → Chromatic King (Lv.12)**, `4→5` pity rule, speed-fertilizer warnings, **112 trees**, **23 Luca fruits**, and 5 **N-P-K compost** recipes (`50/50`).
+  - **🐟 Creatures Encyclopedia (`317` species):** Fish (`139`), Insects (`96`), and Shore Creatures (`82`) synced from [gameta.gg/petit-planet/vi/](https://gameta.gg/petit-planet/vi/) with live Day/Night **"Active Now"** filter, Weather, Starsea Zone (`H83`/`H84`/`T31`), shadow size, and sell-value sorting.
+  - **🤝 Community (16 Neighbors · Gift Codes · Starsea & Star Drops):** Neighbor birthdays, signature dishes, favorite gifts (reverse-searchable), **16 active gift codes** (incl. **`PEPXMAS1225`**) with 1-click Copy & explicit on-demand Gameta refresh, **3 Starsea zones × 12 islands = 36 islands**, and Shooting/Drifting Star drop tables.
+  - **Global Hotkeys & Click-Through Pin Card:** **`Alt+G`** toggle drawer · **`Alt+P`** compact click-through pin card (`WS_EX_TRANSPARENT | WS_EX_NOACTIVATE`) · **`Alt+S`** 1-shot screen scan (CIE-Lab/HSV day/night-compensated flower grid or tooltip OCR).
+- **⚡ `Eco` Hardware Profile (`hardware_profile.py`) & Universal ROI (`roi_layout.py`):** Auto-tuned for modest laptops (Intel Core i5-7200U / HD 620 / `1366×768` 16:9 / 16:10 / 21:9), **0% background CPU** when hidden.
+- **🚀 1-Click Launchers & 37 Unit Tests:** `Start-PEP-HUD.bat`, `Start-Guide-Overlay.bat`, `PEP-HUD-SelfCheck.bat`, and **37/37 automated tests** in `tests/`.
+
+[Original PEP-HUD Website](https://pep-hud.vercel.app) · [Preview](#preview) · [Features](#features) · [Quick Start](#quick-start) · [Changelog](CHANGELOG.md) · [Support](#support) · [License & DMCA](#license)
 
 </div>
 

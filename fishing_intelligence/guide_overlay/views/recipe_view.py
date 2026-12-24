@@ -9,7 +9,7 @@ from typing import Any, Callable
 
 from ..models import RecipeDetail
 from ..recipe_engine import RecipeLookupEngine
-from .window import GuidePalette, IconLoader
+from .window import GuidePalette, IconLoader, style_option_menu
 
 
 class RecipeGuideView(tk.Frame):
@@ -46,47 +46,49 @@ class RecipeGuideView(tk.Frame):
 
     def _build_ui(self) -> None:
         p = self.palette
-        top = tk.Frame(self, bg=p.window_bg, padx=8, pady=4)
-        top.pack(fill="x")
+        self._top_bar = tk.Frame(self, bg=p.window_bg, padx=8, pady=4)
+        self._top_bar.pack(fill="x")
 
-        entry = tk.Entry(
-            top,
+        self._search_entry = tk.Entry(
+            self._top_bar,
             textvariable=self._search_var,
             bg=p.surface,
             fg=p.fg,
             insertbackground=p.fg,
             relief="flat",
             highlightbackground=p.border,
+            highlightcolor=p.accent,
             highlightthickness=1,
             font=(p.font_family, 8),
         )
-        entry.pack(side="left", fill="x", expand=True, ipady=3, padx=(0, 6))
+        self._search_entry.pack(side="left", fill="x", expand=True, ipady=3, padx=(0, 6))
         self._search_var.trace_add("write", lambda *_: self._refresh_list())
 
-        tk.Button(
-            top,
+        self._btn_ocr = tk.Button(
+            self._top_bar,
             text="📷 Quét món",
             command=self._on_ocr_scan,
             bg=p.surface_alt,
             fg=p.fg,
+            activebackground=p.accent,
+            activeforeground=p.accent_fg,
             bd=0,
             padx=7,
             pady=4,
             font=(p.font_family, 8),
             cursor="hand2",
-        ).pack(side="right")
-
-        frow = tk.Frame(self, bg=p.window_bg, padx=8, pady=2)
-        frow.pack(fill="x")
-        cws = self.engine.list_cookware()
-        cw_menu = tk.OptionMenu(frow, self._cookware_var, *cws, command=lambda _v: self._refresh_list())
-        cw_menu.configure(
-            bg=p.surface_alt, fg=p.fg, highlightthickness=0, bd=0, font=(p.font_family, 8), width=12
         )
-        cw_menu.pack(side="left", padx=(0, 6))
+        self._btn_ocr.pack(side="right")
 
-        tk.Checkbutton(
-            frow,
+        self._filter_row = tk.Frame(self, bg=p.window_bg, padx=8, pady=2)
+        self._filter_row.pack(fill="x")
+        cws = self.engine.list_cookware()
+        self._cw_menu = tk.OptionMenu(self._filter_row, self._cookware_var, *cws, command=lambda _v: self._refresh_list())
+        style_option_menu(self._cw_menu, p, font_size=8, width=12)
+        self._cw_menu.pack(side="left", padx=(0, 6))
+
+        self._buff_chk = tk.Checkbutton(
+            self._filter_row,
             text="Chỉ món Buff",
             variable=self._buff_only_var,
             command=self._refresh_list,
@@ -96,14 +98,17 @@ class RecipeGuideView(tk.Frame):
             activebackground=p.window_bg,
             activeforeground=p.fg,
             font=(p.font_family, 8),
-        ).pack(side="left")
+        )
+        self._buff_chk.pack(side="left")
 
         self._pantry_btn = tk.Button(
-            frow,
+            self._filter_row,
             text="🧺 Lọc theo nguyên liệu",
             command=self._toggle_pantry_mode,
             bg=p.surface_alt,
             fg=p.fg,
+            activebackground=p.accent,
+            activeforeground=p.accent_fg,
             bd=0,
             padx=7,
             pady=3,
@@ -117,11 +122,11 @@ class RecipeGuideView(tk.Frame):
         self._split.pack(fill="both", expand=True)
 
         # Left list
-        list_wrap = tk.Frame(self._split, bg=p.surface, width=168, highlightbackground=p.border, highlightthickness=1)
-        list_wrap.pack(side="left", fill="y", padx=(0, 6))
-        list_wrap.pack_propagate(False)
+        self._list_wrap = tk.Frame(self._split, bg=p.surface, width=168, highlightbackground=p.border, highlightthickness=1)
+        self._list_wrap.pack(side="left", fill="y", padx=(0, 6))
+        self._list_wrap.pack_propagate(False)
         self._listbox = tk.Listbox(
-            list_wrap,
+            self._list_wrap,
             bg=p.surface,
             fg=p.fg,
             selectbackground=p.accent,
@@ -131,7 +136,7 @@ class RecipeGuideView(tk.Frame):
             activestyle="none",
             font=(p.font_family, 8),
         )
-        sb = tk.Scrollbar(list_wrap, orient="vertical", command=self._listbox.yview)
+        sb = tk.Scrollbar(self._list_wrap, orient="vertical", command=self._listbox.yview)
         self._listbox.configure(yscrollcommand=sb.set)
         self._listbox.pack(side="left", fill="both", expand=True, padx=2, pady=2)
         sb.pack(side="right", fill="y")
@@ -334,4 +339,45 @@ class RecipeGuideView(tk.Frame):
     def apply_theme(self, palette: GuidePalette) -> None:
         self.palette = palette
         self.configure(bg=palette.window_bg)
+        self._top_bar.configure(bg=palette.window_bg)
+        self._search_entry.configure(
+            bg=palette.surface,
+            fg=palette.fg,
+            insertbackground=palette.fg,
+            highlightbackground=palette.border,
+            highlightcolor=palette.accent,
+        )
+        self._btn_ocr.configure(
+            bg=palette.surface_alt,
+            fg=palette.fg,
+            activebackground=palette.accent,
+            activeforeground=palette.accent_fg,
+        )
+        self._filter_row.configure(bg=palette.window_bg)
+        style_option_menu(self._cw_menu, palette, font_size=8, width=12)
+        self._buff_chk.configure(
+            bg=palette.window_bg,
+            fg=palette.muted,
+            selectcolor=palette.surface,
+            activebackground=palette.window_bg,
+            activeforeground=palette.fg,
+        )
+        self._pantry_btn.configure(
+            bg=palette.accent if self._pantry_mode else palette.surface_alt,
+            fg=palette.accent_fg if self._pantry_mode else palette.fg,
+            activebackground=palette.accent,
+            activeforeground=palette.accent_fg,
+        )
+        self._pantry_panel.configure(bg=palette.surface)
+        if self._pantry_mode:
+            self._render_pantry_chips()
+        self._split.configure(bg=palette.window_bg)
+        self._list_wrap.configure(bg=palette.surface, highlightbackground=palette.border)
+        self._listbox.configure(
+            bg=palette.surface,
+            fg=palette.fg,
+            selectbackground=palette.accent,
+            selectforeground=palette.accent_fg,
+        )
+        self._detail_box.configure(bg=palette.surface, highlightbackground=palette.border)
         self._render_detail()

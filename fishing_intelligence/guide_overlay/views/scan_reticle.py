@@ -13,6 +13,7 @@ from .window import (
     get_work_area,
     make_draggable,
     resolve_guide_palette,
+    style_option_menu,
 )
 
 
@@ -34,6 +35,7 @@ class ScanReticleWindow:
         self._species_options = species_options
         self._species_name_to_key = {name: key for key, name in species_options}
         self._palette: GuidePalette = resolve_guide_palette(theme)
+        self._destroyed = False
 
         self.window = tk.Toplevel(master)
         self.window.withdraw()
@@ -55,60 +57,56 @@ class ScanReticleWindow:
         self._bar.pack(fill="x", side="top")
         make_draggable(self._bar, self.window)
 
-        tk.Label(
+        self._title_lbl = tk.Label(
             self._bar,
             text="📷 Căn khung lên luống hoa",
             bg=self._palette.header_bg,
             fg=self._palette.accent,
             font=(self._palette.font_family, 8, "bold"),
-        ).pack(side="left", padx=(0, 6))
-
-        if species_options:
-            sp_menu = tk.OptionMenu(self._bar, self._species_var, *(name for _k, name in species_options))
-            sp_menu.configure(
-                bg=self._palette.surface_alt,
-                fg=self._palette.fg,
-                highlightthickness=0,
-                bd=0,
-                font=(self._palette.font_family, 8),
-            )
-            sp_menu.pack(side="left", padx=2)
-
-        size_menu = tk.OptionMenu(self._bar, self._size_var, "3×3", "4×4", command=self._on_size_change)
-        size_menu.configure(
-            bg=self._palette.surface_alt,
-            fg=self._palette.fg,
-            highlightthickness=0,
-            bd=0,
-            font=(self._palette.font_family, 8),
         )
-        size_menu.pack(side="left", padx=2)
+        self._title_lbl.pack(side="left", padx=(0, 6))
 
-        tk.Button(
+        self._sp_menu: tk.OptionMenu | None = None
+        if species_options:
+            self._sp_menu = tk.OptionMenu(self._bar, self._species_var, *(name for _k, name in species_options))
+            style_option_menu(self._sp_menu, self._palette, font_size=8)
+            self._sp_menu.pack(side="left", padx=2)
+
+        self._size_menu = tk.OptionMenu(self._bar, self._size_var, "3×3", "4×4", command=self._on_size_change)
+        style_option_menu(self._size_menu, self._palette, font_size=8)
+        self._size_menu.pack(side="left", padx=2)
+
+        self._btn_capture = tk.Button(
             self._bar,
             text="Chụp",
             command=self._confirm,
             bg=self._palette.accent,
             fg=self._palette.accent_fg,
+            activebackground=self._palette.accent,
+            activeforeground=self._palette.accent_fg,
             bd=0,
             padx=8,
             pady=2,
             font=(self._palette.font_family, 8, "bold"),
             cursor="hand2",
-        ).pack(side="right", padx=(4, 0))
+        )
+        self._btn_capture.pack(side="right", padx=(4, 0))
 
-        tk.Button(
+        self._btn_cancel = tk.Button(
             self._bar,
             text="Hủy",
             command=self._cancel,
             bg=self._palette.surface_alt,
             fg=self._palette.fg,
+            activebackground=self._palette.surface,
+            activeforeground=self._palette.fg,
             bd=0,
             padx=6,
             pady=2,
             font=(self._palette.font_family, 8),
             cursor="hand2",
-        ).pack(side="right")
+        )
+        self._btn_cancel.pack(side="right")
 
         self._canvas = tk.Canvas(
             self.window,
@@ -136,6 +134,32 @@ class ScanReticleWindow:
         self.window.bind("<Return>", lambda _e: self._confirm())
         self.window.bind("<Escape>", lambda _e: self._cancel())
         self._visible = False
+
+    def set_theme(self, theme: str) -> None:
+        if self._destroyed:
+            return
+        p = resolve_guide_palette(theme)
+        self._palette = p
+        self._bar.configure(bg=p.header_bg)
+        self._title_lbl.configure(bg=p.header_bg, fg=p.accent)
+        if self._sp_menu is not None:
+            style_option_menu(self._sp_menu, p, font_size=8)
+        style_option_menu(self._size_menu, p, font_size=8)
+        self._btn_capture.configure(
+            bg=p.accent,
+            fg=p.accent_fg,
+            activebackground=p.accent,
+            activeforeground=p.accent_fg,
+        )
+        self._btn_cancel.configure(
+            bg=p.surface_alt,
+            fg=p.fg,
+            activebackground=p.surface,
+            activeforeground=p.fg,
+        )
+        self._canvas.configure(highlightbackground=p.accent)
+        self._grip.configure(bg=p.header_bg, fg=p.accent)
+        self._draw_grid()
 
     def _on_size_change(self, val: str) -> None:
         if val == "4×4":
@@ -200,13 +224,14 @@ class ScanReticleWindow:
         sp_key = self._species_name_to_key.get(self._species_var.get(), "")
         self.hide()
         self.window.update()
-        self.window.after(60, lambda: self._on_capture(bbox, sp_key, self._rows, self._cols))
+        self.window.after(60, lambda: None if self._destroyed else self._on_capture(bbox, sp_key, self._rows, self._cols))
 
     def _cancel(self) -> None:
         self.hide()
         self._on_cancel()
 
     def destroy(self) -> None:
+        self._destroyed = True
         try:
             self.window.destroy()
         except tk.TclError:

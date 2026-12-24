@@ -84,8 +84,7 @@ class PinCardWindow:
         self._title_lbl.configure(bg=self.palette.header_bg, fg=self.palette.accent)
         self._body.configure(bg=self.palette.window_bg)
         self._footer.configure(bg=self.palette.header_bg, fg=self.palette.muted)
-        if self._visible:
-            self.render(self._last_payload)
+        self.render(self._last_payload)
 
     def render(self, payload: dict[str, Any]) -> None:
         self._last_payload = dict(payload)

@@ -205,9 +205,19 @@ def run_self_check(
             for row in db.connection.execute("SELECT DISTINCT lang FROM entity_i18n ORDER BY lang").fetchall()
         ]
 
-    # Verify bundled Guide Overlay rules file exists
-    guide_rules_path = Path(__file__).resolve().parent / "guide_data" / "farming_rules.json"
-    guide_rules_ok = guide_rules_path.is_file()
+    # Verify bundled Guide Overlay data files exist and contain valid JSON objects
+    guide_data_dir = Path(__file__).resolve().parent / "guide_data"
+    guide_rules_path = guide_data_dir / "farming_rules.json"
+    guide_wiki_path = guide_data_dir / "gameta_wiki_data.json"
+
+    def _is_valid_json_dict(path: Path) -> bool:
+        try:
+            return path.is_file() and isinstance(json.loads(path.read_text(encoding="utf-8")), dict)
+        except Exception:
+            return False
+
+    guide_rules_ok = _is_valid_json_dict(guide_rules_path)
+    guide_wiki_ok = _is_valid_json_dict(guide_wiki_path)
 
     # Verify assets (bundled SIL OFL font, branding, icons)
     asset_root = resolve_asset_root()
@@ -246,6 +256,8 @@ def run_self_check(
             and ocr_info.get("ok")
             and len(locales) in (6, 9, 15)
             and bool(sample_en)
+            and guide_rules_ok
+            and guide_wiki_ok
             and (runtime_checks is None or bool(runtime_checks.get("ok")))
         ),
         "app": "PEP HUD",
@@ -275,6 +287,7 @@ def run_self_check(
         "hardware_profile": get_hardware_profile().as_dict(),
         "guide_overlay": {
             "rules_available": guide_rules_ok,
+            "wiki_data_available": guide_wiki_ok,
         },
     }
     if runtime_checks is not None:

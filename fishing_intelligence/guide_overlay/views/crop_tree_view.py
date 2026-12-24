@@ -8,7 +8,7 @@ import tkinter as tk
 from typing import Any, Callable
 
 from ..crop_tree_engine import CropTreeGuideEngine
-from .window import GuidePalette, IconLoader
+from .window import GuidePalette, IconLoader, bind_canvas_mousewheel, safe_int_var, style_option_menu
 
 
 class CropTreeGuideView(tk.Frame):
@@ -47,12 +47,12 @@ class CropTreeGuideView(tk.Frame):
 
     def _build_shell(self) -> None:
         p = self.palette
-        nav = tk.Frame(self, bg=p.window_bg, padx=8, pady=4)
-        nav.pack(fill="x")
+        self._nav_bar = tk.Frame(self, bg=p.window_bg, padx=8, pady=4)
+        self._nav_bar.pack(fill="x")
         self._nav_btns: dict[str, tk.Button] = {}
         for key, label in (("crops", "🌾 Cây & Quả Vương"), ("trees", "🌳 Cây Rừng & Luca"), ("npk", "🧪 Ủ Phân N-P-K")):
             b = tk.Button(
-                nav,
+                self._nav_bar,
                 text=label,
                 command=lambda k=key: self._switch_subtab(k),
                 bd=0,
@@ -64,10 +64,10 @@ class CropTreeGuideView(tk.Frame):
             b.pack(side="left", padx=(0, 4))
             self._nav_btns[key] = b
 
-        wrap = tk.Frame(self, bg=p.window_bg)
-        wrap.pack(fill="both", expand=True, padx=8, pady=(2, 6))
-        self._canvas = tk.Canvas(wrap, bg=p.window_bg, highlightthickness=0, bd=0)
-        sb = tk.Scrollbar(wrap, orient="vertical", command=self._canvas.yview)
+        self._wrap = tk.Frame(self, bg=p.window_bg)
+        self._wrap.pack(fill="both", expand=True, padx=8, pady=(2, 6))
+        self._canvas = tk.Canvas(self._wrap, bg=p.window_bg, highlightthickness=0, bd=0)
+        sb = tk.Scrollbar(self._wrap, orient="vertical", command=self._canvas.yview)
         self._body = tk.Frame(self._canvas, bg=p.window_bg)
         self._body.bind("<Configure>", lambda _e: self._canvas.configure(scrollregion=self._canvas.bbox("all")))
         self._body_win = self._canvas.create_window((0, 0), window=self._body, anchor="nw")
@@ -75,11 +75,7 @@ class CropTreeGuideView(tk.Frame):
         self._canvas.configure(yscrollcommand=sb.set)
         self._canvas.pack(side="left", fill="both", expand=True)
         sb.pack(side="right", fill="y")
-        self._canvas.bind("<Enter>", lambda _e: self._canvas.bind_all("<MouseWheel>", self._on_wheel))
-        self._canvas.bind("<Leave>", lambda _e: self._canvas.unbind_all("<MouseWheel>"))
-
-    def _on_wheel(self, event: tk.Event) -> None:
-        self._canvas.yview_scroll(int(-1 * (event.delta / 120)), "units")
+        bind_canvas_mousewheel(self._canvas)
 
     def _switch_subtab(self, key: str) -> None:
         self._subtab = key
@@ -95,10 +91,13 @@ class CropTreeGuideView(tk.Frame):
         self._render_subtab()
 
     def _get_active_formation(self) -> dict[str, Any]:
-        for fm in self.engine.list_formations():
+        formations = self.engine.list_formations()
+        for fm in formations:
             if fm.get("id") == self._active_formation_id:
                 return fm
-        return self.engine.list_formations()[0]
+        if formations:
+            return formations[0]
+        return {"id": "empty", "name_vi": "Chưa có đội hình", "grid": [[".", ".", "."], [".", ".", "."], [".", ".", "."]], "tip_vi": ""}
 
     def get_pin_payload(self) -> dict[str, Any]:
         p = self.palette
@@ -108,8 +107,11 @@ class CropTreeGuideView(tk.Frame):
         for row in fm["grid"]:
             out_row = []
             for tok in row:
-                leg = self.engine.formation_legend.get(tok, {"color": p.empty_tile})
-                out_row.append((tok if tok != "." else "·", leg.get("color", p.empty_tile), "#1e1712"))
+                if tok == ".":
+                    out_row.append(("·", p.empty_tile, p.muted))
+                else:
+                    leg = self.engine.formation_legend.get(tok, {"color": p.empty_tile})
+                    out_row.append((tok, leg.get("color", p.empty_tile), "#1e1712"))
             grid_data.append(out_row)
         return {
             "title": f"🌾 {fam.name_vi if fam else 'Cây đặc biệt'}",
@@ -146,7 +148,7 @@ class CropTreeGuideView(tk.Frame):
             opt = tk.OptionMenu(
                 ctrl, self._fam_var, *(f.name_vi for f in self._families), command=self._on_fam_change
             )
-            opt.configure(bg=p.surface_alt, fg=p.fg, highlightthickness=0, bd=0, font=(p.font_family, 8, "bold"))
+            style_option_menu(opt, p, font_size=8, bold=True)
             opt.pack(side="left", padx=(0, 6))
 
         tk.Label(ctrl, text="Lv:", bg=p.surface, fg=p.muted, font=(p.font_family, 8)).pack(side="left")
@@ -205,8 +207,8 @@ class CropTreeGuideView(tk.Frame):
         sim = self.engine.simulate_crop_plot(
             self._selected_fam_key,
             fm["grid"],
-            farming_level=int(self._level_var.get()),
-            pity_count=int(self._pity_var.get()),
+            farming_level=safe_int_var(self._level_var, 6, 1, 12),
+            pity_count=safe_int_var(self._pity_var, 0, 0, 4),
             speed_fertilizer_on_mother=bool(self._speed_fert_var.get()),
         )
 
@@ -218,9 +220,9 @@ class CropTreeGuideView(tk.Frame):
         for r in range(3):
             for c in range(3):
                 tok = fm["grid"][r][c]
-                leg = self.engine.formation_legend.get(tok, {"color": p.empty_tile})
+                fill_color = p.empty_tile if tok == "." else self.engine.formation_legend.get(tok, {"color": p.empty_tile})["color"]
                 x0, y0 = c * cell_px + 2, r * cell_px + 2
-                cv.create_rectangle(x0, y0, x0 + cell_px - 2, y0 + cell_px - 2, fill=leg["color"], outline=p.border, width=1)
+                cv.create_rectangle(x0, y0, x0 + cell_px - 2, y0 + cell_px - 2, fill=fill_color, outline=p.border, width=1)
                 cv.create_text(
                     x0 + (cell_px - 2) / 2, y0 + (cell_px - 2) / 2,
                     text=tok if tok != "." else "·", fill="#1f1914" if tok != "." else p.muted,
@@ -334,7 +336,7 @@ class CropTreeGuideView(tk.Frame):
             text="Mẹo thùng ủ phân N-P-K (giới hạn 50 nguyên liệu / mẻ):",
             bg=p.window_bg, fg=p.accent, font=(p.font_family, 8, "bold"), anchor="w",
         ).pack(fill="x", pady=(0, 4))
-        for rec in self.engine.list_npk_presets(int(self._level_var.get())):
+        for rec in self.engine.list_npk_presets(safe_int_var(self._level_var, 6, 1, 12)):
             card = tk.Frame(self._body, bg=p.surface, padx=8, pady=6, highlightbackground=p.border, highlightthickness=1)
             card.pack(fill="x", pady=(0, 5))
             tk.Label(
@@ -358,6 +360,8 @@ class CropTreeGuideView(tk.Frame):
     def apply_theme(self, palette: GuidePalette) -> None:
         self.palette = palette
         self.configure(bg=palette.window_bg)
+        self._nav_bar.configure(bg=palette.window_bg)
+        self._wrap.configure(bg=palette.window_bg)
         self._canvas.configure(bg=palette.window_bg)
         self._body.configure(bg=palette.window_bg)
         self._render_subtab()

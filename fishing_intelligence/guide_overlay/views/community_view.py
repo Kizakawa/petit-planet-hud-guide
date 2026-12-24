@@ -14,7 +14,7 @@ from ...app_paths import resolve_data_dir
 from ..community_engine import CommunityGuideEngine
 from ..gameta_sync import fetch_live_gameta_codes, load_cached_gameta_codes
 from ..models import NeighborProfile
-from .window import GuidePalette, IconLoader
+from .window import GuidePalette, IconLoader, bind_canvas_mousewheel, style_option_menu
 
 
 class CommunityGuideView(tk.Frame):
@@ -42,6 +42,8 @@ class CommunityGuideView(tk.Frame):
         self._selected_neighbor: NeighborProfile | None = engine.repo.neighbors[0] if engine.repo.neighbors else None
         self._sync_status_var = tk.StringVar(value="Dữ liệu ngoại tuyến (cập nhật 25/12/2026)")
         self._sync_queue: queue.Queue[tuple[list[Any], str]] = queue.Queue()
+        self._syncing = False
+        self._poll_job: str | None = None
         self._cache_path: Path | None = None
         try:
             self._cache_path = resolve_data_dir(create=False, migrate=False) / "gameta-codes-cache.json"
@@ -52,16 +54,27 @@ class CommunityGuideView(tk.Frame):
             pass
 
         self._build_shell()
+        self.bind("<Destroy>", self._on_destroy, add="+")
         self._render_subtab()
+
+    def _on_destroy(self, event: tk.Event) -> None:
+        if event.widget is not self:
+            return
+        if self._poll_job is not None:
+            try:
+                self.after_cancel(self._poll_job)
+            except tk.TclError:
+                pass
+            self._poll_job = None
 
     def _build_shell(self) -> None:
         p = self.palette
-        nav = tk.Frame(self, bg=p.window_bg, padx=8, pady=4)
-        nav.pack(fill="x")
+        self._nav_bar = tk.Frame(self, bg=p.window_bg, padx=8, pady=4)
+        self._nav_bar.pack(fill="x")
         self._nav_btns: dict[str, tk.Button] = {}
         for key, label in (("neighbors", "👥 Hàng Xóm"), ("codes", "🎁 Mã Quà"), ("starsea", "🌌 Biển Sao")):
             b = tk.Button(
-                nav,
+                self._nav_bar,
                 text=label,
                 command=lambda k=key: self._switch_subtab(k),
                 bd=0,
@@ -73,10 +86,10 @@ class CommunityGuideView(tk.Frame):
             b.pack(side="left", padx=(0, 4))
             self._nav_btns[key] = b
 
-        wrap = tk.Frame(self, bg=p.window_bg)
-        wrap.pack(fill="both", expand=True, padx=8, pady=(2, 6))
-        self._canvas = tk.Canvas(wrap, bg=p.window_bg, highlightthickness=0, bd=0)
-        sb = tk.Scrollbar(wrap, orient="vertical", command=self._canvas.yview)
+        self._wrap = tk.Frame(self, bg=p.window_bg)
+        self._wrap.pack(fill="both", expand=True, padx=8, pady=(2, 6))
+        self._canvas = tk.Canvas(self._wrap, bg=p.window_bg, highlightthickness=0, bd=0)
+        sb = tk.Scrollbar(self._wrap, orient="vertical", command=self._canvas.yview)
         self._body = tk.Frame(self._canvas, bg=p.window_bg)
         self._body.bind("<Configure>", lambda _e: self._canvas.configure(scrollregion=self._canvas.bbox("all")))
         self._body_win = self._canvas.create_window((0, 0), window=self._body, anchor="nw")
@@ -84,11 +97,7 @@ class CommunityGuideView(tk.Frame):
         self._canvas.configure(yscrollcommand=sb.set)
         self._canvas.pack(side="left", fill="both", expand=True)
         sb.pack(side="right", fill="y")
-        self._canvas.bind("<Enter>", lambda _e: self._canvas.bind_all("<MouseWheel>", self._on_wheel))
-        self._canvas.bind("<Leave>", lambda _e: self._canvas.unbind_all("<MouseWheel>"))
-
-    def _on_wheel(self, event: tk.Event) -> None:
-        self._canvas.yview_scroll(int(-1 * (event.delta / 120)), "units")
+        bind_canvas_mousewheel(self._canvas)
 
     def _switch_subtab(self, key: str) -> None:
         self._subtab = key
@@ -148,7 +157,7 @@ class CommunityGuideView(tk.Frame):
         bar = tk.Frame(self._body, bg=p.window_bg, pady=2)
         bar.pack(fill="x", pady=(0, 4))
         ropt = tk.OptionMenu(bar, self._region_var, *self.engine.list_regions(), command=lambda _v: self._render_subtab())
-        ropt.configure(bg=p.surface_alt, fg=p.fg, highlightthickness=0, bd=0, font=(p.font_family, 8))
+        style_option_menu(ropt, p, font_size=8)
         ropt.pack(side="left", padx=(0, 6))
 
         entry = tk.Entry(
@@ -268,6 +277,9 @@ class CommunityGuideView(tk.Frame):
             self._sync_status_var.set(f"Mã: {code}")
 
     def _start_live_code_sync(self) -> None:
+        if self._syncing:
+            return
+        self._syncing = True
         self._sync_status_var.set("⏳ Đang kiểm tra mã mới từ gameta.gg...")
 
         def _worker() -> None:
@@ -278,14 +290,27 @@ class CommunityGuideView(tk.Frame):
             self._sync_queue.put((codes, msg))
 
         threading.Thread(target=_worker, name="gameta-codes-sync", daemon=True).start()
-        self.after(200, self._poll_sync_queue)
+        try:
+            self._poll_job = self.after(200, self._poll_sync_queue)
+        except tk.TclError:
+            self._poll_job = None
+            self._syncing = False
 
     def _poll_sync_queue(self) -> None:
+        self._poll_job = None
+        if not self.winfo_exists():
+            self._syncing = False
+            return
         try:
             codes, msg = self._sync_queue.get_nowait()
         except queue.Empty:
-            self.after(250, self._poll_sync_queue)
+            try:
+                self._poll_job = self.after(250, self._poll_sync_queue)
+            except tk.TclError:
+                self._poll_job = None
+                self._syncing = False
             return
+        self._syncing = False
         if codes:
             self.engine.set_live_codes(codes)
         self._sync_status_var.set(msg)
@@ -338,6 +363,8 @@ class CommunityGuideView(tk.Frame):
     def apply_theme(self, palette: GuidePalette) -> None:
         self.palette = palette
         self.configure(bg=palette.window_bg)
+        self._nav_bar.configure(bg=palette.window_bg)
+        self._wrap.configure(bg=palette.window_bg)
         self._canvas.configure(bg=palette.window_bg)
         self._body.configure(bg=palette.window_bg)
         self._render_subtab()

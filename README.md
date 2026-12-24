@@ -12,7 +12,7 @@ Overlay hiển thị chỉ số, **Cửa sổ nổi Sổ Tay & Sa Bàn** (Hoa / 
 
 [![Origin](https://img.shields.io/badge/Fork%20of-LongLeo287%2FPEP--HUD-2f7d57)](https://github.com/LongLeo287/PEP-HUD)
 [![Platform](https://img.shields.io/badge/Platform-Windows%2010%2F11%20x64-237483)](https://github.com/Kizakawa/petit-planet-hud-guide)
-[![Tests](https://img.shields.io/badge/Unit%20Tests-32%20Passed-4a9f76)](tests/)
+[![Tests](https://img.shields.io/badge/Unit%20Tests-37%20Passed-4a9f76)](tests/)
 [![License](https://img.shields.io/badge/License-AGPL--3.0--or--later-54665e)](LICENSE)
 
 Thuần Native Windows (không Electron, không WebView2), chỉ quan sát khung hình hiển thị bằng Windows Graphics Capture (WGC) và OCR ngoại tuyến trên CPU — tự động thống kê câu cá, bắt côn trùng, nhặt sinh vật biển, thu thập tài nguyên, thể lực, lịch sử phiên chơi cho 15 ngôn ngữ **và tích hợp Sổ Tay Sa Bàn nổi ngay trên game**.
@@ -28,7 +28,7 @@ Thuần Native Windows (không Electron, không WebView2), chỉ quan sát khung
   - **🤝 Cộng Đồng (16 Hàng Xóm · Mã Quà · Biển Sao & Sao Băng):** Tra cứu sinh nhật, Món Chủ Đạo, quà yêu thích (tìm ngược từ tên quà như *"Táo"*, *"Bọ Kabuto"*); **16 mã quà còn hạn** (kèm **`PEPXMAS1225`**) với nút **Copy 1-click** & **Làm mới từ Gameta** theo lệnh bấm; **3 khu Biển Sao × 12 đảo = 36 đảo** kèm tỉ lệ rơi **Sao Băng** & **Ngôi Sao Trôi Dạt**.
   - **Phím tắt toàn cục & Thẻ Ghim xuyên chuột:** **`Alt+G`** bật/ẩn Sổ Tay · **`Alt+P`** thu gọn thành thẻ ghim trong suốt xuyên chuột (`WS_EX_TRANSPARENT | WS_EX_NOACTIVATE`) · **`Alt+S`** quét màn hình 1-Shot (khung lưới màu hoa CIE-Lab/HSV tự bù sáng ngày/đêm hoặc OCR tên món).
 - **⚡ Chế độ phần cứng `Eco` (`hardware_profile.py`) & Universal ROI (`roi_layout.py`):** Tự động tinh chỉnh cho laptop cấu hình vừa (Intel Core i5-7200U / HD 620 / `1366×768` 16:9 / 16:10 / 21:9), **0% CPU nền** khi ẩn Sổ Tay.
-- **🚀 Launcher 1-click & 32 Unit Tests:** `Start-PEP-HUD.bat`, `Start-Guide-Overlay.bat`, `PEP-HUD-SelfCheck.bat` và bộ **32/32 kiểm thử tự động** trong `tests/`.
+- **🚀 Launcher 1-click & 37 Unit Tests:** `Start-PEP-HUD.bat`, `Start-Guide-Overlay.bat`, `PEP-HUD-SelfCheck.bat` và bộ **37/37 kiểm thử tự động** trong `tests/`.
 
 [Trang chủ gốc PEP-HUD](https://pep-hud.vercel.app) · [Xem trước](#preview) · [Tính năng gốc](#features) · [Hướng dẫn nhanh](#quick-start) · [Nhật ký cập nhật](CHANGELOG.md) · [Bản quyền & DMCA](#license)
 

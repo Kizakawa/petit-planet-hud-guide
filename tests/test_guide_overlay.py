@@ -24,7 +24,11 @@ from fishing_intelligence.guide_overlay import (
     get_default_repository,
 )
 from fishing_intelligence.guide_overlay.gameta_sync import parse_gameta_codes_html
-from fishing_intelligence.guide_overlay.views.window import compute_drawer_geometry
+from fishing_intelligence.guide_overlay.views.window import (
+    compute_drawer_geometry,
+    readable_fg,
+    resolve_guide_palette,
+)
 
 
 class GuideOverlayTests(unittest.TestCase):
@@ -297,6 +301,174 @@ class GuideOverlayTests(unittest.TestCase):
         self.assertEqual(sum(len(z.islands) for z in zones), 36)
         drops = self.community_engine.get_star_drop_tables()
         self.assertEqual(len(drops), 2)
+
+    def test_full_widget_tree_theme_sync_dark_light_dark(self) -> None:
+        dark = resolve_guide_palette("dark")
+        light = resolve_guide_palette("light")
+        dark_only_bgs = {
+            dark.window_bg.lower(),
+            dark.header_bg.lower(),
+            dark.surface.lower(),
+            dark.surface_alt.lower(),
+            dark.empty_tile.lower(),
+            dark.warn_bg.lower(),
+            dark.ok_bg.lower(),
+        } - {
+            light.window_bg.lower(),
+            light.header_bg.lower(),
+            light.surface.lower(),
+            light.surface_alt.lower(),
+            light.empty_tile.lower(),
+            light.warn_bg.lower(),
+            light.ok_bg.lower(),
+        }
+        light_only_bgs = {
+            light.window_bg.lower(),
+            light.header_bg.lower(),
+            light.surface.lower(),
+            light.surface_alt.lower(),
+            light.empty_tile.lower(),
+            light.warn_bg.lower(),
+            light.ok_bg.lower(),
+        } - {
+            dark.window_bg.lower(),
+            dark.header_bg.lower(),
+            dark.surface.lower(),
+            dark.surface_alt.lower(),
+            dark.empty_tile.lower(),
+            dark.warn_bg.lower(),
+            dark.ok_bg.lower(),
+        }
+
+        def _collect_stale_bgs(widget: tk.Misc, banned: set[str], out: list[str]) -> None:
+            for opt in ("bg", "background"):
+                try:
+                    val = str(widget.cget(opt)).lower()
+                    if val in banned:
+                        out.append(f"{widget.winfo_class()}:{widget} ({opt}={val})")
+                        break
+                except tk.TclError:
+                    pass
+            if isinstance(widget, tk.OptionMenu):
+                try:
+                    mbg = str(widget["menu"].cget("bg")).lower()
+                    if mbg in banned:
+                        out.append(f"OptionMenu.menu:{widget} (bg={mbg})")
+                except tk.TclError:
+                    pass
+            for child in widget.winfo_children():
+                _collect_stale_bgs(child, banned, out)
+
+        root = tk.Tk()
+        root.withdraw()
+        try:
+            ctrl = GuideOverlayController(root, theme="dark", enable_hotkeys=False, repo=self.repo)
+            try:
+                # Open pantry panel and exercise every sub-mode so all widgets exist
+                ctrl.recipe_view._toggle_pantry_mode()
+                ctrl.flower_view._switch_mode("sandbox")
+                ctrl.crop_view._switch_subtab("trees")
+                ctrl.community_view._switch_subtab("codes")
+                ctrl.pin_card.render(ctrl.flower_view.get_pin_payload())
+
+                # dark -> light across all sub-modes
+                ctrl.set_theme("light")
+                for fl_mode in ("reverse", "sandbox", "dye"):
+                    ctrl.flower_view._switch_mode(fl_mode)
+                    stale: list[str] = []
+                    for top in (ctrl.window, ctrl.pin_card.window, ctrl.reticle.window):
+                        _collect_stale_bgs(top, dark_only_bgs, stale)
+                    self.assertEqual(stale, [], f"Stale dark widgets in light/{fl_mode}: {stale}")
+
+                for cr_mode in ("crops", "trees", "npk"):
+                    ctrl.crop_view._switch_subtab(cr_mode)
+                    stale = []
+                    _collect_stale_bgs(ctrl.crop_view, dark_only_bgs, stale)
+                    self.assertEqual(stale, [], f"Stale dark widgets in light/crop:{cr_mode}: {stale}")
+
+                for cm_mode in ("neighbors", "codes", "starsea"):
+                    ctrl.community_view._switch_subtab(cm_mode)
+                    stale = []
+                    _collect_stale_bgs(ctrl.community_view, dark_only_bgs, stale)
+                    self.assertEqual(stale, [], f"Stale dark widgets in light/comm:{cm_mode}: {stale}")
+
+                # light -> dark
+                ctrl.set_theme("dark")
+                stale = []
+                for top in (ctrl.window, ctrl.pin_card.window, ctrl.reticle.window):
+                    _collect_stale_bgs(top, light_only_bgs, stale)
+                self.assertEqual(stale, [], f"Stale light widgets after returning to dark: {stale}")
+            finally:
+                ctrl.destroy()
+        finally:
+            root.destroy()
+
+    def test_all_pin_payloads_and_empty_spinbox_vars(self) -> None:
+        root = tk.Tk()
+        root.withdraw()
+        try:
+            ctrl = GuideOverlayController(root, theme="dark", enable_hotkeys=False, repo=self.repo)
+            try:
+                # Simulate user clearing Spinbox text mid-edit
+                ctrl.flower_view._waters_var.set("")  # type: ignore[arg-type]
+                ctrl.crop_view._level_var.set("")  # type: ignore[arg-type]
+                ctrl.crop_view._pity_var.set("")  # type: ignore[arg-type]
+
+                for fl_mode in ("reverse", "sandbox", "dye"):
+                    ctrl.flower_view._switch_mode(fl_mode)
+                    payload = ctrl.flower_view.get_pin_payload()
+                    self.assertIn("title", payload)
+                    self.assertIn("lines", payload)
+
+                ctrl.switch_tab("recipes")
+                self.assertIn("title", ctrl._current_pin_payload())
+
+                for cr_mode in ("crops", "trees", "npk"):
+                    ctrl.crop_view._switch_subtab(cr_mode)
+                    payload = ctrl.crop_view.get_pin_payload()
+                    self.assertIn("title", payload)
+
+                ctrl.switch_tab("creatures")
+                self.assertIn("title", ctrl._current_pin_payload())
+
+                for cm_mode in ("neighbors", "codes", "starsea"):
+                    ctrl.community_view._switch_subtab(cm_mode)
+                    payload = ctrl.community_view.get_pin_payload()
+                    self.assertIn("title", payload)
+            finally:
+                ctrl.destroy()
+        finally:
+            root.destroy()
+
+    def test_no_global_mousewheel_bind_all_leak(self) -> None:
+        root = tk.Tk()
+        root.withdraw()
+        try:
+            before = root.bind_all("<MouseWheel>")
+            ctrl = GuideOverlayController(root, theme="dark", enable_hotkeys=False, repo=self.repo)
+            try:
+                self.assertEqual(root.bind_all("<MouseWheel>"), before)
+            finally:
+                ctrl.destroy()
+            self.assertEqual(root.bind_all("<MouseWheel>"), before)
+        finally:
+            root.destroy()
+
+    def test_readable_fg_contrast_guard(self) -> None:
+        # White swatch on light cream background must fall back to dark foreground
+        self.assertEqual(readable_fg("#ffffff", "#f5eedc", "#2f2217"), "#2f2217")
+        # Dark swatch on dark brown background must fall back to light foreground
+        self.assertEqual(readable_fg("#1f1914", "#2a2018", "#f4ead7"), "#f4ead7")
+        # High-contrast swatch stays intact
+        self.assertEqual(readable_fg("#d45650", "#f4ead7", "#2f2217"), "#d45650")
+
+    def test_self_check_reports_both_guide_data_files(self) -> None:
+        from fishing_intelligence.app_main import run_self_check
+
+        report = run_self_check(verify_runtime=False)
+        go = report.get("guide_overlay") or {}
+        self.assertTrue(go.get("rules_available"), report)
+        self.assertTrue(go.get("wiki_data_available"), report)
 
 
 if __name__ == "__main__":

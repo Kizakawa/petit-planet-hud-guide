@@ -33,8 +33,11 @@ def verify_installed_package(install: Path, wheel: Path, source: Path) -> None:
     with ZipFile(wheel) as archive:
         members = {name for name in archive.namelist() if name.endswith(".py")}
         assert members == expected, (expected - members, members - expected)
-        for name in sorted(expected | {f"{package}/catalog_data/{file}" for file in
-                                       ("catalog.sqlite3", "source-manifest.json")}):
+        for name in sorted(
+            expected
+            | {f"{package}/catalog_data/{file}" for file in ("catalog.sqlite3", "source-manifest.json")}
+            | {f"{package}/guide_data/{file}" for file in ("farming_rules.json", "gameta_wiki_data.json")}
+        ):
             path = installed.parent / name
             digest = hashlib.sha256((source / name).read_bytes()).digest()
             assert hashlib.sha256(archive.read(name)).digest() == digest, f"wheel differs from source: {name}"

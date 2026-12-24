@@ -105,11 +105,11 @@ try {
         Invoke-Checked $installed @('-I', '-m', 'pip', 'install', '--no-index', '--no-deps', $wheel.FullName)
         Invoke-Checked $installed @('-I', '-m', 'pip', 'check')
         Invoke-Checked $installed @('-I', '-X', 'utf8', (Join-Path $root 'tools\check_offline_catalog.py'), $installDir, $wheel.FullName, $root)
-        foreach ($module in @('app_main', 'manager_window', 'catalog', 'live', 'overlay', 'gameta_live', 'catalog_audit')) {
+        foreach ($module in @('app_main', 'manager_window', 'guide_overlay.controller', 'catalog', 'live', 'overlay', 'gameta_live', 'catalog_audit')) {
             Invoke-Checked $installed @('-I', '-X', 'utf8', '-m', "fishing_intelligence.$module", '--help')
         }
         $scriptDir = Split-Path -Parent $installed
-        foreach ($entryPoint in @('pep-hud', 'petit-planet-catalog', 'petit-planet-live', 'petit-planet-overlay',
+        foreach ($entryPoint in @('pep-hud', 'pep-hud-guide', 'petit-planet-catalog', 'petit-planet-live', 'petit-planet-overlay',
                                   'petit-planet-gameta-live', 'petit-planet-catalog-audit')) {
             $entryPointPath = Join-Path $scriptDir ($entryPoint + '.exe')
             if (-not (Test-Path -LiteralPath $entryPointPath)) {

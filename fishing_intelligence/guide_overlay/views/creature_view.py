@@ -9,7 +9,7 @@ from typing import Any, Callable
 
 from ..creature_engine import CreatureGuideEngine, current_time_bucket
 from ..models import CreatureGuideItem
-from .window import GuidePalette, IconLoader, rarity_color
+from .window import GuidePalette, IconLoader, rarity_color, style_option_menu
 
 
 _CAT_LABELS = {
@@ -53,12 +53,12 @@ class CreatureGuideView(tk.Frame):
 
     def _build_ui(self) -> None:
         p = self.palette
-        cat_row = tk.Frame(self, bg=p.window_bg, padx=8, pady=4)
-        cat_row.pack(fill="x")
+        self._cat_row = tk.Frame(self, bg=p.window_bg, padx=8, pady=4)
+        self._cat_row.pack(fill="x")
         self._cat_btns: dict[str, tk.Button] = {}
         for key, label in _CAT_LABELS.items():
             b = tk.Button(
-                cat_row,
+                self._cat_row,
                 text=label,
                 command=lambda k=key: self._set_cat(k),
                 bd=0,
@@ -70,38 +70,42 @@ class CreatureGuideView(tk.Frame):
             b.pack(side="left", padx=(0, 3))
             self._cat_btns[key] = b
 
-        tk.Button(
-            cat_row,
+        self._btn_ocr = tk.Button(
+            self._cat_row,
             text="📷 OCR",
             command=self._on_ocr_scan,
             bg=p.surface_alt,
             fg=p.fg,
+            activebackground=p.accent,
+            activeforeground=p.accent_fg,
             bd=0,
             padx=6,
             pady=3,
             font=(p.font_family, 7),
             cursor="hand2",
-        ).pack(side="right")
+        )
+        self._btn_ocr.pack(side="right")
 
-        srow = tk.Frame(self, bg=p.window_bg, padx=8, pady=2)
-        srow.pack(fill="x")
-        entry = tk.Entry(
-            srow,
+        self._search_row = tk.Frame(self, bg=p.window_bg, padx=8, pady=2)
+        self._search_row.pack(fill="x")
+        self._search_entry = tk.Entry(
+            self._search_row,
             textvariable=self._search_var,
             bg=p.surface,
             fg=p.fg,
             insertbackground=p.fg,
             relief="flat",
             highlightbackground=p.border,
+            highlightcolor=p.accent,
             highlightthickness=1,
             font=(p.font_family, 8),
         )
-        entry.pack(side="left", fill="x", expand=True, ipady=2, padx=(0, 6))
+        self._search_entry.pack(side="left", fill="x", expand=True, ipady=2, padx=(0, 6))
         self._search_var.trace_add("write", lambda *_: self._refresh_list())
 
         bucket = current_time_bucket()
-        tk.Checkbutton(
-            srow,
+        self._active_chk = tk.Checkbutton(
+            self._search_row,
             text=f"🕒 Đang ra ({bucket})",
             variable=self._active_now_var,
             command=self._refresh_list,
@@ -111,30 +115,33 @@ class CreatureGuideView(tk.Frame):
             activebackground=p.window_bg,
             activeforeground=p.accent,
             font=(p.font_family, 7, "bold"),
-        ).pack(side="right")
+        )
+        self._active_chk.pack(side="right")
 
-        frow = tk.Frame(self, bg=p.window_bg, padx=8, pady=2)
-        frow.pack(fill="x")
-        tk.Label(frow, text="Thời tiết:", bg=p.window_bg, fg=p.muted, font=(p.font_family, 7)).pack(side="left")
+        self._filter_row = tk.Frame(self, bg=p.window_bg, padx=8, pady=2)
+        self._filter_row.pack(fill="x")
+        self._lbl_weather = tk.Label(self._filter_row, text="Thời tiết:", bg=p.window_bg, fg=p.muted, font=(p.font_family, 7))
+        self._lbl_weather.pack(side="left")
         weas = self.engine.list_weathers()
-        wopt = tk.OptionMenu(frow, self._weather_var, *weas, command=lambda _v: self._refresh_list())
-        wopt.configure(bg=p.surface_alt, fg=p.fg, highlightthickness=0, bd=0, font=(p.font_family, 7), width=13)
-        wopt.pack(side="left", padx=(2, 8))
+        self._weather_menu = tk.OptionMenu(self._filter_row, self._weather_var, *weas, command=lambda _v: self._refresh_list())
+        style_option_menu(self._weather_menu, p, font_size=7, width=13)
+        self._weather_menu.pack(side="left", padx=(2, 8))
 
-        tk.Label(frow, text="Khu:", bg=p.window_bg, fg=p.muted, font=(p.font_family, 7)).pack(side="left")
+        self._lbl_zone = tk.Label(self._filter_row, text="Khu:", bg=p.window_bg, fg=p.muted, font=(p.font_family, 7))
+        self._lbl_zone.pack(side="left")
         zones = self.engine.list_zones()
-        zopt = tk.OptionMenu(frow, self._zone_var, *zones, command=lambda _v: self._refresh_list())
-        zopt.configure(bg=p.surface_alt, fg=p.fg, highlightthickness=0, bd=0, font=(p.font_family, 7), width=7)
-        zopt.pack(side="left", padx=2)
+        self._zone_menu = tk.OptionMenu(self._filter_row, self._zone_var, *zones, command=lambda _v: self._refresh_list())
+        style_option_menu(self._zone_menu, p, font_size=7, width=7)
+        self._zone_menu.pack(side="left", padx=2)
 
-        split = tk.Frame(self, bg=p.window_bg, padx=8, pady=4)
-        split.pack(fill="both", expand=True)
+        self._split = tk.Frame(self, bg=p.window_bg, padx=8, pady=4)
+        self._split.pack(fill="both", expand=True)
 
-        list_wrap = tk.Frame(split, bg=p.surface, width=182, highlightbackground=p.border, highlightthickness=1)
-        list_wrap.pack(side="left", fill="y", padx=(0, 6))
-        list_wrap.pack_propagate(False)
+        self._list_wrap = tk.Frame(self._split, bg=p.surface, width=182, highlightbackground=p.border, highlightthickness=1)
+        self._list_wrap.pack(side="left", fill="y", padx=(0, 6))
+        self._list_wrap.pack_propagate(False)
         self._listbox = tk.Listbox(
-            list_wrap,
+            self._list_wrap,
             bg=p.surface,
             fg=p.fg,
             selectbackground=p.accent,
@@ -144,13 +151,13 @@ class CreatureGuideView(tk.Frame):
             activestyle="none",
             font=(p.font_family, 8),
         )
-        sb = tk.Scrollbar(list_wrap, orient="vertical", command=self._listbox.yview)
+        sb = tk.Scrollbar(self._list_wrap, orient="vertical", command=self._listbox.yview)
         self._listbox.configure(yscrollcommand=sb.set)
         self._listbox.pack(side="left", fill="both", expand=True, padx=2, pady=2)
         sb.pack(side="right", fill="y")
         self._listbox.bind("<<ListboxSelect>>", self._on_select)
 
-        self._detail_box = tk.Frame(split, bg=p.surface, padx=10, pady=8, highlightbackground=p.border, highlightthickness=1)
+        self._detail_box = tk.Frame(self._split, bg=p.surface, padx=10, pady=8, highlightbackground=p.border, highlightthickness=1)
         self._detail_box.pack(side="left", fill="both", expand=True)
 
     def _set_cat(self, cat: str) -> None:
@@ -239,7 +246,7 @@ class CreatureGuideView(tk.Frame):
         tb = tk.Frame(hdr, bg=p.surface)
         tb.pack(side="left", fill="x", expand=True)
         tk.Label(
-            tb, text=cr.name_vi, bg=p.surface, fg=rarity_color(cr.rarity) if cr.rarity in ("q-gold", "q-purple") else p.fg,
+            tb, text=cr.name_vi, bg=p.surface, fg=rarity_color(cr.rarity, is_dark=p.is_dark) if cr.rarity in ("q-gold", "q-purple") else p.fg,
             font=(p.font_family, 10, "bold"), anchor="w", wraplength=145, justify="left",
         ).pack(fill="x")
         if cr.name_en:
@@ -277,4 +284,40 @@ class CreatureGuideView(tk.Frame):
     def apply_theme(self, palette: GuidePalette) -> None:
         self.palette = palette
         self.configure(bg=palette.window_bg)
+        self._cat_row.configure(bg=palette.window_bg)
+        self._btn_ocr.configure(
+            bg=palette.surface_alt,
+            fg=palette.fg,
+            activebackground=palette.accent,
+            activeforeground=palette.accent_fg,
+        )
+        self._search_row.configure(bg=palette.window_bg)
+        self._search_entry.configure(
+            bg=palette.surface,
+            fg=palette.fg,
+            insertbackground=palette.fg,
+            highlightbackground=palette.border,
+            highlightcolor=palette.accent,
+        )
+        self._active_chk.configure(
+            bg=palette.window_bg,
+            fg=palette.accent,
+            selectcolor=palette.surface,
+            activebackground=palette.window_bg,
+            activeforeground=palette.accent,
+        )
+        self._filter_row.configure(bg=palette.window_bg)
+        self._lbl_weather.configure(bg=palette.window_bg, fg=palette.muted)
+        style_option_menu(self._weather_menu, palette, font_size=7, width=13)
+        self._lbl_zone.configure(bg=palette.window_bg, fg=palette.muted)
+        style_option_menu(self._zone_menu, palette, font_size=7, width=7)
+        self._split.configure(bg=palette.window_bg)
+        self._list_wrap.configure(bg=palette.surface, highlightbackground=palette.border)
+        self._listbox.configure(
+            bg=palette.surface,
+            fg=palette.fg,
+            selectbackground=palette.accent,
+            selectforeground=palette.accent_fg,
+        )
+        self._detail_box.configure(bg=palette.surface, highlightbackground=palette.border)
         self._refresh_list()
