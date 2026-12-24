@@ -1,0 +1,241 @@
+{
+  "source_url": "https://gameta.gg/petit-planet/vi/",
+  "updated_at": "2026-12-25",
+  "redeem_steps_vi": [
+    "Mở Cài Đặt trong game → vào mục Tài Khoản.",
+    "Chọn Mã Đổi → nhập chính xác mã (không có dấu cách) → Xác Nhận.",
+    "Mở Hộp Thư Bay để nhận phần thưởng."
+  ],
+  "active_codes": [
+    {"code": "PEPXMAS1225", "rewards_vi": "Mầm Luca ×20, Pháo Que Lục ×2", "expires_vi": "31/12/2026 23:59 (UTC+8)", "added_vi": "24/12/2026", "is_new": true},
+    {"code": "PTPL1204LOOPY", "rewards_vi": "Xu ×100, Quặng Sắt ×2", "expires_vi": "Chưa công bố", "added_vi": "12/12/2026", "is_new": false},
+    {"code": "PTPL1204WINX", "rewards_vi": "Xu ×100, Gỗ Thô ×10", "expires_vi": "Chưa công bố", "added_vi": "12/12/2026", "is_new": false},
+    {"code": "PTPL1204MIRALA", "rewards_vi": "Xu ×100, Mảnh Gỗ Vỡ ×10", "expires_vi": "Chưa công bố", "added_vi": "12/12/2026", "is_new": false},
+    {"code": "PTPL1204PLANET", "rewards_vi": "Xu ×100, Vỏ Sò Vỡ ×10", "expires_vi": "Chưa công bố", "added_vi": "12/12/2026", "is_new": false},
+    {"code": "PTPL1204LIFE3", "rewards_vi": "Thạch Anh ×3", "expires_vi": "Chưa công bố", "added_vi": "12/12/2026", "is_new": false},
+    {"code": "PTPL1204LIFESIM", "rewards_vi": "Đá Chế Tác ×8", "expires_vi": "Chưa công bố", "added_vi": "12/12/2026", "is_new": false},
+    {"code": "PTPLCOZYGIFT", "rewards_vi": "Còi Biển Kỳ Vật ×5", "expires_vi": "05/01/2027 23:59 (UTC+8)", "added_vi": "11/12/2026", "is_new": false},
+    {"code": "PTPL1204GA", "rewards_vi": "Xu ×100, Mảnh Gỗ Vỡ ×10, Đá Chế Tác ×8", "expires_vi": "Chưa công bố", "added_vi": "06/12/2026", "is_new": false},
+    {"code": "PTPL1204SMURFS", "rewards_vi": "Gỗ Lửa ×10, Xu ×100", "expires_vi": "24/02/2027 23:59 (UTC+8)", "added_vi": "04/12/2026", "is_new": false},
+    {"code": "PTPL1204CHIITAN", "rewards_vi": "Thạch Anh ×2, Xu ×100", "expires_vi": "Chưa công bố", "added_vi": "04/12/2026", "is_new": false},
+    {"code": "PTPL1204MUFFIN", "rewards_vi": "Xu ×100, Mảnh Gỗ Vỡ ×10", "expires_vi": "Chưa công bố", "added_vi": "04/12/2026", "is_new": false},
+    {"code": "PTPL1204COZY", "rewards_vi": "Thạch Anh ×3, Mầm Luca ×60", "expires_vi": "24/02/2027 23:59 (UTC+8)", "added_vi": "04/12/2026", "is_new": false},
+    {"code": "EB6BZW2FK4YV", "rewards_vi": "Còi Biển Nhỏ ×1, Mầm Luca ×60", "expires_vi": "24/02/2027 23:59 (UTC+8)", "added_vi": "03/12/2026", "is_new": false},
+    {"code": "CUPTPL1204", "rewards_vi": "Thạch Anh ×1, Đá Chế Tác ×10, Xu ×100", "expires_vi": "24/02/2027 23:59 (UTC+8)", "added_vi": "28/11/2026", "is_new": false},
+    {"code": "PTPL1204", "rewards_vi": "Còi Biển Kỳ Vật ×10", "expires_vi": "03/01/2027 10:00 (UTC+8)", "added_vi": "01/11/2026", "is_new": false}
+  ],
+  "expired_codes": [
+    {"code": "9T7BHKY6WLQD", "rewards_vi": "Xu ×50", "expires_vi": "24/12/2026 23:59 (UTC+8)", "added_vi": "", "is_new": false},
+    {"code": "8BPTGJZNWM8Z", "rewards_vi": "Xu ×50", "expires_vi": "17/12/2026 23:59 (UTC+8)", "added_vi": "", "is_new": false}
+  ],
+  "neighbors": [
+    {
+      "slug": "dorjelang", "name": "Dorjelang", "nickname": "Lang", "icon_id": 1011,
+      "region": "Hexia", "planet": "Hành Tinh Nhỏ Ráng Chiều", "birthday": "2 tháng 5",
+      "traits": ["Chuyên Gia Đốn Cây", "Người Đam Mê Câu Cá", "Cao Thủ Mò Ốc"],
+      "lv4_unlock": "Động Tác: Vũ Điệu Tashi",
+      "signature_dish": "Thang Dược Đông Trùng Hạ Thảo",
+      "preferred_tag": "Đỏ (Hoa 14 · Nội Thất 54 · Trang Phục 63)",
+      "favorite_items": ["Thang Dược Đông Trùng Hạ Thảo", "Rương Làm Mũ Mây Lững Lờ", "Hoa Mười Giờ Ráng Gấm", "Hồ Suối Nóng Tuyết Ngự Mai"],
+      "role_vi": "Hàng xóm Biển Sao"
+    },
+    {
+      "slug": "heyu", "name": "Heyu", "nickname": "Heyu", "icon_id": 1019,
+      "region": "Hexia", "planet": "Hành Tinh Của Heyu", "birthday": "15 tháng 2",
+      "traits": ["Người Đam Mê Đập Quặng", "Người Đam Mê Đốn Cây", "Cao Thủ Thu Hoạch"],
+      "lv4_unlock": "Mầm Luca ×10 · Đá Tiên Hạc Ngự Mai",
+      "signature_dish": "Địa Tam Tiên",
+      "preferred_tag": "Trắng (Nội Thất 219 · Hoa 23 · Trang Phục 209)",
+      "favorite_items": ["Địa Tam Tiên", "Bộ Thư Pháp Hạc Trường Sinh", "Bếp Đun Trà Nhàn Nhã", "Hạt Giống Thông Đón Khách"],
+      "role_vi": "Hàng xóm Biển Sao"
+    },
+    {
+      "slug": "isaki", "name": "Isaki", "nickname": "Kokoro", "icon_id": 1009,
+      "region": "Hexia", "planet": "Hành Tinh Nhỏ Sơn Dã", "birthday": "22 tháng 7",
+      "traits": ["Người Đam Mê Đập Quặng", "Người Đam Mê Đốn Cây", "Cao Thủ Bắt Sâu"],
+      "lv4_unlock": "Động Tác: Biến Hình",
+      "signature_dish": "Bánh Gạo Kabuto",
+      "preferred_tag": "Bọ Cánh Cứng (Sinh Vật 29)",
+      "favorite_items": ["Bánh Gạo Kabuto", "Bọ Kabuto", "Ổ Cún Mộc Mạc", "Tượng Daikabutomaru Vàng"],
+      "role_vi": "Hàng xóm Biển Sao"
+    },
+    {
+      "slug": "manna", "name": "Manna", "nickname": "Mannie", "icon_id": 11,
+      "region": "Hexia", "planet": "Hành Tinh Của Manna", "birthday": "22 tháng 2",
+      "traits": ["Cao Thủ Đập Quặng", "Chuyên Gia Đốn Cây", "Người Đam Mê Mò Ốc"],
+      "lv4_unlock": "Động Tác: Vịnh Xuân",
+      "signature_dish": "",
+      "preferred_tag": "Đen (Hoa 4 · Trang Phục 117 · Nội Thất 56)",
+      "favorite_items": ["Mộc Nhân Rừng Đào Kiếm Hiệp", "Cọc Hoa Mai Rừng Đào Kiếm Hiệp", "Máy Chiếu Chuyên Nghiệp", "Violet Nhung Sương"],
+      "role_vi": "Hàng xóm Biển Sao"
+    },
+    {
+      "slug": "yunguo", "name": "Yunguo", "nickname": "Blushberry", "icon_id": 1010,
+      "region": "Hexia", "planet": "Hành Tinh Nhỏ Nhất Diệp", "birthday": "19 tháng 9",
+      "traits": ["Người Đam Mê Bắt Sâu", "Cao Thủ Thu Hoạch"],
+      "lv4_unlock": "Động Tác: Bát Đoạn Cẩm",
+      "signature_dish": "Đá Xay Táo Tre",
+      "preferred_tag": "Trang Trí Nông Trại (Nội Thất 23)",
+      "favorite_items": ["Đá Xay Táo Tre", "Cơm Chiên Rau Củ Bà Nấu", "Táo", "Tre"],
+      "role_vi": "Hàng xóm Biển Sao"
+    },
+    {
+      "slug": "tika", "name": "Tika", "nickname": "Cục Lông", "icon_id": 1018,
+      "region": "Taffeh", "planet": "Hành Tinh Của Tika", "birthday": "16 tháng 8",
+      "traits": ["Người Đam Mê Câu Cá", "Người Đam Mê Bắt Sâu", "Cao Thủ Mò Ốc", "Cao Thủ Thu Hoạch"],
+      "lv4_unlock": "Tiết Thực Hành Làm Cỏ (nhờ Tika dọn cỏ dại) · Động Tác: Ăn Vạ",
+      "signature_dish": "Donut Bạch Quả",
+      "preferred_tag": "Sợi Len (Trang Phục 44 · Nội Thất 1)",
+      "favorite_items": ["Donut Bạch Quả", "Bơ", "Kính Râm Mắt Mèo Đen Thời Trang", "Hộp Thí Nghiệm Trái Cây Vui Nhộn"],
+      "role_vi": "Hàng xóm Biển Sao"
+    },
+    {
+      "slug": "msafiri", "name": "Msafiri", "nickname": "Tai Thính", "icon_id": 1013,
+      "region": "Taffeh", "planet": "Hành tinh của Msafiri", "birthday": "8 tháng 8",
+      "traits": ["Người Đam Mê Đập Quặng", "Chuyên Gia Đốn Cây", "Cao Thủ Câu Cá", "Người Đam Mê Bắt Sâu"],
+      "lv4_unlock": "Động Tác: Cổ Vũ",
+      "signature_dish": "",
+      "preferred_tag": "Xiên Nướng",
+      "favorite_items": ["Đống Rơm Gặt Lúa Mạch", "Chậu Xương Rồng Hoa Vàng", "Mèo Vằn Bông Handmade", "Giày Thể Thao Cam Mặt Trời Chói Chang", "Cỏ Lăn Xavan Hoàng Hôn"],
+      "role_vi": "Hàng xóm Biển Sao"
+    },
+    {
+      "slug": "harpeno", "name": "Harpeno", "nickname": "Harps", "icon_id": 1017,
+      "region": "Taffeh", "planet": "Hành tinh của Harpeno", "birthday": "7 tháng 12",
+      "traits": ["Cao Thủ Bắt Sâu", "Người Đam Mê Mò Ốc", "Người Đam Mê Thu Hoạch"],
+      "lv4_unlock": "Động Tác: Qua",
+      "signature_dish": "Carapulcra Hầm",
+      "preferred_tag": "Đa Sắc (Nội Thất 114 · Trang Phục 4)",
+      "favorite_items": ["Carapulcra Hầm", "Đèn Tạo Không Gian Ánh Bạc", "Tủ Sách Nạp Năng Lượng Ánh Bạc", "Trạm Sạc Xe Điện"],
+      "role_vi": "Hàng xóm Biển Sao"
+    },
+    {
+      "slug": "medowlyn", "name": "Medowlyn", "nickname": "Xù Bông", "icon_id": 12,
+      "region": "Norvan", "planet": "Hành Tinh Nhỏ Muối Anh Đào", "birthday": "5 tháng 7",
+      "traits": ["Người Đam Mê Đốn Cây", "Người Đam Mê Bắt Sâu", "Cao Thủ Thu Hoạch"],
+      "lv4_unlock": "Mầm Luca ×10 · Ghế Đôi Hoa Leo",
+      "signature_dish": "Bánh Quy Đám Mây",
+      "preferred_tag": "Gấu Bông (Nội Thất 20)",
+      "favorite_items": ["Bánh Quy Đám Mây", "Cỏ Dại", "Áo Choàng Ngủ Trăng Thơ", "Gấu Bông Mây Bồng"],
+      "role_vi": "Hàng xóm Biển Sao"
+    },
+    {
+      "slug": "rebella", "name": "Rebella", "nickname": "Viên Đá Nhỏ Nổi Loạn", "icon_id": 1008,
+      "region": "Norvan", "planet": "Hành Tinh Nhỏ Huỳnh Thạch", "birthday": "9 tháng 2",
+      "traits": ["Cao Thủ Đập Quặng", "Người Đam Mê Câu Cá", "Người Đam Mê Mò Ốc"],
+      "lv4_unlock": "Mầm Luca ×10 · Cổng Vòm Huỳnh Thạch Xanh Xám",
+      "signature_dish": "Nấm Thịt Nướng BBQ",
+      "preferred_tag": "Xanh Lá (Nội Thất 173 · Trang Phục 92 · Hoa 3)",
+      "favorite_items": ["Nấm Thịt Nướng BBQ", "Quặng Goldflux", "Cầu Hoa Miền Hoa Nở", "Hồ Ước Nguyện Miền Hoa Nở"],
+      "role_vi": "Hàng xóm Biển Sao"
+    },
+    {
+      "slug": "nerina", "name": "Nerina", "nickname": "", "icon_id": 1015,
+      "region": "Biển Sao", "planet": "Đảo Biển Sao", "birthday": "8 tháng 6",
+      "traits": ["Người Đam Mê Câu Cá", "Người Đam Mê Bắt Sâu", "Người Đam Mê Thu Hoạch"],
+      "lv4_unlock": "Buổi Độc Diễn Bên Bờ Biển (tiếng hát khiến sinh vật biển nán lại)",
+      "signature_dish": "",
+      "preferred_tag": "Sinh vật biển",
+      "favorite_items": [],
+      "role_vi": "Hàng xóm Biển Sao"
+    },
+    {
+      "slug": "elsasani", "name": "Elsasani", "nickname": "Sani", "icon_id": 5,
+      "region": "Khu Trại", "planet": "Hành tinh của bạn", "birthday": "14 tháng 2",
+      "traits": [], "lv4_unlock": "", "signature_dish": "", "preferred_tag": "", "favorite_items": [],
+      "role_vi": "Trưởng Nhà Ga trên hành tinh"
+    },
+    {
+      "slug": "glenn", "name": "Glenn", "nickname": "", "icon_id": 3,
+      "region": "Khu Trại", "planet": "Hành tinh của bạn", "birthday": "1 tháng 5",
+      "traits": [], "lv4_unlock": "", "signature_dish": "", "preferred_tag": "", "favorite_items": [],
+      "role_vi": "Chủ Tiệm Của Glenn (bán hạt giống & đồ dùng hằng ngày)"
+    },
+    {
+      "slug": "mobai", "name": "Mobai", "nickname": "", "icon_id": 1007,
+      "region": "Khu Trại", "planet": "Hành tinh của bạn", "birthday": "19 tháng 2",
+      "traits": [], "lv4_unlock": "", "signature_dish": "", "preferred_tag": "", "favorite_items": [],
+      "role_vi": "Phụ trách Gói Kiến Trúc tại Khu Trại"
+    },
+    {
+      "slug": "mors", "name": "Mors", "nickname": "", "icon_id": 7,
+      "region": "Khu Trại", "planet": "Hành tinh của bạn", "birthday": "8 tháng 12",
+      "traits": [], "lv4_unlock": "", "signature_dish": "", "preferred_tag": "", "favorite_items": [],
+      "role_vi": "Quản lý Vạn Tượng Hội Quán (chăm sóc bộ sưu tập sinh vật)"
+    },
+    {
+      "slug": "trixie", "name": "Trixie", "nickname": "", "icon_id": 16,
+      "region": "Khu Trại", "planet": "Hành tinh của bạn", "birthday": "1 tháng 4",
+      "traits": [], "lv4_unlock": "", "signature_dish": "", "preferred_tag": "", "favorite_items": [],
+      "role_vi": "Phát thanh viên thực tập & người dẫn chương trình"
+    }
+  ],
+  "starsea_zones": [
+    {
+      "zone_code": "H83",
+      "name_vi": "Khu H83 Hexia",
+      "encounters": [
+        "Manna — Đảo Sân Khấu Ngẫu Hứng",
+        "Isaki — Đảo Côn Trùng Dân Dã (trừ khi nhà ở Hexia)",
+        "Dorjelang — Đảo Biển Hoàng Hôn"
+      ],
+      "islands": [
+        "Đảo Mỏ Xám", "Đảo Đêm Rừng Tre", "Đảo Vườn Tỏi", "Đảo Lửa Đêm",
+        "Đảo Giữa Hồ", "Đảo Ven Biển", "Đảo Gió Thu", "Đảo Hai Bãi",
+        "Đảo Hoa Viên", "Đảo Cối Nước", "Đảo Nhà Nhỏ", "Đảo Đá Ngầm"
+      ]
+    },
+    {
+      "zone_code": "T31",
+      "name_vi": "Khu T31 Taffeh",
+      "encounters": [
+        "Msafiri — Đảo Hành Trình Cỏ Cây (trừ khi nhà ở Taffeh)",
+        "Harpeno — Đảo Giao Lộ Tuần Tra",
+        "Tika — Đảo Trĩu Quả"
+      ],
+      "islands": [
+        "Đảo Thung Lũng", "Đảo Bờ Đêm", "Đảo Vườn Trái Cây", "Đảo Bến Cảng",
+        "Đảo Hàng Rào", "Đảo Thác Cao", "Đảo Gai Xương Rồng", "Đảo Chợ Đêm",
+        "Đảo Hang Xanh", "Đảo Dạ Trùng", "Đảo Bình Gốm", "Đảo Hũ Nhỏ"
+      ]
+    },
+    {
+      "zone_code": "H84",
+      "name_vi": "Mùa Tuyết Phủ · Hexia H84",
+      "encounters": [
+        "Medowlyn — Đảo Giấc Ngủ Trên Mây",
+        "Rebella — Đảo Quặng Đá Lạc Lối",
+        "Heyu — Đảo Cố Viên Xưa"
+      ],
+      "islands": [
+        "Đảo Tuyết Khoáng", "Đảo Dâu Tuyết", "Đảo Suối Tuyết", "Đảo Đường Đi",
+        "Đảo Điền Viên", "Đảo Hồ Nhỏ", "Đảo Suối Thông", "Đảo Bãi Biển",
+        "Đảo Sóng Tuyết", "Đảo Trạm Tuyết", "Đảo Đồng Tuyết", "Đảo Tôm Hùm"
+      ]
+    }
+  ],
+  "star_drop_tables": [
+    {
+      "id": "shooting_star",
+      "name_vi": "Sao Băng",
+      "method_vi": "Bắt bằng Vợt Côn Trùng khi sao băng bay qua.",
+      "summary_vi": "60% Xu · 30% Công Thức · 10% Nguyên liệu",
+      "drops_vi": [
+        "50 Xu (30%) · 100 Xu (30%)",
+        "Công Thức nấu ăn / chế tạo ngẫu nhiên (30%)",
+        "Gỗ Lửa ×4 · Gỗ Thô ×4 · Mảnh Gỗ Vỡ ×5 · Đá Vụn ×5 · Nhựa Cây ×2 (~1,7% mỗi loại)"
+      ]
+    },
+    {
+      "id": "drifting_star",
+      "name_vi": "Ngôi Sao Trôi Dạt",
+      "method_vi": "Nhặt trực tiếp trên bãi biển hành tinh của bạn.",
+      "summary_vi": "70% Nguyên liệu · 20% Nội Thất · 10% Xu",
+      "drops_vi": [
+        "Gỗ Lửa ×3 · Gỗ Thô ×3 · Mảnh Gỗ Vỡ ×5 · Nhựa Cây · Quặng Sắt · Thạch Anh · Đá Vụn (~10% mỗi loại)",
+        "Nội Thất ngẫu nhiên (20%)",
+        "50 Xu (10%)"
+      ]
+    }
+  ]
+}

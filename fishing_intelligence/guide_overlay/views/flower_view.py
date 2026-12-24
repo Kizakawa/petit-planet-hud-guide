@@ -42,12 +42,19 @@ class FlowerGuideView(tk.Frame):
                 default_sp = k
                 break
 
-        self._mode = "reverse"  # "reverse" | "sandbox"
+        self._mode = "reverse"  # "reverse" | "sandbox" | "dye"
         self._species_key = default_sp
         self._species_var = tk.StringVar(value=engine.repo.species_names_vi.get(default_sp, ""))
         self._search_var = tk.StringVar(value="")
         self._selected_flower_id: int | None = None
         self._current_plan: FlowerLayoutPlan | None = None
+
+        # Hair dye mixer state
+        dye_colors = engine.list_hair_dye_colors()
+        fl_colors = engine.list_hair_dye_flower_colors()
+        self._target_dye_var = tk.StringVar(value=dye_colors[0][0] if dye_colors else "Trắng")
+        self._dye_fl_a_var = tk.StringVar(value=fl_colors[0] if fl_colors else "Đỏ")
+        self._dye_fl_b_var = tk.StringVar(value=fl_colors[1] if len(fl_colors) > 1 else "Xanh Cổ Vịt")
 
         # Sandbox state
         self._grid_size = 3
@@ -81,15 +88,27 @@ class FlowerGuideView(tk.Frame):
 
         self._btn_sbx = tk.Button(
             top,
-            text="🧪 Sa bàn & Quét",
+            text="🧪 Sa bàn",
             command=lambda: self._switch_mode("sandbox"),
             bd=0,
-            padx=10,
+            padx=9,
             pady=4,
             font=(p.font_family, 8, "bold"),
             cursor="hand2",
         )
-        self._btn_sbx.pack(side="left")
+        self._btn_sbx.pack(side="left", padx=(0, 4))
+
+        self._btn_dye = tk.Button(
+            top,
+            text="🎨 Nhuộm Tóc",
+            command=lambda: self._switch_mode("dye"),
+            bd=0,
+            padx=9,
+            pady=4,
+            font=(p.font_family, 8, "bold"),
+            cursor="hand2",
+        )
+        self._btn_dye.pack(side="left")
 
         tk.Button(
             top,
@@ -221,6 +240,14 @@ class FlowerGuideView(tk.Frame):
 
     def get_pin_payload(self) -> dict[str, Any]:
         p = self.palette
+        if self._mode == "dye":
+            mix = self.engine.mix_flower_colors_for_dye(self._dye_fl_a_var.get(), self._dye_fl_b_var.get())
+            if mix is not None:
+                return {
+                    "title": f"🎨 Nhuộm tóc: {mix.dye_color_vi}",
+                    "subtitle": "Tiệm Tóc Ma Thuật (Nimue)",
+                    "lines": (f"• {mix.flower_color_a_vi} + {mix.flower_color_b_vi}", f"• 6 sắc độ: {', '.join(mix.shades[:3])}..."),
+                }
         if self._mode == "reverse" and self._current_plan is not None:
             plan = self._current_plan
             grid_data = []
@@ -288,11 +315,102 @@ class FlowerGuideView(tk.Frame):
             bg=p.accent if self._mode == "sandbox" else p.surface_alt,
             fg=p.accent_fg if self._mode == "sandbox" else p.fg,
         )
+        self._btn_dye.configure(
+            bg=p.accent if self._mode == "dye" else p.surface_alt,
+            fg=p.accent_fg if self._mode == "dye" else p.fg,
+        )
         self._clear_body()
         if self._mode == "reverse":
             self._render_reverse_mode()
+        elif self._mode == "dye":
+            self._render_hair_dye_mode()
         else:
             self._render_sandbox_mode()
+
+    def _render_hair_dye_mode(self) -> None:
+        p = self.palette
+        dye_colors = self.engine.list_hair_dye_colors()
+        fl_colors = self.engine.list_hair_dye_flower_colors()
+
+        # Forward mixer: pick 2 flower colors -> hair dye + 6 shades
+        mcard = tk.Frame(self._body, bg=p.surface, padx=10, pady=8, highlightbackground=p.border, highlightthickness=1)
+        mcard.pack(fill="x", pady=(0, 6))
+        tk.Label(
+            mcard, text="Phối 2 màu hoa → Màu tóc (45 công thức Gameta)",
+            bg=p.surface, fg=p.accent, font=(p.font_family, 8, "bold"), anchor="w",
+        ).pack(fill="x", pady=(0, 4))
+
+        mrow = tk.Frame(mcard, bg=p.surface)
+        mrow.pack(fill="x", pady=(0, 6))
+        ma = tk.OptionMenu(mrow, self._dye_fl_a_var, *fl_colors, command=lambda _v: self._render_mode())
+        ma.configure(bg=p.surface_alt, fg=p.fg, highlightthickness=0, bd=0, font=(p.font_family, 8))
+        ma.pack(side="left")
+        tk.Label(mrow, text="  +  ", bg=p.surface, fg=p.accent, font=(p.font_family, 9, "bold")).pack(side="left")
+        mb = tk.OptionMenu(mrow, self._dye_fl_b_var, *fl_colors, command=lambda _v: self._render_mode())
+        mb.configure(bg=p.surface_alt, fg=p.fg, highlightthickness=0, bd=0, font=(p.font_family, 8))
+        mb.pack(side="left")
+
+        mix = self.engine.mix_flower_colors_for_dye(self._dye_fl_a_var.get(), self._dye_fl_b_var.get())
+        if mix is not None:
+            tk.Label(
+                mcard, text=f"= Tóc {mix.dye_color_vi} (chọn 1 trong 6 sắc độ ở Tiệm Tóc Ma Thuật)",
+                bg=p.surface, fg=p.fg, font=(p.font_family, 9, "bold"), anchor="w", wraplength=375, justify="left",
+            ).pack(fill="x", pady=(0, 4))
+            sw = tk.Frame(mcard, bg=p.surface)
+            sw.pack(fill="x", pady=(0, 4))
+            for sh in mix.shades:
+                box = tk.Frame(sw, bg=sh, width=42, height=24, highlightbackground=p.border, highlightthickness=1)
+                box.pack(side="left", padx=2)
+                box.pack_propagate(False)
+        else:
+            tk.Label(
+                mcard, text="Hãy chọn 2 màu hoa khác nhau (chỉ tổ hợp 2 màu khác nhau mới hiện bảng chuẩn).",
+                bg=p.warn_bg, fg=p.warn_fg, font=(p.font_family, 8), padx=5, pady=3, anchor="w", wraplength=375,
+            ).pack(fill="x")
+
+        # Reverse lookup: target hair color -> all flower combos
+        rcard = tk.Frame(self._body, bg=p.surface, padx=10, pady=8, highlightbackground=p.border, highlightthickness=1)
+        rcard.pack(fill="x", pady=(0, 6))
+        tk.Label(
+            rcard, text="Chọn màu tóc đích → Mọi cặp hoa phối ra:",
+            bg=p.surface, fg=p.accent, font=(p.font_family, 8, "bold"), anchor="w",
+        ).pack(fill="x", pady=(0, 4))
+        cgrid = tk.Frame(rcard, bg=p.surface)
+        cgrid.pack(fill="x", pady=(0, 6))
+        for idx, (dname, dhex, _shades) in enumerate(dye_colors):
+            active = dname == self._target_dye_var.get()
+            tk.Button(
+                cgrid, text=f"● {dname}",
+                command=lambda n=dname: (self._target_dye_var.set(n), self._render_mode()),
+                bg=p.surface_alt if active else p.surface,
+                fg=dhex,
+                highlightbackground=p.accent if active else p.border,
+                highlightthickness=2 if active else 1,
+                bd=0, padx=5, pady=2, font=(p.font_family, 7, "bold" if active else "normal"), cursor="hand2",
+            ).grid(row=idx // 4, column=idx % 4, sticky="ew", padx=2, pady=2)
+            cgrid.grid_columnconfigure(idx % 4, weight=1)
+
+        recipes = self.engine.find_dyes_by_target(self._target_dye_var.get())
+        if recipes and recipes[0].shades:
+            sw2 = tk.Frame(rcard, bg=p.surface)
+            sw2.pack(fill="x", pady=(0, 4))
+            for sh in recipes[0].shades:
+                box = tk.Frame(sw2, bg=sh, width=38, height=18, highlightbackground=p.border, highlightthickness=1)
+                box.pack(side="left", padx=2)
+                box.pack_propagate(False)
+        for rec in recipes:
+            tk.Label(
+                rcard, text=f"• Hoa {rec.flower_color_a_vi}  +  Hoa {rec.flower_color_b_vi}  →  {rec.dye_color_vi}",
+                bg=p.surface, fg=p.fg, font=(p.font_family, 8), anchor="w",
+            ).pack(fill="x", pady=1)
+
+        tk.Button(
+            self._body,
+            text="📌 Ghim công thức nhuộm lên game (Alt+P)",
+            command=lambda: self._on_pin(self.get_pin_payload()),
+            bg=p.accent, fg=p.accent_fg, bd=0, padx=10, pady=5,
+            font=(p.font_family, 8, "bold"), cursor="hand2",
+        ).pack(fill="x", pady=(2, 0))
 
     def _render_reverse_mode(self) -> None:
         p = self.palette

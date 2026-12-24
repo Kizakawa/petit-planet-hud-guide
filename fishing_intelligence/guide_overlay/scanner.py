@@ -113,6 +113,8 @@ class TooltipOcrScanner:
                 _try_match("flower", fl.entity_id, fl.name_vi, fl.name_en, raw, norm)
             for fam in self.repo.crop_families:
                 _try_match("crop", fam.family_key, fam.name_vi, fam.name_en, raw, norm)
+            for cr in self.repo.creatures:
+                _try_match("creature", cr.entity_id, cr.name_vi, cr.name_en, raw, norm)
         return best
 
     def scan_image(self, image: Image.Image) -> OcrMatchResult | None:

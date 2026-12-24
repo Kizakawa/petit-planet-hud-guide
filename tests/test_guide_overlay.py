@@ -12,6 +12,8 @@ import numpy as np
 from PIL import Image, ImageDraw
 
 from fishing_intelligence.guide_overlay import (
+    CommunityGuideEngine,
+    CreatureGuideEngine,
     CropTreeGuideEngine,
     FlowerBreedingEngine,
     FlowerGridVisionScanner,
@@ -21,6 +23,7 @@ from fishing_intelligence.guide_overlay import (
     TooltipOcrScanner,
     get_default_repository,
 )
+from fishing_intelligence.guide_overlay.gameta_sync import parse_gameta_codes_html
 from fishing_intelligence.guide_overlay.views.window import compute_drawer_geometry
 
 
@@ -31,6 +34,8 @@ class GuideOverlayTests(unittest.TestCase):
         cls.flower_engine = FlowerBreedingEngine(cls.repo)
         cls.recipe_engine = RecipeLookupEngine(cls.repo)
         cls.crop_engine = CropTreeGuideEngine(cls.repo)
+        cls.creature_engine = CreatureGuideEngine(cls.repo)
+        cls.community_engine = CommunityGuideEngine(cls.repo)
 
     def test_repository_catalog_integrity(self) -> None:
         species = self.flower_engine.list_species()
@@ -210,6 +215,8 @@ class GuideOverlayTests(unittest.TestCase):
                 self.assertEqual(ctrl.state, "drawer")
                 ctrl.switch_tab("recipes")
                 ctrl.switch_tab("crops")
+                ctrl.switch_tab("creatures")
+                ctrl.switch_tab("community")
                 ctrl.switch_tab("flowers")
                 ctrl.toggle_pin()
                 self.assertEqual(ctrl.state, "pin")
@@ -226,6 +233,70 @@ class GuideOverlayTests(unittest.TestCase):
                 ctrl.destroy()
         finally:
             root.destroy()
+
+    def test_hair_dye_mixer_45_combos(self) -> None:
+        self.assertEqual(len(self.repo.hair_dye_recipes), 45)
+        mix = self.flower_engine.mix_flower_colors_for_dye("Đỏ", "Xanh Cổ Vịt")
+        self.assertIsNotNone(mix)
+        self.assertEqual(mix.dye_color_vi, "Trắng")
+        self.assertEqual(len(mix.shades), 6)
+        rev = self.flower_engine.find_dyes_by_target("Trắng")
+        self.assertGreaterEqual(len(rev), 1)
+        self.assertEqual(len(self.flower_engine.list_hair_dye_flower_colors()), 10)
+
+    def test_creatures_active_now_and_filters(self) -> None:
+        self.assertEqual(len(self.repo.creatures), 317)
+        day_list = self.creature_engine.search_creatures(active_now=True, current_hour=12)
+        night_list = self.creature_engine.search_creatures(active_now=True, current_hour=22)
+        self.assertTrue(day_list and night_list)
+        # Day-only creature must not appear at 22:00
+        self.assertFalse(any(c.time_reference == "Ban Ngày" for c in night_list))
+        self.assertFalse(any(c.time_reference == "Ban Đêm" for c in day_list))
+        h84 = self.creature_engine.search_creatures(zone="H84")
+        self.assertGreater(len(h84), 0)
+        fish = self.creature_engine.search_creatures(category="fish")
+        self.assertEqual(len(fish), 139)
+
+    def test_neighbors_gifts_and_reverse_search(self) -> None:
+        self.assertEqual(len(self.repo.neighbors), 16)
+        for nb in self.repo.neighbors:
+            self.assertIsNotNone(nb.icon_path, f"Missing avatar for {nb.name}")
+            self.assertTrue(nb.icon_path.is_file())
+        apple_fans = self.community_engine.search_neighbors("Táo")
+        self.assertTrue(any(nb.slug == "yunguo" for nb in apple_fans))
+        beetle_fans = self.community_engine.search_neighbors("Bọ Kabuto")
+        self.assertTrue(any(nb.slug == "isaki" for nb in beetle_fans))
+
+    def test_gift_codes_and_offline_html_parser(self) -> None:
+        codes = self.community_engine.list_codes()
+        self.assertGreaterEqual(len(codes), 16)
+        self.assertTrue(any(c.code == "PEPXMAS1225" and c.is_new for c in codes))
+
+        sample_html = """
+        <main>
+          <div>Mã còn dùng được</div>
+          <div>NEWGIFT2027</div>
+          <div>Mới</div>
+          <div>Mầm Luca ×30</div>
+          <div>31 Th1 2027, 23:59 (UTC+8)</div>
+          <div>Sao chép</div>
+          <div>Mã đã hết hạn</div>
+          <div>OLDCODE1234</div>
+          <div>Xu ×50</div>
+        </main>
+        """
+        parsed = parse_gameta_codes_html(sample_html)
+        self.assertEqual(len(parsed), 1)
+        self.assertEqual(parsed[0].code, "NEWGIFT2027")
+        self.assertTrue(parsed[0].is_new)
+        self.assertIn("Mầm Luca", parsed[0].rewards_vi)
+
+    def test_starsea_zones_and_star_drop_tables(self) -> None:
+        zones = self.community_engine.list_starsea_zones()
+        self.assertEqual(len(zones), 3)
+        self.assertEqual(sum(len(z.islands) for z in zones), 36)
+        drops = self.community_engine.get_star_drop_tables()
+        self.assertEqual(len(drops), 2)
 
 
 if __name__ == "__main__":

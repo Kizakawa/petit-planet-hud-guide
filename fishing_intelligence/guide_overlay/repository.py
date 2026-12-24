@@ -15,18 +15,24 @@ import unicodedata
 from ..assets import resolve_asset_root
 from ..database import BUNDLED_CATALOG
 from .models import (
+    CreatureGuideItem,
     CropFamilyGuide,
     CropVariantItem,
     FlowerBreedingRule,
     FlowerVariant,
+    GiftCodeEntry,
+    HairDyeRecipe,
     LucaFruitItem,
+    NeighborProfile,
     RecipeDetail,
     RecipeIngredient,
+    StarseaZoneGuide,
     TreeGuideItem,
 )
 
 
 DEFAULT_RULES_PATH = Path(__file__).resolve().parent.parent / "guide_data" / "farming_rules.json"
+DEFAULT_WIKI_PATH = Path(__file__).resolve().parent.parent / "guide_data" / "gameta_wiki_data.json"
 
 _RARITY_ORDER = {"base": 0, "q-blue": 1, "q-purple": 2, "q-gold": 3}
 _RARITY_LABELS_VI = {
@@ -178,13 +184,18 @@ class GuideRepository:
         *,
         catalog_path: Path | None = None,
         rules_path: Path | None = None,
+        wiki_path: Path | None = None,
         asset_root: Path | None = None,
     ) -> None:
         self.catalog_path = Path(catalog_path or BUNDLED_CATALOG).resolve()
         self.rules_path = Path(rules_path or DEFAULT_RULES_PATH).resolve()
+        self.wiki_path = Path(wiki_path or DEFAULT_WIKI_PATH).resolve()
         self.asset_root = resolve_asset_root() if asset_root is None else Path(asset_root).resolve()
 
         self.rules: dict[str, Any] = json.loads(self.rules_path.read_text(encoding="utf-8"))
+        self.wiki_data: dict[str, Any] = (
+            json.loads(self.wiki_path.read_text(encoding="utf-8")) if self.wiki_path.is_file() else {}
+        )
         self._signature_cache: dict[int, tuple[tuple[float, float, float] | None, tuple[float, float, float] | None]] = {}
 
         self.flowers_by_id: dict[int, FlowerVariant] = {}
@@ -196,6 +207,7 @@ class GuideRepository:
         self.rules_by_parent_id: dict[int, list[FlowerBreedingRule]] = {}
         self.rules_by_species: dict[str, list[FlowerBreedingRule]] = {}
         self.hair_dyes_by_color: dict[str, list[str]] = {}
+        self.hair_dye_recipes: list[HairDyeRecipe] = []
 
         self.recipes: list[RecipeDetail] = []
         self.recipes_by_id: dict[int, RecipeDetail] = {}
@@ -206,6 +218,15 @@ class GuideRepository:
 
         self.trees: list[TreeGuideItem] = []
         self.luca_fruits: list[LucaFruitItem] = []
+
+        self.creatures: list[CreatureGuideItem] = []
+        self.creatures_by_id: dict[int, CreatureGuideItem] = {}
+        self.neighbors: list[NeighborProfile] = []
+        self.active_codes: list[GiftCodeEntry] = []
+        self.expired_codes: list[GiftCodeEntry] = []
+        self.redeem_steps_vi: tuple[str, ...] = ()
+        self.starsea_zones: list[StarseaZoneGuide] = []
+        self.star_drop_tables: list[dict[str, Any]] = []
 
         self._load_all()
 
@@ -253,6 +274,8 @@ class GuideRepository:
             self._load_recipes(con, i18n_en, entity_gid_by_name, entity_gid_by_cid, entity_id_by_cid)
             self._load_crops(con, i18n_en)
             self._load_trees_and_luca(con, i18n_en)
+            self._load_creatures(con, i18n_en)
+        self._load_gameta_wiki_bundle()
 
     def _load_flowers(
         self,
@@ -362,12 +385,29 @@ class GuideRepository:
         for sp_key, items in self.flowers_by_species.items():
             items.sort(key=lambda f: (_RARITY_ORDER.get(f.rarity_code, 9), f.name_vi))
 
-        # Hair dyes lookup by flower color name.
+        # Hair dyes lookup by flower color name + full 45-combo recipe table.
         for r in con.execute(
-            "SELECT dye_color_vi, flower_color_a_vi, flower_color_b_vi FROM catalog_flower_hair_dyes"
+            "SELECT id, dye_color_vi, dye_hex, shades_json, flower_color_a_vi, flower_color_b_vi FROM catalog_flower_hair_dyes ORDER BY id"
         ).fetchall():
             dye = _clean_text(r["dye_color_vi"])
-            for col_name in (_clean_text(r["flower_color_a_vi"]), _clean_text(r["flower_color_b_vi"])):
+            col_a = _clean_text(r["flower_color_a_vi"])
+            col_b = _clean_text(r["flower_color_b_vi"])
+            try:
+                raw_shades = json.loads(r["shades_json"] or "[]")
+                shades = tuple(str(s) for s in raw_shades if isinstance(s, str))
+            except Exception:
+                shades = ()
+            self.hair_dye_recipes.append(
+                HairDyeRecipe(
+                    dye_id=int(r["id"]),
+                    dye_color_vi=dye,
+                    dye_hex=str(r["dye_hex"] or (shades[0] if shades else "#cccccc")),
+                    shades=shades,
+                    flower_color_a_vi=col_a,
+                    flower_color_b_vi=col_b,
+                )
+            )
+            for col_name in (col_a, col_b):
                 key = normalize_search_text(col_name)
                 if key:
                     lst = self.hair_dyes_by_color.setdefault(key, [])
@@ -569,6 +609,110 @@ class GuideRepository:
                     icon_path=self._icon_path("fruits", gid),
                 )
             )
+
+    def _load_creatures(self, con: sqlite3.Connection, i18n_en: dict[int, str]) -> None:
+        zones_by_eid: dict[int, list[str]] = {}
+        for r in con.execute(
+            "SELECT catalog_entity_id, zone_code FROM catalog_entity_availability ORDER BY catalog_entity_id, zone_code"
+        ).fetchall():
+            eid = int(r["catalog_entity_id"])
+            zc = str(r["zone_code"] or "").strip()
+            if zc:
+                lst = zones_by_eid.setdefault(eid, [])
+                if zc not in lst:
+                    lst.append(zc)
+
+        rows = con.execute(
+            """
+            SELECT id, category, canonical_name, game_item_id, habitat, time_reference,
+                   weather, season, shadow_size, rarity, sell_value
+            FROM catalog_entities
+            WHERE category IN ('fish', 'insects', 'shore_creatures')
+              AND habitat IS NOT NULL AND habitat != ''
+            ORDER BY COALESCE(sell_value, 0) DESC, canonical_name
+            """
+        ).fetchall()
+        for row in rows:
+            eid = int(row["id"])
+            cat = str(row["category"])
+            gid = int(row["game_item_id"]) if row["game_item_id"] is not None else None
+            sell_raw = row["sell_value"]
+            item = CreatureGuideItem(
+                entity_id=eid,
+                category=cat,
+                name_vi=_clean_text(row["canonical_name"]),
+                name_en=_clean_text(i18n_en.get(eid, "")),
+                habitat=_clean_text(row["habitat"]),
+                time_reference=_clean_text(row["time_reference"]) or "Cả Ngày",
+                weather=_clean_text(row["weather"]) or "Thời Tiết Bất Kỳ",
+                season=_clean_text(row["season"]) or "Quanh năm",
+                shadow_size=_clean_text(row["shadow_size"]),
+                rarity=str(row["rarity"] or "q-grey"),
+                sell_value=float(sell_raw) if isinstance(sell_raw, (int, float)) else None,
+                zones=tuple(zones_by_eid.get(eid, ())),
+                icon_path=self._icon_path(cat, gid),
+            )
+            self.creatures.append(item)
+            self.creatures_by_id[eid] = item
+
+    def _load_gameta_wiki_bundle(self) -> None:
+        w = self.wiki_data or {}
+        self.redeem_steps_vi = tuple(str(s) for s in (w.get("redeem_steps_vi") or ()))
+        for row in (w.get("active_codes") or ()):
+            self.active_codes.append(
+                GiftCodeEntry(
+                    code=str(row.get("code") or "").strip().upper(),
+                    rewards_vi=_clean_text(row.get("rewards_vi")),
+                    expires_vi=_clean_text(row.get("expires_vi")) or "Chưa công bố",
+                    added_vi=_clean_text(row.get("added_vi")),
+                    is_new=bool(row.get("is_new")),
+                    expired=False,
+                )
+            )
+        for row in (w.get("expired_codes") or ()):
+            self.expired_codes.append(
+                GiftCodeEntry(
+                    code=str(row.get("code") or "").strip().upper(),
+                    rewards_vi=_clean_text(row.get("rewards_vi")),
+                    expires_vi=_clean_text(row.get("expires_vi")),
+                    added_vi=_clean_text(row.get("added_vi")),
+                    is_new=False,
+                    expired=True,
+                )
+            )
+        for row in (w.get("neighbors") or ()):
+            icon_id = row.get("icon_id")
+            icon_path = self._icon_path("neighbors", int(icon_id)) if isinstance(icon_id, int) else None
+            self.neighbors.append(
+                NeighborProfile(
+                    slug=str(row.get("slug") or ""),
+                    name=_clean_text(row.get("name")),
+                    nickname=_clean_text(row.get("nickname")),
+                    region=_clean_text(row.get("region")),
+                    planet=_clean_text(row.get("planet")),
+                    birthday=_clean_text(row.get("birthday")),
+                    traits=tuple(_clean_text(t) for t in (row.get("traits") or ()) if _clean_text(t)),
+                    lv4_unlock=_clean_text(row.get("lv4_unlock")),
+                    signature_dish=_clean_text(row.get("signature_dish")),
+                    preferred_tag=_clean_text(row.get("preferred_tag")),
+                    favorite_items=tuple(_clean_text(f) for f in (row.get("favorite_items") or ()) if _clean_text(f)),
+                    role_vi=_clean_text(row.get("role_vi")),
+                    icon_path=icon_path,
+                )
+            )
+        for row in (w.get("starsea_zones") or ()):
+            zc = str(row.get("zone_code") or "").strip().upper()
+            cnt = sum(1 for cr in self.creatures if zc in cr.zones)
+            self.starsea_zones.append(
+                StarseaZoneGuide(
+                    zone_code=zc,
+                    name_vi=_clean_text(row.get("name_vi")),
+                    encounters=tuple(_clean_text(e) for e in (row.get("encounters") or ()) if _clean_text(e)),
+                    islands=tuple(_clean_text(i) for i in (row.get("islands") or ()) if _clean_text(i)),
+                    exclusive_creature_count=cnt,
+                )
+            )
+        self.star_drop_tables = list(w.get("star_drop_tables") or ())
 
 
 @lru_cache(maxsize=1)

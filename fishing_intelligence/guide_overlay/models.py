@@ -211,3 +211,66 @@ class GridScanResult:
     cells: tuple[tuple[GridScanCell, ...], ...]
     warnings: tuple[str, ...]
     background_rgb: tuple[int, int, int]
+
+
+@dataclass(frozen=True, slots=True)
+class HairDyeRecipe:
+    dye_id: int
+    dye_color_vi: str
+    dye_hex: str
+    shades: tuple[str, ...]
+    flower_color_a_vi: str
+    flower_color_b_vi: str
+
+
+@dataclass(frozen=True, slots=True)
+class CreatureGuideItem:
+    entity_id: int
+    category: str  # "fish" | "insects" | "shore_creatures"
+    name_vi: str
+    name_en: str
+    habitat: str
+    time_reference: str
+    weather: str
+    season: str
+    shadow_size: str
+    rarity: str
+    sell_value: float | None
+    zones: tuple[str, ...]
+    icon_path: Path | None
+
+
+@dataclass(frozen=True, slots=True)
+class NeighborProfile:
+    slug: str
+    name: str
+    nickname: str
+    region: str
+    planet: str
+    birthday: str
+    traits: tuple[str, ...]
+    lv4_unlock: str
+    signature_dish: str
+    preferred_tag: str
+    favorite_items: tuple[str, ...]
+    role_vi: str
+    icon_path: Path | None
+
+
+@dataclass(frozen=True, slots=True)
+class GiftCodeEntry:
+    code: str
+    rewards_vi: str
+    expires_vi: str
+    added_vi: str = ""
+    is_new: bool = False
+    expired: bool = False
+
+
+@dataclass(frozen=True, slots=True)
+class StarseaZoneGuide:
+    zone_code: str
+    name_vi: str
+    encounters: tuple[str, ...]
+    islands: tuple[str, ...]
+    exclusive_creature_count: int = 0

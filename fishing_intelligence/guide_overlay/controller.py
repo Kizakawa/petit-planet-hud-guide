@@ -10,6 +10,8 @@ import sys
 import tkinter as tk
 from typing import Any, Sequence
 
+from .community_engine import CommunityGuideEngine
+from .creature_engine import CreatureGuideEngine
 from .crop_tree_engine import CropTreeGuideEngine
 from .flower_engine import FlowerBreedingEngine
 from .hotkeys import GlobalHotkeyManager
@@ -17,6 +19,8 @@ from .models import GridScanResult, OcrMatchResult
 from .recipe_engine import RecipeLookupEngine
 from .repository import GuideRepository, get_default_repository
 from .scanner import FlowerGridVisionScanner, TooltipOcrScanner
+from .views.community_view import CommunityGuideView
+from .views.creature_view import CreatureGuideView
 from .views.crop_tree_view import CropTreeGuideView
 from .views.flower_view import FlowerGuideView
 from .views.pin_card import PinCardWindow
@@ -51,6 +55,8 @@ class GuideOverlayController:
         self.flower_engine = FlowerBreedingEngine(self.repo)
         self.recipe_engine = RecipeLookupEngine(self.repo)
         self.crop_engine = CropTreeGuideEngine(self.repo)
+        self.creature_engine = CreatureGuideEngine(self.repo)
+        self.community_engine = CommunityGuideEngine(self.repo)
         self.ocr_scanner = TooltipOcrScanner(self.repo, self.recipe_engine, self.flower_engine, self.crop_engine)
         self.grid_scanner = FlowerGridVisionScanner(self.repo)
 
@@ -138,18 +144,24 @@ class GuideOverlayController:
         self._tab_bar = tk.Frame(self._outer, bg=p.header_bg, padx=8, pady=(0 if False else 3))
         self._tab_bar.pack(fill="x")
         self._tab_btns: dict[str, tk.Button] = {}
-        for key, label in (("flowers", "🌸 Hoa"), ("recipes", "🍳 Món Ăn"), ("crops", "🌱 Cây & Quả")):
+        for key, label in (
+            ("flowers", "🌸 Hoa"),
+            ("recipes", "🍳 Món"),
+            ("crops", "🌱 Cây"),
+            ("creatures", "🐟 Sinh Vật"),
+            ("community", "🤝 Cộng Đồng"),
+        ):
             b = tk.Button(
                 self._tab_bar,
                 text=label,
                 command=lambda k=key: self.switch_tab(k),
                 bd=0,
-                padx=12,
+                padx=7,
                 pady=4,
                 font=(p.font_family, 8, "bold"),
                 cursor="hand2",
             )
-            b.pack(side="left", padx=(0, 4))
+            b.pack(side="left", padx=(0, 3))
             self._tab_btns[key] = b
 
         self._tab_host = tk.Frame(self._outer, bg=p.window_bg)
@@ -179,10 +191,27 @@ class GuideOverlayController:
             p,
             on_pin_payload=self.pin_payload,
         )
+        self.creature_view = CreatureGuideView(
+            self._tab_host,
+            self.creature_engine,
+            self.icons,
+            p,
+            on_pin_payload=self.pin_payload,
+            on_request_ocr_scan=self.run_ocr_scan,
+        )
+        self.community_view = CommunityGuideView(
+            self._tab_host,
+            self.community_engine,
+            self.icons,
+            p,
+            on_pin_payload=self.pin_payload,
+        )
         self._views = {
             "flowers": self.flower_view,
             "recipes": self.recipe_view,
             "crops": self.crop_view,
+            "creatures": self.creature_view,
+            "community": self.community_view,
         }
 
         self._status_var = tk.StringVar(value="100% chỉ đọc · Alt+G ẩn/hiện · Alt+P ghim · Alt+S quét")
@@ -235,7 +264,7 @@ class GuideOverlayController:
             return
         self.pin_card.hide()
         self.reticle.hide()
-        w, h, x, y = compute_drawer_geometry()
+        w, h, x, y = compute_drawer_geometry(target_w=464, target_h=572)
         self.window.geometry(f"{w}x{h}+{x}+{y}")
         self.window.deiconify()
         self.window.lift()
@@ -261,6 +290,10 @@ class GuideOverlayController:
             return self.recipe_view.get_pin_payload()
         if self._active_tab == "crops":
             return self.crop_view.get_pin_payload()
+        if self._active_tab == "creatures":
+            return self.creature_view.get_pin_payload()
+        if self._active_tab == "community":
+            return self.community_view.get_pin_payload()
         return self.flower_view.get_pin_payload()
 
     def pin_payload(self, payload: dict[str, Any]) -> None:
@@ -319,6 +352,10 @@ class GuideOverlayController:
                 self.crop_view.select_crop_from_external(str(match.item_id))
                 self.switch_tab("crops")
                 self._status_var.set(f"✓ OCR khớp cây: {match.name_vi} ({int(match.confidence*100)}%)")
+            elif match.domain == "creature":
+                self.creature_view.select_creature_from_external(int(match.item_id))
+                self.switch_tab("creatures")
+                self._status_var.set(f"✓ OCR khớp sinh vật: {match.name_vi} ({int(match.confidence*100)}%)")
         except Exception as exc:
             self._status_var.set(f"⚠ Lỗi quét OCR: {exc}")
         self.show_drawer()
@@ -342,6 +379,8 @@ class GuideOverlayController:
         self.flower_view.apply_theme(p)
         self.recipe_view.apply_theme(p)
         self.crop_view.apply_theme(p)
+        self.creature_view.apply_theme(p)
+        self.community_view.apply_theme(p)
         self.pin_card.set_theme(self.theme)
         self.switch_tab(self._active_tab)
 
@@ -373,7 +412,12 @@ def build_parser() -> argparse.ArgumentParser:
         description="PEP-HUD Read-Only Floating Guide Overlay (Flowers, Recipes, Special Crops & Screen Scan)",
     )
     parser.add_argument("--theme", choices=("dark", "light"), default="dark", help="overlay color theme")
-    parser.add_argument("--tab", choices=("flowers", "recipes", "crops"), default="flowers", help="initial tab")
+    parser.add_argument(
+        "--tab",
+        choices=("flowers", "recipes", "crops", "creatures", "community"),
+        default="flowers",
+        help="initial tab",
+    )
     parser.add_argument("--smoke-seconds", type=float, default=0.0, help="auto-exit after N seconds (for tests)")
     parser.add_argument("--no-hotkeys", action="store_true", help="disable global Alt+G/P/S hotkeys")
     return parser
@@ -390,9 +434,11 @@ def main(argv: Sequence[str] | None = None) -> int:
     if args.smoke_seconds > 0:
         ms = max(200, int(args.smoke_seconds * 1000))
         # Cycle through tabs and pin card to smoke-check all views before exiting.
-        root.after(max(100, ms // 4), lambda: ctrl.switch_tab("recipes"))
-        root.after(max(150, ms // 2), lambda: ctrl.switch_tab("crops"))
-        root.after(max(200, (ms * 3) // 4), lambda: ctrl.toggle_pin())
+        root.after(max(100, ms // 6), lambda: ctrl.switch_tab("recipes"))
+        root.after(max(140, (ms * 2) // 6), lambda: ctrl.switch_tab("crops"))
+        root.after(max(180, (ms * 3) // 6), lambda: ctrl.switch_tab("creatures"))
+        root.after(max(220, (ms * 4) // 6), lambda: ctrl.switch_tab("community"))
+        root.after(max(260, (ms * 5) // 6), lambda: ctrl.toggle_pin())
         root.after(ms, lambda: (ctrl.destroy(), root.quit()))
     try:
         root.mainloop()

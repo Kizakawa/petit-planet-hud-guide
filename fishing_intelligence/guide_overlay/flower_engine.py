@@ -14,6 +14,7 @@ from .models import (
     FlowerVariant,
     GridCellPrediction,
     GridSimulationResult,
+    HairDyeRecipe,
     OffspringChance,
 )
 from .repository import GuideRepository, normalize_search_text
@@ -413,3 +414,31 @@ class FlowerBreedingEngine:
             active_pair_count=len(seen_pairs),
             friend_waters=waters,
         )
+
+    # ── Hair Dye Mixer (45 combinations × 6 shades from Gameta) ──────────────
+
+    def list_hair_dye_colors(self) -> list[tuple[str, str, tuple[str, ...]]]:
+        """Return unique target hair colors as ``(dye_color_vi, dye_hex, shades)``."""
+        seen: dict[str, tuple[str, str, tuple[str, ...]]] = {}
+        for rec in self.repo.hair_dye_recipes:
+            seen.setdefault(rec.dye_color_vi, (rec.dye_color_vi, rec.dye_hex, rec.shades))
+        return list(seen.values())
+
+    def list_hair_dye_flower_colors(self) -> list[str]:
+        """Return all 10 base flower color categories used in hair dye mixing."""
+        colors: set[str] = set()
+        for rec in self.repo.hair_dye_recipes:
+            colors.add(rec.flower_color_a_vi)
+            colors.add(rec.flower_color_b_vi)
+        return sorted(colors)
+
+    def find_dyes_by_target(self, dye_color_vi: str) -> list[HairDyeRecipe]:
+        norm = normalize_search_text(dye_color_vi)
+        return [r for r in self.repo.hair_dye_recipes if normalize_search_text(r.dye_color_vi) == norm]
+
+    def mix_flower_colors_for_dye(self, color_a_vi: str, color_b_vi: str) -> HairDyeRecipe | None:
+        pair = frozenset((normalize_search_text(color_a_vi), normalize_search_text(color_b_vi)))
+        for rec in self.repo.hair_dye_recipes:
+            if frozenset((normalize_search_text(rec.flower_color_a_vi), normalize_search_text(rec.flower_color_b_vi))) == pair:
+                return rec
+        return None

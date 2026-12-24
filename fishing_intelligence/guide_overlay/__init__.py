@@ -2,7 +2,9 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 """100% read-only floating Guide Overlay & Sandbox for Petit Planet (Flowers, Recipes, Crops & Trees)."""
 
+from .community_engine import CommunityGuideEngine
 from .controller import GuideOverlayController, main
+from .creature_engine import CreatureGuideEngine
 from .crop_tree_engine import CropTreeGuideEngine
 from .flower_engine import FlowerBreedingEngine
 from .recipe_engine import RecipeLookupEngine
@@ -10,6 +12,8 @@ from .repository import GuideRepository, get_default_repository
 from .scanner import FlowerGridVisionScanner, TooltipOcrScanner
 
 __all__ = [
+    "CommunityGuideEngine",
+    "CreatureGuideEngine",
     "CropTreeGuideEngine",
     "FlowerBreedingEngine",
     "FlowerGridVisionScanner",

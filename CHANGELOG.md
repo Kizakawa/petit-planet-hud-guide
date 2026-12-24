@@ -6,6 +6,10 @@ Versioning follows [Semantic Versioning 2.0.0](https://semver.org/).
 ## [1.0.0] - 2026-12-24
 
 ### Added
+- **Gameta.gg VI Deep Integration (`guide_overlay/` & `guide_data/gameta_wiki_data.json`)**:
+  - **Hair Dye Mixer** (45 combinations × 6 hex shades) inside Flowers tab.
+  - **Creatures Tab (`317` species)**: Fish (`139`), Insects (`96`), Shore Creatures (`82`) with live Day/Night `"Đang xuất hiện"` filter, Weather, Starsea Zone, shadow size, sell-value sort, and OCR lookup.
+  - **Community Tab**: 16 Neighbors with avatars/birthdays/gifts/reverse search, 16 active Gift Codes (`PEPXMAS1225`, etc.) with 1-click Copy & explicit on-demand Gameta live refresh (`gameta_sync.py`), 3 Starsea zones × 12 islands (`36` islands), and Shooting/Drifting Star drop tables.
 - **Read-Only Floating Guide Overlay (`guide_overlay/`)**: Pure-native Tkinter/PIL/Win32 always-on-top guide (`Alt+G` drawer, `Alt+P` click-through pin card, `Alt+S` single-shot screen scan) covering 13-species flower breeding (reverse ancestry + 3×3/4×4 forward sandbox + CIE-Lab grid scanner), 162 recipes (with ingredient reverse-filter & OCR matching), and 17×9 crop mutations / Dream & Chromatic King Fruits / N-P-K compost / 112 trees & 23 Luca fruits — 100% read-only, zero automation.
 - **Pure-Native Management Window & Win32 System Tray** (`PEP-HUD.exe`): 3 focused tabs (`Profiles`, `History`, `Settings`), single-instance Win32 mutex guard, Cozy Dark & Light modes, live overlay controls, optional `HKCU` Windows startup toggle, and zero WebView2/Electron overhead.
 - **Two Official Portable Windows x64 Editions**:
