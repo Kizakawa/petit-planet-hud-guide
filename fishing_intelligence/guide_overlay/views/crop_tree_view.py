@@ -260,7 +260,7 @@ class CropTreeGuideView(tk.Frame):
 
         tk.Button(
             self._body,
-            text="📌 Ghim đội hình này lên game (Alt+P)",
+            text="📌 Ghim đội hình này lên game (F9)",
             command=lambda: self._on_pin(self.get_pin_payload()),
             bg=p.accent, fg=p.accent_fg, bd=0, padx=10, pady=5,
             font=(p.font_family, 8, "bold"), cursor="hand2",

@@ -14,18 +14,26 @@ from typing import Callable
 
 _LOG = logging.getLogger(__name__)
 
-_MOD_ALT = 0x0001
+_MOD_CONTROL = 0x0002
 _MOD_NOREPEAT = 0x4000
 _WM_HOTKEY = 0x0312
 _WM_QUIT = 0x0012
+
+_VK_F8 = 0x77
+_VK_F9 = 0x78
 
 _HK_TOGGLE_DRAWER = 0x7101
 _HK_TOGGLE_PIN = 0x7102
 _HK_TRIGGER_SCAN = 0x7103
 
+# Single-source-of-truth labels (chosen to avoid Alt+G Gemini and Alt+Shift IME conflicts).
+HOTKEY_DRAWER_LABEL = "F8"
+HOTKEY_PIN_LABEL = "F9"
+HOTKEY_SCAN_LABEL = "Ctrl+F8"
+
 
 class GlobalHotkeyManager:
-    """Listens for Alt+G, Alt+P, and Alt+S without hooking keyboard input."""
+    """Listens for F8, F9, and Ctrl+F8 without hooking keyboard input."""
 
     def __init__(
         self,
@@ -89,17 +97,21 @@ class GlobalHotkeyManager:
     def _run(self) -> None:
         user32 = ctypes.WinDLL("user32", use_last_error=True)
         kernel32 = ctypes.WinDLL("kernel32", use_last_error=True)
+        user32.RegisterHotKey.argtypes = (wintypes.HWND, ctypes.c_int, wintypes.UINT, wintypes.UINT)
+        user32.RegisterHotKey.restype = wintypes.BOOL
+        user32.UnregisterHotKey.argtypes = (wintypes.HWND, ctypes.c_int)
+        user32.UnregisterHotKey.restype = wintypes.BOOL
         self._thread_id = int(kernel32.GetCurrentThreadId())
 
         bindings = (
-            (_HK_TOGGLE_DRAWER, ord("G"), "Alt+G"),
-            (_HK_TOGGLE_PIN, ord("P"), "Alt+P"),
-            (_HK_TRIGGER_SCAN, ord("S"), "Alt+S"),
+            (_HK_TOGGLE_DRAWER, _MOD_NOREPEAT, _VK_F8, HOTKEY_DRAWER_LABEL),
+            (_HK_TOGGLE_PIN, _MOD_NOREPEAT, _VK_F9, HOTKEY_PIN_LABEL),
+            (_HK_TRIGGER_SCAN, _MOD_CONTROL | _MOD_NOREPEAT, _VK_F8, HOTKEY_SCAN_LABEL),
         )
         active_ids: list[int] = []
         self.registered_hotkeys = []
-        for hk_id, vk, label in bindings:
-            if user32.RegisterHotKey(None, hk_id, _MOD_ALT | _MOD_NOREPEAT, vk):
+        for hk_id, mods, vk, label in bindings:
+            if user32.RegisterHotKey(None, hk_id, mods, vk):
                 active_ids.append(hk_id)
                 self.registered_hotkeys.append(label)
             else:

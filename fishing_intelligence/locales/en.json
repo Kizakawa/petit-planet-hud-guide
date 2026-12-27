@@ -977,7 +977,7 @@
       "origin": "app_ui"
     },
     "toggle_guide": {
-      "value": "Guide & Sandbox (Alt+G)",
+      "value": "Guide & Sandbox (F8)",
       "origin": "app_ui"
     },
     "check_updates": {

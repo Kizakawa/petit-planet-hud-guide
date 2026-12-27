@@ -408,7 +408,7 @@ class FlowerGuideView(tk.Frame):
 
         tk.Button(
             self._body,
-            text="📌 Ghim công thức nhuộm lên game (Alt+P)",
+            text="📌 Ghim công thức nhuộm lên game (F9)",
             command=lambda: self._on_pin(self.get_pin_payload()),
             bg=p.accent, fg=p.accent_fg, bd=0, padx=10, pady=5,
             font=(p.font_family, 8, "bold"), cursor="hand2",
@@ -616,7 +616,7 @@ class FlowerGuideView(tk.Frame):
         act.pack(fill="x")
         tk.Button(
             act,
-            text="📌 Ghim sơ đồ lên game (Alt+P)",
+            text="📌 Ghim sơ đồ lên game (F9)",
             command=lambda: self._on_pin(self.get_pin_payload()),
             bg=p.accent,
             fg=p.accent_fg,
@@ -840,7 +840,7 @@ class FlowerGuideView(tk.Frame):
         act.pack(fill="x")
         tk.Button(
             act,
-            text="📷 Quét luống hoa trên màn hình (Alt+S)",
+            text="📷 Quét luống hoa trên màn hình (Ctrl+F8)",
             command=lambda: self._on_grid_scan(self._species_key, self._grid_size, self._grid_size),
             bg=p.accent,
             fg=p.accent_fg,

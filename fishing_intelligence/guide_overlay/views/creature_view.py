@@ -275,7 +275,7 @@ class CreatureGuideView(tk.Frame):
 
         tk.Button(
             self._detail_box,
-            text="📌 Ghim mục tiêu (Alt+P)",
+            text="📌 Ghim mục tiêu (F9)",
             command=lambda: self._on_pin(self.get_pin_payload()),
             bg=p.accent, fg=p.accent_fg, bd=0, padx=8, pady=5,
             font=(p.font_family, 8, "bold"), cursor="hand2",

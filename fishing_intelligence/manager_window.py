@@ -2322,6 +2322,8 @@ class PepHudManagerWindow:
         self.tray: Win32SystemTray | None = None
         self._tray_popup = TrayFloatingMenu(self.window, on_command=self._handle_tray_command)
         self._guide_overlay = None
+        self._always_on_top: bool = False
+        self._topmost_job: str | None = None
         self._emblem_photo = None
         self._donate_dialog = None
         self._donate_qr_photos: list[object] = []
@@ -2597,9 +2599,26 @@ class PepHudManagerWindow:
 
         header_actions = tk.Frame(header_inner, bg=p.header_bg, bd=0, highlightthickness=0)
         header_actions.pack(side="right", padx=(0, 12))
+        self._always_on_top_btn = tk.Button(
+            header_actions,
+            text="📌 Luôn nổi: Tắt" if not self._always_on_top else "📌 Luôn nổi: Bật",
+            command=self.toggle_always_on_top,
+            bg=p.accent_gold if self._always_on_top else p.pill_bg,
+            fg=p.accent_gold_fg if self._always_on_top else p.fg,
+            activebackground=p.accent_gold,
+            activeforeground=p.accent_gold_fg,
+            bd=0,
+            padx=9,
+            pady=4,
+            highlightbackground=p.accent_gold if self._always_on_top else p.card_border,
+            highlightthickness=1,
+            font=(p.font_family, 8, "bold"),
+            cursor="hand2",
+        )
+        self._always_on_top_btn.pack(side="left", padx=(0, 6))
         tk.Button(
             header_actions,
-            text="🌸 Sổ Tay (Alt+G)",
+            text="🌸 Sổ Tay (F8)",
             command=self.toggle_guide_overlay,
             bg=p.pill_bg,
             fg=p.accent_gold,
@@ -2612,7 +2631,7 @@ class PepHudManagerWindow:
             highlightthickness=1,
             font=(p.font_family, 8, "bold"),
             cursor="hand2",
-        ).pack()
+        ).pack(side="left")
 
         self._overlay_state_lbl = tk.Label(
             status_col,
@@ -5142,6 +5161,51 @@ class PepHudManagerWindow:
     def _on_guide_overlay_closed(self) -> None:
         self._guide_overlay = None
 
+    def _start_topmost_guard(self) -> None:
+        if self._closed or not self._always_on_top or self._topmost_job is not None:
+            return
+        self._pulse_topmost()
+
+    def _stop_topmost_guard(self) -> None:
+        if self._topmost_job is not None:
+            try:
+                self.root.after_cancel(self._topmost_job)
+            except Exception:
+                pass
+            self._topmost_job = None
+
+    def _pulse_topmost(self) -> None:
+        self._topmost_job = None
+        if self._closed or not self._always_on_top or self._hidden_to_tray:
+            return
+        from .guide_overlay.views.window import raise_window_topmost
+
+        raise_window_topmost(self.window)
+        try:
+            self._topmost_job = self.root.after(600, self._pulse_topmost)
+        except Exception:
+            self._topmost_job = None
+
+    def toggle_always_on_top(self) -> bool:
+        """Keep the Management Window floating above fullscreen/borderless apps when enabled."""
+        from .guide_overlay.views.window import set_window_always_on_top
+
+        self._always_on_top = not self._always_on_top
+        set_window_always_on_top(self.window, self._always_on_top)
+        if self._always_on_top:
+            self._start_topmost_guard()
+        else:
+            self._stop_topmost_guard()
+        if hasattr(self, "_always_on_top_btn"):
+            p = self._palette
+            self._always_on_top_btn.configure(
+                text="📌 Luôn nổi: Bật" if self._always_on_top else "📌 Luôn nổi: Tắt",
+                bg=p.accent_gold if self._always_on_top else p.pill_bg,
+                fg=p.accent_gold_fg if self._always_on_top else p.fg,
+                highlightbackground=p.accent_gold if self._always_on_top else p.card_border,
+            )
+        return self._always_on_top
+
     def toggle_guide_overlay(self) -> bool:
         """Lazily create and toggle the read-only floating Guide Overlay."""
         if self._guide_overlay is None:
@@ -5255,6 +5319,7 @@ class PepHudManagerWindow:
 
     def hide_to_tray(self) -> None:
         self._hidden_to_tray = True
+        self._stop_topmost_guard()
         self._tray_popup.close()
         try:
             self.window.withdraw()
@@ -5269,6 +5334,11 @@ class PepHudManagerWindow:
             self.window.state("normal")
             self.window.lift()
             self.window.focus_force()
+            if self._always_on_top:
+                from .guide_overlay.views.window import set_window_always_on_top
+
+                set_window_always_on_top(self.window, True)
+                self._start_topmost_guard()
         except Exception:
             pass
 
@@ -5292,7 +5362,7 @@ class PepHudManagerWindow:
             except Exception:
                 pass
             self._guide_overlay = None
-        for attr in ("_poll_job", "_queue_job", "_startup_update_job", "_kpi_reflow_job"):
+        for attr in ("_poll_job", "_queue_job", "_startup_update_job", "_kpi_reflow_job", "_topmost_job"):
             job = getattr(self, attr, None)
             if job is not None:
                 try:

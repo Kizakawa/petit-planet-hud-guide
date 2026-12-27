@@ -1,6 +1,6 @@
 # PEP HUD — Copyright (c) 2026 LongLeo (https://github.com/LongLeo287/PEP-HUD)
 # SPDX-License-Identifier: AGPL-3.0-or-later
-"""Compact translucent click-through Pin Card (Alt+P) floating over the game."""
+"""Compact translucent click-through Pin Card (F9) floating over the game."""
 
 from __future__ import annotations
 
@@ -56,7 +56,7 @@ class PinCardWindow:
 
         self._footer = tk.Label(
             self._container,
-            text="Alt+P mở khóa · Alt+G ẩn",
+            text="F9 mở khóa · F8 ẩn",
             bg=self.palette.header_bg,
             fg=self.palette.muted,
             font=(self.palette.font_family, 7),
@@ -67,7 +67,7 @@ class PinCardWindow:
         self._visible = False
         self._last_payload: dict[str, Any] = {
             "title": "📌 Chưa ghim nội dung",
-            "subtitle": "Mở Sổ Tay (Alt+G) rồi bấm nút Ghim.",
+            "subtitle": "Mở Sổ Tay (F8) rồi bấm nút Ghim.",
             "lines": (),
         }
 

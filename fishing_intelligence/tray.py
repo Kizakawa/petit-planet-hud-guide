@@ -234,7 +234,7 @@ def build_tray_menu_items(
         ),
         TrayMenuItem(
             CMD_TOGGLE_GUIDE,
-            t("tray.toggle_guide", lang) if t("tray.toggle_guide", lang) != "tray.toggle_guide" else "Guide & Sandbox (Alt+G)",
+            t("tray.toggle_guide", lang) if t("tray.toggle_guide", lang) != "tray.toggle_guide" else "Guide & Sandbox (F8)",
             _MF_STRING,
             icon="overlay",
         ),

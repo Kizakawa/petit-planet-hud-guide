@@ -497,6 +497,51 @@ class GuideOverlayTests(unittest.TestCase):
         finally:
             root.destroy()
 
+    def test_hotkeys_avoid_alt_g_gemini_conflict(self) -> None:
+        from fishing_intelligence.guide_overlay.hotkeys import (
+            HOTKEY_DRAWER_LABEL,
+            HOTKEY_PIN_LABEL,
+            HOTKEY_SCAN_LABEL,
+        )
+
+        self.assertEqual(HOTKEY_DRAWER_LABEL, "F8")
+        self.assertEqual(HOTKEY_PIN_LABEL, "F9")
+        self.assertEqual(HOTKEY_SCAN_LABEL, "Ctrl+F8")
+        for lbl in (HOTKEY_DRAWER_LABEL, HOTKEY_PIN_LABEL, HOTKEY_SCAN_LABEL):
+            self.assertFalse(lbl.startswith("Alt+G"))
+
+    def test_win32_topmost_style_and_watchdog_lifecycle(self) -> None:
+        import ctypes
+        from ctypes import wintypes
+
+        from fishing_intelligence.guide_overlay.views.window import (
+            _get_user32,
+            raise_window_topmost,
+            resolve_toplevel_hwnd,
+        )
+
+        root = tk.Tk()
+        root.withdraw()
+        try:
+            ctrl = GuideOverlayController(root, theme="dark", enable_hotkeys=False, repo=self.repo)
+            try:
+                ctrl.show_drawer()
+                self.assertIsNotNone(ctrl._topmost_job)
+                if sys.platform == "win32":
+                    hwnd = resolve_toplevel_hwnd(ctrl.window)
+                    self.assertGreater(hwnd, 0)
+                    user32 = _get_user32()
+                    get_long = getattr(user32, "GetWindowLongPtrW", user32.GetWindowLongW)
+                    style = int(get_long(wintypes.HWND(hwnd), -20))
+                    self.assertNotEqual(style & 0x00000008, 0, f"Expected WS_EX_TOPMOST on hwnd={hex(hwnd)} style={hex(style)}")
+                    self.assertTrue(raise_window_topmost(ctrl.window))
+                ctrl.hide()
+                self.assertIsNone(ctrl._topmost_job)
+            finally:
+                ctrl.destroy()
+        finally:
+            root.destroy()
+
 
 if __name__ == "__main__":
     unittest.main()

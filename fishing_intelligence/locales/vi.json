@@ -948,7 +948,7 @@
       "origin": "app_ui"
     },
     "toggle_guide": {
-      "value": "Sổ Tay & Sa Bàn (Alt+G)",
+      "value": "Sổ Tay & Sa Bàn (F8)",
       "origin": "app_ui"
     },
     "check_updates": {

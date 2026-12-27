@@ -14,7 +14,12 @@ from .community_engine import CommunityGuideEngine
 from .creature_engine import CreatureGuideEngine
 from .crop_tree_engine import CropTreeGuideEngine
 from .flower_engine import FlowerBreedingEngine
-from .hotkeys import GlobalHotkeyManager
+from .hotkeys import (
+    GlobalHotkeyManager,
+    HOTKEY_DRAWER_LABEL,
+    HOTKEY_PIN_LABEL,
+    HOTKEY_SCAN_LABEL,
+)
 from .models import GridScanResult, OcrMatchResult
 from .recipe_engine import RecipeLookupEngine
 from .repository import GuideRepository, get_default_repository
@@ -32,6 +37,7 @@ from .views.window import (
     apply_overlay_window_styles,
     compute_drawer_geometry,
     make_draggable,
+    raise_window_topmost,
     resolve_guide_palette,
 )
 
@@ -67,6 +73,7 @@ class GuideOverlayController:
         self._last_pin_payload: dict[str, Any] | None = None
         self._ui_queue: queue.Queue[Any] = queue.Queue()
         self._pump_job: str | None = None
+        self._topmost_job: str | None = None
         self._destroyed = False
 
         # Drawer window
@@ -228,7 +235,9 @@ class GuideOverlayController:
             "community": self.community_view,
         }
 
-        self._status_var = tk.StringVar(value="100% chỉ đọc · Alt+G ẩn/hiện · Alt+P ghim · Alt+S quét · ✕ tắt hẳn")
+        self._status_var = tk.StringVar(
+            value=f"100% chỉ đọc · {HOTKEY_DRAWER_LABEL} ẩn/hiện · {HOTKEY_PIN_LABEL} ghim · {HOTKEY_SCAN_LABEL} quét · ✕ tắt hẳn"
+        )
         self._status_lbl = tk.Label(
             self._outer,
             textvariable=self._status_var,
@@ -278,6 +287,34 @@ class GuideOverlayController:
                 fg=p.accent_fg if k == key else p.fg,
             )
 
+    def _start_topmost_guard(self) -> None:
+        if self._destroyed or self._topmost_job is not None:
+            return
+        self._pulse_topmost()
+
+    def _stop_topmost_guard(self) -> None:
+        if self._topmost_job is not None:
+            try:
+                self.master.after_cancel(self._topmost_job)
+            except tk.TclError:
+                pass
+            self._topmost_job = None
+
+    def _pulse_topmost(self) -> None:
+        self._topmost_job = None
+        if self._destroyed or self._state not in ("drawer", "pin", "reticle"):
+            return
+        target = (
+            self.window
+            if self._state == "drawer"
+            else (self.pin_card.window if self._state == "pin" else self.reticle.window)
+        )
+        raise_window_topmost(target)
+        try:
+            self._topmost_job = self.master.after(500, self._pulse_topmost)
+        except tk.TclError:
+            self._topmost_job = None
+
     def show_drawer(self) -> None:
         if self._destroyed:
             return
@@ -289,10 +326,12 @@ class GuideOverlayController:
         self.window.lift()
         apply_overlay_window_styles(self.window, click_through=False, no_activate=False, tool_window=True)
         self._state = "drawer"
+        self._start_topmost_guard()
 
     def hide(self) -> None:
         if self._destroyed:
             return
+        self._stop_topmost_guard()
         self.window.withdraw()
         self.pin_card.hide()
         self.reticle.hide()
@@ -323,6 +362,7 @@ class GuideOverlayController:
         self.reticle.hide()
         self.pin_card.show(payload)
         self._state = "pin"
+        self._start_topmost_guard()
 
     def toggle_pin(self) -> None:
         if self._state == "pin":
@@ -338,6 +378,7 @@ class GuideOverlayController:
         self.pin_card.hide()
         self.reticle.show(species_key=species_key or self.flower_view._species_key, rows=rows, cols=cols)
         self._state = "reticle"
+        self._start_topmost_guard()
 
     def _on_grid_capture_done(self, bbox: tuple[int, int, int, int], species_key: str, rows: int, cols: int) -> None:
         if self._destroyed:
@@ -430,6 +471,7 @@ class GuideOverlayController:
         if self._destroyed:
             return
         self._destroyed = True
+        self._stop_topmost_guard()
         if self._pump_job is not None:
             try:
                 self.master.after_cancel(self._pump_job)
@@ -461,7 +503,11 @@ def build_parser() -> argparse.ArgumentParser:
         help="initial tab",
     )
     parser.add_argument("--smoke-seconds", type=float, default=0.0, help="auto-exit after N seconds (for tests)")
-    parser.add_argument("--no-hotkeys", action="store_true", help="disable global Alt+G/P/S hotkeys")
+    parser.add_argument(
+        "--no-hotkeys",
+        action="store_true",
+        help=f"disable global {HOTKEY_DRAWER_LABEL}/{HOTKEY_PIN_LABEL}/{HOTKEY_SCAN_LABEL} hotkeys",
+    )
     return parser
 
 

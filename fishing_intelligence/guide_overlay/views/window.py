@@ -27,6 +27,36 @@ _SWP_NOSIZE = 0x0001
 _SWP_NOACTIVATE = 0x0010
 _SWP_FRAMECHANGED = 0x0020
 _HWND_TOPMOST = -1
+_HWND_NOTOPMOST = -2
+
+
+def _get_user32() -> Any:
+    user32 = ctypes.WinDLL("user32", use_last_error=True)
+    user32.GetParent.argtypes = (wintypes.HWND,)
+    user32.GetParent.restype = wintypes.HWND
+    if hasattr(user32, "GetWindowLongPtrW"):
+        user32.GetWindowLongPtrW.argtypes = (wintypes.HWND, ctypes.c_int)
+        user32.GetWindowLongPtrW.restype = ctypes.c_ssize_t
+    else:
+        user32.GetWindowLongW.argtypes = (wintypes.HWND, ctypes.c_int)
+        user32.GetWindowLongW.restype = wintypes.LONG
+    if hasattr(user32, "SetWindowLongPtrW"):
+        user32.SetWindowLongPtrW.argtypes = (wintypes.HWND, ctypes.c_int, ctypes.c_ssize_t)
+        user32.SetWindowLongPtrW.restype = ctypes.c_ssize_t
+    else:
+        user32.SetWindowLongW.argtypes = (wintypes.HWND, ctypes.c_int, wintypes.LONG)
+        user32.SetWindowLongW.restype = wintypes.LONG
+    user32.SetWindowPos.argtypes = (
+        wintypes.HWND,
+        wintypes.HWND,
+        ctypes.c_int,
+        ctypes.c_int,
+        ctypes.c_int,
+        ctypes.c_int,
+        wintypes.UINT,
+    )
+    user32.SetWindowPos.restype = wintypes.BOOL
+    return user32
 
 
 @dataclass(frozen=True, slots=True)
@@ -128,9 +158,10 @@ def resolve_toplevel_hwnd(widget: tk.Misc) -> int:
         return 0
     try:
         widget.update_idletasks()
+        user32 = _get_user32()
         inner = int(widget.winfo_id())
-        parent = int(ctypes.windll.user32.GetParent(inner))
-        return parent if parent else inner
+        parent = user32.GetParent(wintypes.HWND(inner))
+        return int(parent) if parent else inner
     except Exception:
         return 0
 
@@ -142,39 +173,92 @@ def apply_overlay_window_styles(
     no_activate: bool = False,
     tool_window: bool = True,
 ) -> bool:
-    """Apply Win32 topmost + optional click-through / no-activate extended styles."""
+    """Apply 64-bit-safe Win32 topmost + optional click-through / no-activate extended styles."""
+    try:
+        widget.attributes("-topmost", True)
+    except tk.TclError:
+        pass
     if sys.platform != "win32":
         return False
     hwnd = resolve_toplevel_hwnd(widget)
     if not hwnd:
         return False
     try:
-        user32 = ctypes.windll.user32
+        user32 = _get_user32()
         get_long = getattr(user32, "GetWindowLongPtrW", user32.GetWindowLongW)
         set_long = getattr(user32, "SetWindowLongPtrW", user32.SetWindowLongW)
-        style = int(get_long(hwnd, _GWL_EXSTYLE))
-        style |= _WS_EX_TOPMOST | _WS_EX_LAYERED
-        if tool_window:
-            style |= _WS_EX_TOOLWINDOW
+        hwnd_obj = wintypes.HWND(hwnd)
+        style = int(get_long(hwnd_obj, _GWL_EXSTYLE))
+        style |= _WS_EX_TOPMOST
         if click_through:
-            style |= _WS_EX_TRANSPARENT
+            style |= _WS_EX_LAYERED | _WS_EX_TRANSPARENT
         else:
             style &= ~_WS_EX_TRANSPARENT
+        if tool_window:
+            style |= _WS_EX_TOOLWINDOW
         if no_activate:
             style |= _WS_EX_NOACTIVATE
         else:
             style &= ~_WS_EX_NOACTIVATE
-        set_long(hwnd, _GWL_EXSTYLE, style)
-        user32.SetWindowPos(
-            hwnd,
-            _HWND_TOPMOST,
-            0,
-            0,
-            0,
-            0,
-            _SWP_NOMOVE | _SWP_NOSIZE | _SWP_NOACTIVATE | _SWP_FRAMECHANGED,
+        set_long(hwnd_obj, _GWL_EXSTYLE, style)
+        flags = _SWP_NOMOVE | _SWP_NOSIZE | _SWP_NOACTIVATE | _SWP_FRAMECHANGED
+        user32.SetWindowPos(hwnd_obj, wintypes.HWND(_HWND_TOPMOST), 0, 0, 0, 0, flags)
+        verified = int(get_long(hwnd_obj, _GWL_EXSTYLE))
+        return bool(verified & _WS_EX_TOPMOST)
+    except Exception:
+        return False
+
+
+def raise_window_topmost(widget: tk.Misc) -> bool:
+    """Lightweight zero-flicker Z-order re-assertion above borderless fullscreen windows."""
+    if sys.platform != "win32":
+        return False
+    hwnd = resolve_toplevel_hwnd(widget)
+    if not hwnd:
+        return False
+    try:
+        user32 = _get_user32()
+        return bool(
+            user32.SetWindowPos(
+                wintypes.HWND(hwnd),
+                wintypes.HWND(_HWND_TOPMOST),
+                0,
+                0,
+                0,
+                0,
+                _SWP_NOMOVE | _SWP_NOSIZE | _SWP_NOACTIVATE,
+            )
         )
-        return True
+    except Exception:
+        return False
+
+
+def set_window_always_on_top(widget: tk.Misc, enabled: bool) -> bool:
+    """Toggle always-on-top Z-order using both Tk and 64-bit-safe Win32 ``SetWindowPos``."""
+    on = bool(enabled)
+    try:
+        widget.attributes("-topmost", on)
+    except tk.TclError:
+        pass
+    if sys.platform != "win32":
+        return False
+    hwnd = resolve_toplevel_hwnd(widget)
+    if not hwnd:
+        return False
+    try:
+        user32 = _get_user32()
+        z_after = wintypes.HWND(_HWND_TOPMOST if on else _HWND_NOTOPMOST)
+        return bool(
+            user32.SetWindowPos(
+                wintypes.HWND(hwnd),
+                z_after,
+                0,
+                0,
+                0,
+                0,
+                _SWP_NOMOVE | _SWP_NOSIZE | _SWP_NOACTIVATE,
+            )
+        )
     except Exception:
         return False
 

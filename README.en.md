@@ -12,7 +12,7 @@ Ultra-lightweight **100% read-only** native HUD overlay, **Floating Guide & Sand
 
 [![Origin](https://img.shields.io/badge/Fork%20of-LongLeo287%2FPEP--HUD-2f7d57)](https://github.com/LongLeo287/PEP-HUD)
 [![Platform](https://img.shields.io/badge/Platform-Windows%2010%2F11%20x64-237483)](https://github.com/Kizakawa/petit-planet-hud-guide)
-[![Tests](https://img.shields.io/badge/Unit%20Tests-38%20Passed-4a9f76)](tests/)
+[![Tests](https://img.shields.io/badge/Unit%20Tests-40%20Passed-4a9f76)](tests/)
 [![License](https://img.shields.io/badge/License-AGPL--3.0--or--later-54665e)](LICENSE)
 
 Pure-native Windows companion (zero Electron, zero WebView2) using read-only Windows Graphics Capture (WGC) and offline CPU OCR — automatically tracking catches, insects, shore creatures, gathering, stamina, coins, and per-UID session history across 15 languages, **with a built-in floating Guide & Sandbox Overlay**.
@@ -26,9 +26,9 @@ Pure-native Windows companion (zero Electron, zero WebView2) using read-only Win
   - **🌱 Special Crops, King Fruits & N-P-K Compost:** 17 crop families × 9 variants (`153` total), 5 preset formations (`2×3`, `3×3`, `2×2`) for **Lush → Odd → Dream King (Lv.6) → Chromatic King (Lv.12)**, `4→5` pity rule, speed-fertilizer warnings, **112 trees**, **23 Luca fruits**, and 5 **N-P-K compost** recipes (`50/50`).
   - **🐟 Creatures Encyclopedia (`317` species):** Fish (`139`), Insects (`96`), and Shore Creatures (`82`) synced from [gameta.gg/petit-planet/vi/](https://gameta.gg/petit-planet/vi/) with live Day/Night **"Active Now"** filter, Weather, Starsea Zone (`H83`/`H84`/`T31`), shadow size, and sell-value sorting.
   - **🤝 Community (16 Neighbors · Gift Codes · Starsea & Star Drops):** Neighbor birthdays, signature dishes, favorite gifts (reverse-searchable), **16 active gift codes** (incl. **`PEPXMAS1225`**) with 1-click Copy & explicit on-demand Gameta refresh, **3 Starsea zones × 12 islands = 36 islands**, and Shooting/Drifting Star drop tables.
-  - **Global Hotkeys & Click-Through Pin Card:** **`Alt+G`** toggle drawer · **`Alt+P`** compact click-through pin card (`WS_EX_TRANSPARENT | WS_EX_NOACTIVATE`) · **`Alt+S`** 1-shot screen scan (CIE-Lab/HSV day/night-compensated flower grid or tooltip OCR).
+  - **Global Hotkeys & Click-Through Pin Card:** **`F8`** toggle drawer · **`F9`** compact click-through pin card (`WS_EX_TRANSPARENT | WS_EX_NOACTIVATE`) · **`Ctrl+F8`** 1-shot screen scan (CIE-Lab/HSV day/night-compensated flower grid or tooltip OCR).
 - **⚡ `Eco` Hardware Profile (`hardware_profile.py`) & Universal ROI (`roi_layout.py`):** Auto-tuned for modest laptops (Intel Core i5-7200U / HD 620 / `1366×768` 16:9 / 16:10 / 21:9), **0% background CPU** when hidden.
-- **🚀 1-Click Launchers & 38 Unit Tests:** `Start-PEP-HUD.bat`, `Start-Guide-Overlay.bat`, `PEP-HUD-SelfCheck.bat`, and **38/38 automated tests** in `tests/`.
+- **🚀 1-Click Launchers & 40 Unit Tests:** `Start-PEP-HUD.bat`, `Start-Guide-Overlay.bat`, `PEP-HUD-SelfCheck.bat`, and **40/40 automated tests** in `tests/`.
 
 [Original PEP-HUD Website](https://pep-hud.vercel.app) · [Preview](#preview) · [Features](#features) · [Quick Start](#quick-start) · [Changelog](CHANGELOG.md) · [Support](#support) · [License & DMCA](#license)
 
