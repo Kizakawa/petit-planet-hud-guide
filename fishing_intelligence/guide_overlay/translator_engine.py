@@ -26,8 +26,8 @@ from .models import (
 from .repository import ASIA_LANG_CODES, GuideRepository, normalize_search_text
 
 
-DEFAULT_GEMINI_MODEL = "gemini-2.5-flash"
-_FALLBACK_GEMINI_MODEL = "gemini-2.0-flash"
+DEFAULT_GEMINI_MODEL = "gemini-3.5-flash-lite"
+_FALLBACK_GEMINI_MODELS: tuple[str, ...] = ("gemini-3-flash-preview", "gemini-flash-lite-latest")
 _GEMINI_HOST = "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
 _GTX_URL = "https://translate.googleapis.com/translate_a/single"
 _MYMEMORY_URL = "https://api.mymemory.translated.net/get"
@@ -295,9 +295,21 @@ def _default_gemini_batch(
     }).encode("utf-8")
 
     last_err: Exception | None = None
-    for candidate_model in (model or DEFAULT_GEMINI_MODEL, _FALLBACK_GEMINI_MODEL):
-        url = f"{_GEMINI_HOST.format(model=candidate_model)}?key={api_key}"
-        req = Request(url, data=body, headers={"Content-Type": "application/json"}, method="POST")
+    candidates: list[str] = []
+    for m in (model or DEFAULT_GEMINI_MODEL, *_FALLBACK_GEMINI_MODELS):
+        if m and m not in candidates:
+            candidates.append(m)
+    for candidate_model in candidates:
+        url = _GEMINI_HOST.format(model=candidate_model)
+        req = Request(
+            url,
+            data=body,
+            headers={
+                "Content-Type": "application/json",
+                "x-goog-api-key": api_key,
+            },
+            method="POST",
+        )
         try:
             with urlopen(req, timeout=timeout) as resp:
                 data = json.loads(resp.read().decode("utf-8", errors="replace"))
