@@ -41,6 +41,7 @@ def verify_installed_package(install: Path, wheel: Path, source: Path) -> None:
                 "gameta_wiki_data.json",
                 "asia_gameta_terms.json",
                 "asia_slang_glossary.json",
+                "asia_rag_corpus.json",
             )}
         ):
             path = installed.parent / name

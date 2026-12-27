@@ -1,6 +1,6 @@
 # PEP HUD — Copyright (c) 2026 LongLeo (https://github.com/LongLeo287/PEP-HUD)
 # SPDX-License-Identifier: AGPL-3.0-or-later
-"""Tab 4: Fish / Insects / Shore Creatures Guide with Live "Active Now" Filter."""
+"""Tab 4: Fish / Insects / Shore Creatures — single-column progressive disclosure (9.5–11pt)."""
 
 from __future__ import annotations
 
@@ -9,19 +9,27 @@ from typing import Any, Callable
 
 from ..creature_engine import CreatureGuideEngine, current_time_bucket
 from ..models import CreatureGuideItem
-from .window import GuidePalette, IconLoader, rarity_color, style_option_menu
+from .window import (
+    GuidePalette,
+    IconLoader,
+    bind_canvas_mousewheel,
+    cancel_debounced,
+    rarity_color,
+    schedule_debounced,
+    style_option_menu,
+)
 
 
 _CAT_LABELS = {
     "Tất cả": "Tất cả",
     "fish": "🐟 Cá",
-    "insects": "🦋 Côn Trùng",
-    "shore_creatures": "🦀 Bờ Biển",
+    "insects": "🦋 Bọ",
+    "shore_creatures": "🦀 Biển",
 }
 
 
 class CreatureGuideView(tk.Frame):
-    """Browse 317 Gameta creatures sorted by sell value with Day/Night Active Now filter."""
+    """Search-first single-column creature lookup sorted by sell value with Active Now filter."""
 
     def __init__(
         self,
@@ -47,13 +55,17 @@ class CreatureGuideView(tk.Frame):
         self._zone_var = tk.StringVar(value="Tất cả")
         self._visible: list[CreatureGuideItem] = []
         self._selected_id: int | None = None
+        self._detail_open = False
+        self._show_all = False
+        self._search_job: str | None = None
 
         self._build_ui()
+        self.bind("<Destroy>", lambda e: cancel_debounced(self, "_search_job") if e.widget is self else None, add="+")
         self._refresh_list()
 
     def _build_ui(self) -> None:
         p = self.palette
-        self._cat_row = tk.Frame(self, bg=p.window_bg, padx=8, pady=4)
+        self._cat_row = tk.Frame(self, bg=p.window_bg, padx=8, pady=5)
         self._cat_row.pack(fill="x")
         self._cat_btns: dict[str, tk.Button] = {}
         for key, label in _CAT_LABELS.items():
@@ -62,12 +74,12 @@ class CreatureGuideView(tk.Frame):
                 text=label,
                 command=lambda k=key: self._set_cat(k),
                 bd=0,
-                padx=7,
-                pady=3,
-                font=(p.font_family, 8, "bold"),
+                padx=9,
+                pady=4,
+                font=(p.font_family, 9, "bold"),
                 cursor="hand2",
             )
-            b.pack(side="left", padx=(0, 3))
+            b.pack(side="left", padx=(0, 4))
             self._cat_btns[key] = b
 
         self._btn_ocr = tk.Button(
@@ -79,9 +91,9 @@ class CreatureGuideView(tk.Frame):
             activebackground=p.accent,
             activeforeground=p.accent_fg,
             bd=0,
-            padx=6,
-            pady=3,
-            font=(p.font_family, 7),
+            padx=8,
+            pady=4,
+            font=(p.font_family, 9, "bold"),
             cursor="hand2",
         )
         self._btn_ocr.pack(side="right")
@@ -98,10 +110,10 @@ class CreatureGuideView(tk.Frame):
             highlightbackground=p.border,
             highlightcolor=p.accent,
             highlightthickness=1,
-            font=(p.font_family, 8),
+            font=(p.font_family, 10),
         )
-        self._search_entry.pack(side="left", fill="x", expand=True, ipady=2, padx=(0, 6))
-        self._search_var.trace_add("write", lambda *_: self._refresh_list())
+        self._search_entry.pack(side="left", fill="x", expand=True, ipady=4, padx=(0, 6))
+        self._search_var.trace_add("write", self._on_search_changed)
 
         bucket = current_time_bucket()
         self._active_chk = tk.Checkbutton(
@@ -114,61 +126,69 @@ class CreatureGuideView(tk.Frame):
             selectcolor=p.surface,
             activebackground=p.window_bg,
             activeforeground=p.accent,
-            font=(p.font_family, 7, "bold"),
+            font=(p.font_family, 9, "bold"),
         )
         self._active_chk.pack(side="right")
 
         self._filter_row = tk.Frame(self, bg=p.window_bg, padx=8, pady=2)
         self._filter_row.pack(fill="x")
-        self._lbl_weather = tk.Label(self._filter_row, text="Thời tiết:", bg=p.window_bg, fg=p.muted, font=(p.font_family, 7))
+        self._lbl_weather = tk.Label(self._filter_row, text="Thời tiết:", bg=p.window_bg, fg=p.muted, font=(p.font_family, 9))
         self._lbl_weather.pack(side="left")
         weas = self.engine.list_weathers()
-        self._weather_menu = tk.OptionMenu(self._filter_row, self._weather_var, *weas, command=lambda _v: self._refresh_list())
-        style_option_menu(self._weather_menu, p, font_size=7, width=13)
-        self._weather_menu.pack(side="left", padx=(2, 8))
+        self._weather_menu = tk.OptionMenu(
+            self._filter_row, self._weather_var, *weas, command=lambda _v: self._refresh_list()
+        )
+        style_option_menu(self._weather_menu, p, font_size=9, width=12)
+        self._weather_menu.pack(side="left", padx=(3, 10))
 
-        self._lbl_zone = tk.Label(self._filter_row, text="Khu:", bg=p.window_bg, fg=p.muted, font=(p.font_family, 7))
+        self._lbl_zone = tk.Label(self._filter_row, text="Khu:", bg=p.window_bg, fg=p.muted, font=(p.font_family, 9))
         self._lbl_zone.pack(side="left")
         zones = self.engine.list_zones()
-        self._zone_menu = tk.OptionMenu(self._filter_row, self._zone_var, *zones, command=lambda _v: self._refresh_list())
-        style_option_menu(self._zone_menu, p, font_size=7, width=7)
-        self._zone_menu.pack(side="left", padx=2)
-
-        self._split = tk.Frame(self, bg=p.window_bg, padx=8, pady=4)
-        self._split.pack(fill="both", expand=True)
-
-        self._list_wrap = tk.Frame(self._split, bg=p.surface, width=182, highlightbackground=p.border, highlightthickness=1)
-        self._list_wrap.pack(side="left", fill="y", padx=(0, 6))
-        self._list_wrap.pack_propagate(False)
-        self._listbox = tk.Listbox(
-            self._list_wrap,
-            bg=p.surface,
-            fg=p.fg,
-            selectbackground=p.accent,
-            selectforeground=p.accent_fg,
-            borderwidth=0,
-            highlightthickness=0,
-            activestyle="none",
-            font=(p.font_family, 8),
+        self._zone_menu = tk.OptionMenu(
+            self._filter_row, self._zone_var, *zones, command=lambda _v: self._refresh_list()
         )
-        sb = tk.Scrollbar(self._list_wrap, orient="vertical", command=self._listbox.yview)
-        self._listbox.configure(yscrollcommand=sb.set)
-        self._listbox.pack(side="left", fill="both", expand=True, padx=2, pady=2)
-        sb.pack(side="right", fill="y")
-        self._listbox.bind("<<ListboxSelect>>", self._on_select)
+        style_option_menu(self._zone_menu, p, font_size=9, width=7)
+        self._zone_menu.pack(side="left", padx=3)
 
-        self._detail_box = tk.Frame(self._split, bg=p.surface, padx=10, pady=8, highlightbackground=p.border, highlightthickness=1)
-        self._detail_box.pack(side="left", fill="both", expand=True)
+        self._wrap = tk.Frame(self, bg=p.window_bg)
+        self._wrap.pack(fill="both", expand=True, padx=8, pady=(4, 6))
+        self._canvas = tk.Canvas(self._wrap, bg=p.window_bg, highlightthickness=0, bd=0)
+        sb = tk.Scrollbar(self._wrap, orient="vertical", command=self._canvas.yview)
+        self._body = tk.Frame(self._canvas, bg=p.window_bg)
+        self._body.bind("<Configure>", lambda _e: self._canvas.configure(scrollregion=self._canvas.bbox("all")))
+        self._body_win = self._canvas.create_window((0, 0), window=self._body, anchor="nw")
+        self._canvas.bind("<Configure>", lambda e: self._canvas.itemconfigure(self._body_win, width=e.width))
+        self._canvas.configure(yscrollcommand=sb.set)
+        self._canvas.pack(side="left", fill="both", expand=True)
+        sb.pack(side="right", fill="y")
+        bind_canvas_mousewheel(self._canvas)
+
+    def _on_search_changed(self, *_args: Any) -> None:
+        self._detail_open = False
+        self._show_all = False
+        schedule_debounced(self, "_search_job", 150, self._refresh_list)
 
     def _set_cat(self, cat: str) -> None:
         self._cat = cat
+        self._detail_open = False
+        self._show_all = False
         self._refresh_list()
 
     def select_creature_from_external(self, entity_id: int) -> None:
         if self.engine.get_creature(entity_id) is None:
             return
         self._selected_id = entity_id
+        self._detail_open = True
         self._render_detail()
+
+    def _open_creature(self, entity_id: int) -> None:
+        self._selected_id = entity_id
+        self._detail_open = True
+        self._render_detail()
+
+    def _back_to_list(self) -> None:
+        self._detail_open = False
+        self._refresh_list()
 
     def _refresh_list(self) -> None:
         p = self.palette
@@ -185,25 +205,82 @@ class CreatureGuideView(tk.Frame):
             zone=self._zone_var.get(),
             sort_by="value_desc",
         )
-        self._listbox.delete(0, "end")
-        for cr in self._visible:
-            badge = "★" if cr.rarity == "q-gold" else ("◆" if cr.rarity == "q-purple" else "·")
-            price = f" ({int(cr.sell_value)})" if cr.sell_value else ""
-            self._listbox.insert("end", f"{badge} {cr.name_vi}{price}")
+        if self._detail_open and self._selected_id is not None:
+            self._render_detail()
+            return
+
         if self._visible and self._selected_id not in {c.entity_id for c in self._visible}:
             self._selected_id = self._visible[0].entity_id
         elif not self._visible:
             self._selected_id = None
-        self._render_detail()
 
-    def _on_select(self, _event: tk.Event) -> None:
-        sel = self._listbox.curselection()
-        if not sel:
+        for ch in self._body.winfo_children():
+            ch.destroy()
+
+        if not self._visible:
+            tk.Label(
+                self._body,
+                text="Không có sinh vật khớp bộ lọc hiện tại.",
+                bg=p.window_bg, fg=p.muted, font=(p.font_family, 10), pady=12,
+            ).pack(anchor="w")
             return
-        idx = int(sel[0])
-        if 0 <= idx < len(self._visible):
-            self._selected_id = self._visible[idx].entity_id
-            self._render_detail()
+
+        query = self._search_var.get().strip()
+        cap = len(self._visible) if self._show_all else (10 if query else 5)
+        shown = self._visible[:cap]
+        hint = (
+            f"Tìm thấy {len(self._visible)} sinh vật:"
+            if query
+            else f"Top giá cao đang ra ({len(shown)}/{len(self._visible)}) · gõ tên để tìm trong 317 loài"
+        )
+        tk.Label(
+            self._body, text=hint, bg=p.window_bg, fg=p.muted,
+            font=(p.font_family, 9), anchor="w", wraplength=410,
+        ).pack(fill="x", pady=(0, 5))
+
+        for cr in shown:
+            card = tk.Frame(
+                self._body, bg=p.surface, padx=10, pady=7,
+                highlightbackground=rarity_color(cr.rarity, is_dark=p.is_dark) if cr.rarity in ("q-gold", "q-purple") else p.border,
+                highlightthickness=1, cursor="hand2",
+            )
+            card.pack(fill="x", pady=(0, 5))
+            photo = self.icons.get(cr.icon_path, 34)
+            if photo is not None:
+                ic = tk.Label(card, image=photo, bg=p.surface, bd=0, cursor="hand2")
+                ic.pack(side="left", padx=(0, 10))
+                ic.bind("<Button-1>", lambda _e, cid=cr.entity_id: self._open_creature(cid))
+            info = tk.Frame(card, bg=p.surface, cursor="hand2")
+            info.pack(side="left", fill="x", expand=True)
+            name_fg = rarity_color(cr.rarity, is_dark=p.is_dark) if cr.rarity in ("q-gold", "q-purple") else p.fg
+            name_lbl = tk.Label(
+                info, text=cr.name_vi, bg=p.surface, fg=name_fg,
+                font=(p.font_family, 10, "bold"), anchor="w", wraplength=275, justify="left", cursor="hand2",
+            )
+            name_lbl.pack(fill="x")
+            price = f"{int(cr.sell_value)} Xu" if cr.sell_value is not None else "—"
+            sub_lbl = tk.Label(
+                info, text=f"💰 {price} · {cr.habitat}", bg=p.surface, fg=p.muted,
+                font=(p.font_family, 9), anchor="w", wraplength=275, justify="left", cursor="hand2",
+            )
+            sub_lbl.pack(fill="x")
+            arrow = tk.Label(card, text="Xem →", bg=p.surface, fg=p.accent, font=(p.font_family, 9, "bold"), cursor="hand2")
+            arrow.pack(side="right", padx=(4, 0))
+            for w in (card, info, name_lbl, sub_lbl, arrow):
+                w.bind("<Button-1>", lambda _e, cid=cr.entity_id: self._open_creature(cid))
+
+        if len(self._visible) > len(shown):
+            tk.Button(
+                self._body,
+                text=f"▾ Xem thêm ({len(self._visible) - len(shown)} sinh vật)",
+                command=self._expand_all,
+                bg=p.surface_alt, fg=p.fg, bd=0, padx=10, pady=6,
+                font=(p.font_family, 9, "bold"), cursor="hand2",
+            ).pack(fill="x", pady=(2, 4))
+
+    def _expand_all(self) -> None:
+        self._show_all = True
+        self._refresh_list()
 
     def get_pin_payload(self) -> dict[str, Any]:
         cr = self.engine.get_creature(self._selected_id) if self._selected_id is not None else None
@@ -227,35 +304,42 @@ class CreatureGuideView(tk.Frame):
 
     def _render_detail(self) -> None:
         p = self.palette
-        for ch in self._detail_box.winfo_children():
+        for ch in self._body.winfo_children():
             ch.destroy()
         cr = self.engine.get_creature(self._selected_id) if self._selected_id is not None else None
         if cr is None:
-            tk.Label(
-                self._detail_box,
-                text="Không có sinh vật khớp bộ lọc hiện tại.",
-                bg=p.surface, fg=p.muted, font=(p.font_family, 8), wraplength=190, justify="left",
-            ).pack(anchor="w", pady=8)
+            self._detail_open = False
+            self._refresh_list()
             return
 
-        hdr = tk.Frame(self._detail_box, bg=p.surface)
+        tk.Button(
+            self._body, text="← Quay lại danh sách", command=self._back_to_list,
+            bg=p.surface_alt, fg=p.fg, bd=0, padx=10, pady=5,
+            font=(p.font_family, 9, "bold"), anchor="w", cursor="hand2",
+        ).pack(fill="x", pady=(0, 6))
+
+        box = tk.Frame(self._body, bg=p.surface, padx=12, pady=10, highlightbackground=p.border, highlightthickness=1)
+        box.pack(fill="x", pady=(0, 6))
+
+        hdr = tk.Frame(box, bg=p.surface)
         hdr.pack(fill="x")
-        photo = self.icons.get(cr.icon_path, 44)
+        photo = self.icons.get(cr.icon_path, 48)
         if photo is not None:
-            tk.Label(hdr, image=photo, bg=p.surface, bd=0).pack(side="left", padx=(0, 8))
+            tk.Label(hdr, image=photo, bg=p.surface, bd=0).pack(side="left", padx=(0, 10))
         tb = tk.Frame(hdr, bg=p.surface)
         tb.pack(side="left", fill="x", expand=True)
+        name_fg = rarity_color(cr.rarity, is_dark=p.is_dark) if cr.rarity in ("q-gold", "q-purple") else p.fg
         tk.Label(
-            tb, text=cr.name_vi, bg=p.surface, fg=rarity_color(cr.rarity, is_dark=p.is_dark) if cr.rarity in ("q-gold", "q-purple") else p.fg,
-            font=(p.font_family, 10, "bold"), anchor="w", wraplength=145, justify="left",
+            tb, text=cr.name_vi, bg=p.surface, fg=name_fg,
+            font=(p.font_family, 11, "bold"), anchor="w", wraplength=320, justify="left",
         ).pack(fill="x")
         if cr.name_en:
             tk.Label(
                 tb, text=cr.name_en, bg=p.surface, fg=p.muted,
-                font=(p.font_family, 7), anchor="w", wraplength=145, justify="left",
+                font=(p.font_family, 9), anchor="w", wraplength=320, justify="left",
             ).pack(fill="x")
 
-        tk.Frame(self._detail_box, bg=p.border, height=1).pack(fill="x", pady=6)
+        tk.Frame(box, bg=p.border, height=1).pack(fill="x", pady=8)
         rows = [
             f"💰 Giá bán: {int(cr.sell_value)} Xu" if cr.sell_value is not None else "💰 Giá bán: —",
             f"📍 Nơi sống: {cr.habitat}",
@@ -269,17 +353,17 @@ class CreatureGuideView(tk.Frame):
             rows.append(f"🌌 Độc quyền khu: {', '.join(cr.zones)}")
         for line in rows:
             tk.Label(
-                self._detail_box, text=line, bg=p.surface, fg=p.fg,
-                font=(p.font_family, 8), anchor="w", wraplength=205, justify="left",
-            ).pack(fill="x", pady=2)
+                box, text=line, bg=p.surface, fg=p.fg,
+                font=(p.font_family, 10), anchor="w", wraplength=390, justify="left",
+            ).pack(fill="x", pady=3)
 
         tk.Button(
-            self._detail_box,
-            text="📌 Ghim mục tiêu (F9)",
+            self._body,
+            text="📌 Ghim mục tiêu lên game (F9)",
             command=lambda: self._on_pin(self.get_pin_payload()),
-            bg=p.accent, fg=p.accent_fg, bd=0, padx=8, pady=5,
-            font=(p.font_family, 8, "bold"), cursor="hand2",
-        ).pack(fill="x", side="bottom", pady=(6, 0))
+            bg=p.accent, fg=p.accent_fg, bd=0, padx=10, pady=7,
+            font=(p.font_family, 10, "bold"), cursor="hand2",
+        ).pack(fill="x", pady=(2, 4))
 
     def apply_theme(self, palette: GuidePalette) -> None:
         self.palette = palette
@@ -308,16 +392,10 @@ class CreatureGuideView(tk.Frame):
         )
         self._filter_row.configure(bg=palette.window_bg)
         self._lbl_weather.configure(bg=palette.window_bg, fg=palette.muted)
-        style_option_menu(self._weather_menu, palette, font_size=7, width=13)
+        style_option_menu(self._weather_menu, palette, font_size=9, width=12)
         self._lbl_zone.configure(bg=palette.window_bg, fg=palette.muted)
-        style_option_menu(self._zone_menu, palette, font_size=7, width=7)
-        self._split.configure(bg=palette.window_bg)
-        self._list_wrap.configure(bg=palette.surface, highlightbackground=palette.border)
-        self._listbox.configure(
-            bg=palette.surface,
-            fg=palette.fg,
-            selectbackground=palette.accent,
-            selectforeground=palette.accent_fg,
-        )
-        self._detail_box.configure(bg=palette.surface, highlightbackground=palette.border)
+        style_option_menu(self._zone_menu, palette, font_size=9, width=7)
+        self._wrap.configure(bg=palette.window_bg)
+        self._canvas.configure(bg=palette.window_bg)
+        self._body.configure(bg=palette.window_bg)
         self._refresh_list()

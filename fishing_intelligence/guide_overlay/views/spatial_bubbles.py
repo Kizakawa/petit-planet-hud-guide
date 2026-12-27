@@ -24,15 +24,14 @@ def _rects_overlap(a: tuple[int, int, int, int], b: tuple[int, int, int, int], p
 
 
 def _estimate_bubble_size(bubble: TranslatedBubble) -> tuple[int, int]:
-    """Estimate compact pixel dimensions for a translated bubble card."""
+    """Estimate compact readable pixel dimensions for a translated bubble card (9.5-10pt)."""
     text = bubble.result.translated_text or bubble.block.text
     note_extra = 1 if (bubble.result.ai_note or bubble.result.slang_notes or bubble.result.matched_terms) else 0
-    max_line_chars = 34
     char_len = max(8, len(text))
-    est_w = min(286, max(136, char_len * 7 + 34))
-    chars_per_line = max(14, int((est_w - 22) / 6.6))
+    est_w = min(312, max(156, char_len * 8 + 42))
+    chars_per_line = max(14, int((est_w - 22) / 7.5))
     lines = max(1, min(6, math.ceil(char_len / chars_per_line)))
-    est_h = 18 + lines * 16 + (16 if note_extra else 0)
+    est_h = 22 + lines * 19 + (20 if note_extra else 0)
     return int(est_w), int(est_h)
 
 
@@ -187,8 +186,9 @@ class SpatialBubbleOverlay:
         self._redraw()
         self.window.deiconify()
         self.window.lift()
+        # Omit WS_EX_TRANSPARENT so Win11/Intel DWM doesn't defer or flicker the bubble surface;
+        # the -transparentcolor chroma background already passes clicks through transparent areas.
         apply_overlay_window_styles(self.window, click_through=True, no_activate=True, tool_window=True)
-        raise_window_topmost(self.window)
         self._visible = True
         if auto_hide_s and auto_hide_s > 0:
             try:
@@ -220,22 +220,29 @@ class SpatialBubbleOverlay:
             c.create_rectangle(rx0, ry0, rx1, ry1, fill=p.surface, outline=p.accent, width=1)
 
             flag = LANG_FLAGS.get(b.result.source_lang, "🌐")
-            provider_tag = "AI" if b.result.provider == "gemini" else ("⚡" if b.result.provider == "cache" else "")
+            if b.result.provider == "rag-instant":
+                provider_tag = "⚡RAG"
+            elif b.result.provider == "gemini":
+                provider_tag = "AI"
+            elif b.result.provider == "cache":
+                provider_tag = "⚡"
+            else:
+                provider_tag = ""
             head = f"{flag} {b.result.translated_text}"
             if provider_tag:
                 head = f"{flag} [{provider_tag}] {b.result.translated_text}"
-            text_w = max(80, (rx1 - rx0) - 14)
+            text_w = max(90, (rx1 - rx0) - 16)
             t_id = c.create_text(
-                rx0 + 7,
-                ry0 + 6,
+                rx0 + 8,
+                ry0 + 7,
                 text=head,
                 fill=p.fg,
-                font=(p.font_family, 8, "bold"),
+                font=(p.font_family, 10, "bold"),
                 anchor="nw",
                 width=text_w,
             )
             tb = c.bbox(t_id)
-            next_y = (tb[3] + 2) if tb else (ry0 + 24)
+            next_y = (tb[3] + 3) if tb else (ry0 + 28)
 
             notes: list[str] = []
             if b.result.ai_note:
@@ -251,32 +258,31 @@ class SpatialBubbleOverlay:
             if notes:
                 note_txt = "  ".join(notes)[:64]
                 n_id = c.create_text(
-                    rx0 + 7,
+                    rx0 + 8,
                     next_y,
                     text=note_txt,
                     fill=p.accent,
-                    font=(p.font_family, 7),
+                    font=(p.font_family, 9),
                     anchor="nw",
                     width=text_w,
                 )
                 nb = c.bbox(n_id)
-                if nb and nb[3] + 5 > ry1:
-                    # Expand card rectangle softly to prevent clipping wrapped text
+                if nb and nb[3] + 6 > ry1:
                     c.delete(n_id)
-                    c.create_rectangle(rx0, ry0, rx1, nb[3] + 5, fill=p.surface, outline=p.accent, width=1)
+                    c.create_rectangle(rx0, ry0, rx1, nb[3] + 6, fill=p.surface, outline=p.accent, width=1)
                     c.create_text(
-                        rx0 + 7, ry0 + 6, text=head, fill=p.fg,
-                        font=(p.font_family, 8, "bold"), anchor="nw", width=text_w,
+                        rx0 + 8, ry0 + 7, text=head, fill=p.fg,
+                        font=(p.font_family, 10, "bold"), anchor="nw", width=text_w,
                     )
                     c.create_text(
-                        rx0 + 7, next_y, text=note_txt, fill=p.accent,
-                        font=(p.font_family, 7), anchor="nw", width=text_w,
+                        rx0 + 8, next_y, text=note_txt, fill=p.accent,
+                        font=(p.font_family, 9), anchor="nw", width=text_w,
                     )
-            elif tb and tb[3] + 5 > ry1:
-                c.create_rectangle(rx0, ry0, rx1, tb[3] + 5, fill=p.surface, outline=p.accent, width=1)
+            elif tb and tb[3] + 6 > ry1:
+                c.create_rectangle(rx0, ry0, rx1, tb[3] + 6, fill=p.surface, outline=p.accent, width=1)
                 c.create_text(
-                    rx0 + 7, ry0 + 6, text=head, fill=p.fg,
-                    font=(p.font_family, 8, "bold"), anchor="nw", width=text_w,
+                    rx0 + 8, ry0 + 7, text=head, fill=p.fg,
+                    font=(p.font_family, 10, "bold"), anchor="nw", width=text_w,
                 )
 
     def raise_topmost(self) -> None:

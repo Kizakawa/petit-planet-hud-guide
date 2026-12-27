@@ -38,6 +38,7 @@ DEFAULT_RULES_PATH = Path(__file__).resolve().parent.parent / "guide_data" / "fa
 DEFAULT_WIKI_PATH = Path(__file__).resolve().parent.parent / "guide_data" / "gameta_wiki_data.json"
 DEFAULT_GAMETA_TERMS_PATH = Path(__file__).resolve().parent.parent / "guide_data" / "asia_gameta_terms.json"
 DEFAULT_SLANG_PATH = Path(__file__).resolve().parent.parent / "guide_data" / "asia_slang_glossary.json"
+DEFAULT_RAG_CORPUS_PATH = Path(__file__).resolve().parent.parent / "guide_data" / "asia_rag_corpus.json"
 
 ASIA_LANG_CODES: tuple[str, ...] = ("vi", "zh-CN", "zh-TW", "ja", "ko", "th", "id", "en")
 
@@ -194,6 +195,7 @@ class GuideRepository:
         wiki_path: Path | None = None,
         gameta_terms_path: Path | None = None,
         slang_path: Path | None = None,
+        rag_corpus_path: Path | None = None,
         asset_root: Path | None = None,
     ) -> None:
         self.catalog_path = Path(catalog_path or BUNDLED_CATALOG).resolve()
@@ -201,6 +203,7 @@ class GuideRepository:
         self.wiki_path = Path(wiki_path or DEFAULT_WIKI_PATH).resolve()
         self.gameta_terms_path = Path(gameta_terms_path or DEFAULT_GAMETA_TERMS_PATH).resolve()
         self.slang_path = Path(slang_path or DEFAULT_SLANG_PATH).resolve()
+        self.rag_corpus_path = Path(rag_corpus_path or DEFAULT_RAG_CORPUS_PATH).resolve()
         self.asset_root = resolve_asset_root() if asset_root is None else Path(asset_root).resolve()
 
         self.rules: dict[str, Any] = json.loads(self.rules_path.read_text(encoding="utf-8"))
@@ -212,6 +215,9 @@ class GuideRepository:
         )
         self.slang_data: dict[str, Any] = (
             json.loads(self.slang_path.read_text(encoding="utf-8")) if self.slang_path.is_file() else {}
+        )
+        self.rag_corpus_data: dict[str, Any] = (
+            json.loads(self.rag_corpus_path.read_text(encoding="utf-8")) if self.rag_corpus_path.is_file() else {}
         )
         self._signature_cache: dict[int, tuple[tuple[float, float, float] | None, tuple[float, float, float] | None]] = {}
 
@@ -250,6 +256,7 @@ class GuideRepository:
         self.glossary_terms: list[GlossaryTermEntry] = []
         self.slang_entries: list[SlangMatch] = []
         self.quick_phrases: list[QuickPhraseItem] = []
+        self.rag_entries: list[dict[str, Any]] = []
 
         self._load_all()
 
@@ -843,6 +850,22 @@ class GuideRepository:
                     QuickPhraseItem(
                         phrase_id=str(row["id"]),
                         category=_clean_text(row.get("category") or "Khác"),
+                        texts={str(k): str(v) for k, v in row["texts"].items() if v},
+                    )
+                )
+        existing_phrase_ids = {qp.phrase_id for qp in self.quick_phrases}
+        rag_doc = self.rag_corpus_data or {}
+        for row in (rag_doc.get("entries") or ()):
+            if not isinstance(row, dict) or not row.get("id") or not isinstance(row.get("texts"), dict):
+                continue
+            self.rag_entries.append(dict(row))
+            pid = str(row["id"])
+            if not bool(row.get("has_slot")) and pid not in existing_phrase_ids:
+                existing_phrase_ids.add(pid)
+                self.quick_phrases.append(
+                    QuickPhraseItem(
+                        phrase_id=pid,
+                        category=_clean_text(row.get("category") or "Giao tiếp"),
                         texts={str(k): str(v) for k, v in row["texts"].items() if v},
                     )
                 )

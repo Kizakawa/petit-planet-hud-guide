@@ -44,10 +44,10 @@ class PinCardWindow:
             text="📌 Đang ghim",
             bg=self.palette.header_bg,
             fg=self.palette.accent,
-            font=(self.palette.font_family, 9, "bold"),
+            font=(self.palette.font_family, 10, "bold"),
             anchor="w",
             padx=8,
-            pady=4,
+            pady=5,
         )
         self._title_lbl.pack(fill="x")
 
@@ -59,8 +59,8 @@ class PinCardWindow:
             text="F9 mở khóa · F8 ẩn",
             bg=self.palette.header_bg,
             fg=self.palette.muted,
-            font=(self.palette.font_family, 7),
-            pady=3,
+            font=(self.palette.font_family, 9),
+            pady=4,
         )
         self._footer.pack(fill="x", side="bottom")
 
@@ -100,8 +100,8 @@ class PinCardWindow:
                 text=subtitle,
                 bg=p.window_bg,
                 fg=p.muted,
-                font=(p.font_family, 8),
-                wraplength=204,
+                font=(p.font_family, 9),
+                wraplength=230,
                 justify="left",
                 anchor="w",
             ).pack(fill="x", pady=(0, 4))
@@ -110,7 +110,7 @@ class PinCardWindow:
         if grid:
             rows = len(grid)
             cols = len(grid[0]) if rows else 0
-            cell = min(34, 152 // max(rows, cols, 1))
+            cell = min(36, 156 // max(rows, cols, 1))
             canvas = tk.Canvas(
                 self._body,
                 width=cols * cell + 2,
@@ -134,7 +134,7 @@ class PinCardWindow:
                             y0 + (cell - 2) / 2,
                             text=str(token)[:2],
                             fill=fg,
-                            font=(p.font_family, 8, "bold"),
+                            font=(p.font_family, 9, "bold"),
                         )
 
         lines = payload.get("lines") or ()
@@ -144,8 +144,8 @@ class PinCardWindow:
                 text=str(line),
                 bg=p.window_bg,
                 fg=p.fg,
-                font=(p.font_family, 8),
-                wraplength=204,
+                font=(p.font_family, 9),
+                wraplength=230,
                 justify="left",
                 anchor="w",
             ).pack(fill="x", pady=1)
@@ -154,7 +154,7 @@ class PinCardWindow:
         if payload is not None:
             self.render(payload)
         wa_l, wa_t, wa_r, _wa_b = get_work_area()
-        w, h = 224, 236
+        w, h = 252, 268
         x = wa_r - w - 16
         y = wa_t + 64
         self.window.geometry(f"{w}x{h}+{x}+{y}")

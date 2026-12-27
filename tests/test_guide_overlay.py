@@ -470,6 +470,7 @@ class GuideOverlayTests(unittest.TestCase):
         go = report.get("guide_overlay") or {}
         self.assertTrue(go.get("rules_available"), report)
         self.assertTrue(go.get("wiki_data_available"), report)
+        self.assertTrue(go.get("asia_rag_available"), report)
 
     def test_quit_app_destroys_overlay_and_invokes_on_exit(self) -> None:
         exits: list[int] = []

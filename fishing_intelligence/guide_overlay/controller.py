@@ -26,7 +26,7 @@ from .hotkeys import (
 from .models import GridScanResult, OcrMatchResult, TranslatedBubble
 from .recipe_engine import RecipeLookupEngine
 from .repository import GuideRepository, get_default_repository
-from .scanner import FlowerGridVisionScanner, TooltipOcrScanner
+from .scanner import FlowerGridVisionScanner, TooltipOcrScanner, capture_screen_region
 from .screen_text_scanner import ScreenTextScanner
 from .translator_engine import AsiaTranslationEngine
 from .views.community_view import CommunityGuideView
@@ -43,8 +43,9 @@ from .views.window import (
     IconLoader,
     apply_overlay_window_styles,
     compute_drawer_geometry,
+    detect_exclusive_fullscreen_hint,
+    get_zorder_coordinator,
     make_draggable,
-    raise_window_topmost,
     resolve_guide_palette,
 )
 
@@ -79,15 +80,20 @@ class GuideOverlayController:
             _data_dir = resolve_data_dir(create=False, migrate=False)
             _tr_settings = _data_dir / "translator-settings.json"
             _tr_cache = _data_dir / "asia-translate-cache.json"
+            _tr_rag_mem = _data_dir / "asia-rag-memory.json"
         except Exception:
             _tr_settings = None
             _tr_cache = None
+            _tr_rag_mem = None
         self.translator_engine = AsiaTranslationEngine(
             self.repo,
             settings_path=_tr_settings,
             cache_path=_tr_cache,
+            rag_memory_path=_tr_rag_mem,
         )
         self._translate_busy = False
+        self._prewarmed_presets: set[str] = set()
+        self._zorder = get_zorder_coordinator()
 
         self._state = "hidden"  # "hidden" | "drawer" | "pin" | "reticle"
         self._active_tab = "flowers"
@@ -185,7 +191,7 @@ class GuideOverlayController:
         self._btn_scan.pack(side="right")
 
         # Tabs (compact labels so all 6 fit cleanly inside 464px drawer width)
-        self._tab_bar = tk.Frame(self._outer, bg=p.header_bg, padx=6, pady=3)
+        self._tab_bar = tk.Frame(self._outer, bg=p.header_bg, padx=5, pady=4)
         self._tab_bar.pack(fill="x")
         self._tab_btns: dict[str, tk.Button] = {}
         for key, label in (
@@ -201,13 +207,28 @@ class GuideOverlayController:
                 text=label,
                 command=lambda k=key: self.switch_tab(k),
                 bd=0,
-                padx=7,
+                padx=6,
                 pady=4,
-                font=(p.font_family, 8, "bold"),
+                font=(p.font_family, 9, "bold"),
                 cursor="hand2",
             )
-            b.pack(side="left", padx=(0, 3))
+            b.pack(side="left", padx=(0, 2))
             self._tab_btns[key] = b
+
+        # Conditional 1-line warning banner when Exclusive Fullscreen is detected
+        self._fullscreen_hint_var = tk.StringVar(value="")
+        self._fullscreen_hint_lbl = tk.Label(
+            self._outer,
+            textvariable=self._fullscreen_hint_var,
+            bg=p.warn_bg,
+            fg=p.warn_fg,
+            font=(p.font_family, 9),
+            anchor="w",
+            justify="left",
+            wraplength=442,
+            padx=8,
+            pady=4,
+        )
 
         self._tab_host = tk.Frame(self._outer, bg=p.window_bg)
         self._tab_host.pack(fill="both", expand=True)
@@ -276,10 +297,10 @@ class GuideOverlayController:
             textvariable=self._status_var,
             bg=p.header_bg,
             fg=p.muted,
-            font=(p.font_family, 7),
+            font=(p.font_family, 8),
             anchor="w",
             padx=8,
-            pady=3,
+            pady=4,
         )
         self._status_lbl.pack(fill="x", side="bottom")
 
@@ -319,13 +340,57 @@ class GuideOverlayController:
                 bg=p.accent if k == key else p.surface_alt,
                 fg=p.accent_fg if k == key else p.fg,
             )
+        # Pre-warm the single active OCR recognizer once user opens Translate tab in live mode
+        if key == "translate" and self.hotkeys is not None:
+            preset = self.translator_view.ocr_preset
+            if preset not in self._prewarmed_presets:
+                self._prewarmed_presets.add(preset)
+                threading.Thread(
+                    target=self.screen_text_scanner.prewarm,
+                    args=(preset,),
+                    name="asia-ocr-prewarm",
+                    daemon=True,
+                ).start()
+
+    def _sync_zorder_registrations(self) -> None:
+        # Strict single hierarchy: reticle (10) > drawer (20) > spatial_bubbles (30) > pin_card (40) > manager (50)
+        if self._state == "reticle":
+            self._zorder.register("reticle", self.reticle.window, 10)
+        else:
+            self._zorder.unregister("reticle")
+        if self._state == "drawer":
+            self._zorder.register("drawer", self.window, 20)
+        else:
+            self._zorder.unregister("drawer")
+        if self.spatial_bubbles.visible:
+            self._zorder.register("spatial_bubbles", self.spatial_bubbles.window, 30)
+        else:
+            self._zorder.unregister("spatial_bubbles")
+        if self._state == "pin":
+            self._zorder.register("pin_card", self.pin_card.window, 40)
+        else:
+            self._zorder.unregister("pin_card")
+
+    def _update_fullscreen_banner(self) -> None:
+        if self._destroyed or self._state != "drawer":
+            return
+        hint = detect_exclusive_fullscreen_hint(self._zorder.own_hwnds())
+        if hint != self._fullscreen_hint_var.get():
+            self._fullscreen_hint_var.set(hint)
+            if hint:
+                self._fullscreen_hint_lbl.pack(fill="x", before=self._tab_host)
+            else:
+                self._fullscreen_hint_lbl.pack_forget()
 
     def _start_topmost_guard(self) -> None:
+        self._sync_zorder_registrations()
         if self._destroyed or self._topmost_job is not None:
             return
+        self._zorder.sync_now(force=True)
         self._pulse_topmost()
 
     def _stop_topmost_guard(self) -> None:
+        self._sync_zorder_registrations()
         if self._topmost_job is not None:
             try:
                 self.master.after_cancel(self._topmost_job)
@@ -335,24 +400,18 @@ class GuideOverlayController:
 
     def _pulse_topmost(self) -> None:
         self._topmost_job = None
-        if self._destroyed or self._state not in ("drawer", "pin", "reticle"):
-            if not self._destroyed and self.spatial_bubbles.visible:
-                self.spatial_bubbles.raise_topmost()
-                try:
-                    self._topmost_job = self.master.after(500, self._pulse_topmost)
-                except tk.TclError:
-                    self._topmost_job = None
+        if self._destroyed:
             return
-        target = (
-            self.window
-            if self._state == "drawer"
-            else (self.pin_card.window if self._state == "pin" else self.reticle.window)
-        )
-        raise_window_topmost(target)
-        if self.spatial_bubbles.visible:
-            self.spatial_bubbles.raise_topmost()
+        has_active = self._state in ("drawer", "pin", "reticle") or self.spatial_bubbles.visible
+        if not has_active:
+            return
+        self._sync_zorder_registrations()
+        # Zero-flicker check: only raises surfaces when an external app steals foreground
+        self._zorder.check_foreground_change()
+        if self._state == "drawer":
+            self._update_fullscreen_banner()
         try:
-            self._topmost_job = self.master.after(500, self._pulse_topmost)
+            self._topmost_job = self.master.after(750, self._pulse_topmost)
         except tk.TclError:
             self._topmost_job = None
 
@@ -361,22 +420,23 @@ class GuideOverlayController:
             return
         self.pin_card.hide()
         self.reticle.hide()
-        w, h, x, y = compute_drawer_geometry(target_w=464, target_h=572)
+        w, h, x, y = compute_drawer_geometry(target_w=464, target_h=600)
         self.window.geometry(f"{w}x{h}+{x}+{y}")
         self.window.deiconify()
         self.window.lift()
         apply_overlay_window_styles(self.window, click_through=False, no_activate=False, tool_window=True)
         self._state = "drawer"
+        self._update_fullscreen_banner()
         self._start_topmost_guard()
 
     def hide(self) -> None:
         if self._destroyed:
             return
-        self._stop_topmost_guard()
+        self._state = "hidden"
         self.window.withdraw()
         self.pin_card.hide()
         self.reticle.hide()
-        self._state = "hidden"
+        self._stop_topmost_guard()
 
     def toggle_drawer(self) -> None:
         if self._state == "drawer":
@@ -470,10 +530,22 @@ class GuideOverlayController:
 
     def clear_translation_bubbles(self) -> None:
         self.spatial_bubbles.clear()
+        self._sync_zorder_registrations()
         self._status_var.set("✓ Đã xóa các ô dịch nổi trên màn hình.")
 
+    def _set_translate_progress(self, msg: str) -> None:
+        if self._destroyed:
+            return
+        self._status_var.set(msg)
+        if hasattr(self.translator_view, "set_scan_status"):
+            self.translator_view.set_scan_status(msg)
+
     def trigger_screen_translate(self, target_lang: str | None = None, ocr_preset: str | None = None) -> None:
-        """Toggle side-by-side spatial translation bubbles for foreign text on screen (Ctrl+F9)."""
+        """Blink-free side-by-side spatial translation (Ctrl+F9).
+
+        Captures the frame in ~50ms and restores the drawer IMMEDIATELY before
+        running OCR + RAG/AI translation in a background thread.
+        """
         if self._destroyed or self._translate_busy:
             return
         if self.spatial_bubbles.visible and target_lang is None:
@@ -483,44 +555,86 @@ class GuideOverlayController:
         use_preset = ocr_preset or self.translator_view.ocr_preset
         was_drawer = self._state == "drawer"
         self.spatial_bubbles.clear()
-        if was_drawer:
-            self.window.withdraw()
-            self.window.update()
+        self._sync_zorder_registrations()
+
+        # Brief ~50ms capture-only blink so the drawer stays visible during OCR & network calls
+        captured_img = None
+        capture_err: str | None = None
+        try:
+            if was_drawer:
+                self.window.withdraw()
+                self.window.update_idletasks()
+            captured_img = capture_screen_region(bbox=None, prefer_game_wgc=False)
+        except Exception as exc:
+            capture_err = str(exc)
+        finally:
+            if was_drawer and not self._destroyed:
+                self.window.deiconify()
+                self.window.lift()
+                self._state = "drawer"
+                self._sync_zorder_registrations()
+                self._zorder.sync_now(force=True)
+
+        if capture_err is not None or captured_img is None:
+            self._set_translate_progress(f"⚠ Không chụp được màn hình: {capture_err or 'lỗi không xác định'}")
+            return
+
         self._translate_busy = True
-        self._status_var.set("⏳ Đang quét & dịch chữ nước ngoài trên màn hình...")
+        self._set_translate_progress("🔎 Đang đọc chữ trên màn hình (OCR)...")
 
         def _worker() -> None:
             try:
-                blocks = self.screen_text_scanner.scan_screen(target_lang=use_target, ocr_preset=use_preset)
-                bubbles: list[TranslatedBubble] = (
-                    self.translator_engine.translate_blocks(blocks, target_lang=use_target) if blocks else []
+                blocks = self.screen_text_scanner.scan_image(
+                    captured_img,
+                    target_lang=use_target,
+                    ocr_preset=use_preset,
                 )
-                self._ui_queue.put(lambda b=bubbles, wd=was_drawer: self._finish_screen_translate(b, wd))
+                if not blocks:
+                    self._ui_queue.put(lambda: self._finish_screen_translate([]))
+                    return
+                count = len(blocks)
+                self._ui_queue.put(
+                    lambda n=count: self._set_translate_progress(f"⚡ Đang dịch {n} cụm chữ (RAG / AI)...")
+                )
+                bubbles: list[TranslatedBubble] = self.translator_engine.translate_blocks(
+                    blocks, target_lang=use_target
+                )
+                self._ui_queue.put(lambda b=bubbles: self._finish_screen_translate(b))
             except Exception as exc:
-                self._ui_queue.put(lambda e=str(exc), wd=was_drawer: self._fail_screen_translate(e, wd))
+                self._ui_queue.put(lambda e=str(exc): self._fail_screen_translate(e))
 
         threading.Thread(target=_worker, name="asia-screen-translate", daemon=True).start()
 
-    def _finish_screen_translate(self, bubbles: list[TranslatedBubble], restore_drawer: bool) -> None:
+    def _finish_screen_translate(self, bubbles: list[TranslatedBubble], restore_drawer: bool = False) -> None:
         self._translate_busy = False
         if self._destroyed:
             return
         if bubbles:
             self.spatial_bubbles.show_bubbles(bubbles)
             self.translator_view.record_screen_bubbles(bubbles)
-            self._status_var.set(f"✓ Đã tạo {len(bubbles)} ô dịch bên cạnh chữ nước ngoài ({HOTKEY_TRANSLATE_LABEL} để xóa).")
+            rag_hits = sum(1 for b in bubbles if b.result.provider in ("rag-instant", "cache"))
+            ai_hits = sum(1 for b in bubbles if b.result.provider == "gemini")
+            parts = [f"{len(bubbles)} ô dịch"]
+            if rag_hits:
+                parts.append(f"{rag_hits} tức thì")
+            if ai_hits:
+                parts.append(f"{ai_hits} AI")
+            self._set_translate_progress(f"✓ Đã hiện {' · '.join(parts)} ({HOTKEY_TRANSLATE_LABEL} để xóa).")
             self._start_topmost_guard()
         else:
-            self._status_var.set("ℹ Không phát hiện chữ nước ngoài nào khác ngôn ngữ đích trên màn hình.")
-        if restore_drawer:
+            self._set_translate_progress("ℹ Không phát hiện chữ nước ngoài nào khác ngôn ngữ đích.")
+        if restore_drawer and self._state != "drawer":
             self.show_drawer()
+        else:
+            self._sync_zorder_registrations()
+            self._zorder.sync_now(force=True)
 
-    def _fail_screen_translate(self, error_msg: str, restore_drawer: bool) -> None:
+    def _fail_screen_translate(self, error_msg: str, restore_drawer: bool = False) -> None:
         self._translate_busy = False
         if self._destroyed:
             return
-        self._status_var.set(f"⚠ Lỗi quét dịch màn hình: {error_msg}")
-        if restore_drawer:
+        self._set_translate_progress(f"⚠ Lỗi quét dịch màn hình: {error_msg}")
+        if restore_drawer and self._state != "drawer":
             self.show_drawer()
 
     def trigger_quick_scan(self) -> None:
@@ -554,6 +668,7 @@ class GuideOverlayController:
         self._btn_pin.configure(bg=p.header_bg, fg=p.fg, activebackground=p.surface_alt, activeforeground=p.fg)
         self._btn_scan.configure(bg=p.header_bg, fg=p.fg, activebackground=p.surface_alt, activeforeground=p.fg)
         self._tab_bar.configure(bg=p.header_bg)
+        self._fullscreen_hint_lbl.configure(bg=p.warn_bg, fg=p.warn_fg)
         self._tab_host.configure(bg=p.window_bg)
         self._status_lbl.configure(bg=p.header_bg, fg=p.muted)
         self.flower_view.apply_theme(p)
@@ -571,7 +686,10 @@ class GuideOverlayController:
         if self._destroyed:
             return
         self._destroyed = True
+        self._state = "hidden"
         self._stop_topmost_guard()
+        for k in ("reticle", "drawer", "spatial_bubbles", "pin_card"):
+            self._zorder.unregister(k)
         if self._pump_job is not None:
             try:
                 self.master.after_cancel(self._pump_job)

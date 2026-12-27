@@ -16,7 +16,10 @@ from typing import Any
 from ...ui_theme import THEME_TOKENS
 
 
+_GWL_STYLE = -16
 _GWL_EXSTYLE = -20
+_WS_CAPTION = 0x00C00000
+_WS_POPUP = 0x80000000
 _WS_EX_LAYERED = 0x00080000
 _WS_EX_TRANSPARENT = 0x00000020
 _WS_EX_TOPMOST = 0x00000008
@@ -28,6 +31,16 @@ _SWP_NOACTIVATE = 0x0010
 _SWP_FRAMECHANGED = 0x0020
 _HWND_TOPMOST = -1
 _HWND_NOTOPMOST = -2
+_MONITOR_DEFAULTTONEAREST = 2
+
+
+class _MonitorInfoW(ctypes.Structure):
+    _fields_ = [
+        ("cbSize", wintypes.DWORD),
+        ("rcMonitor", wintypes.RECT),
+        ("rcWork", wintypes.RECT),
+        ("dwFlags", wintypes.DWORD),
+    ]
 
 
 def _get_user32() -> Any:
@@ -56,6 +69,20 @@ def _get_user32() -> Any:
         wintypes.UINT,
     )
     user32.SetWindowPos.restype = wintypes.BOOL
+    user32.GetForegroundWindow.argtypes = ()
+    user32.GetForegroundWindow.restype = wintypes.HWND
+    user32.GetWindow.argtypes = (wintypes.HWND, wintypes.UINT)
+    user32.GetWindow.restype = wintypes.HWND
+    user32.GetWindowRect.argtypes = (wintypes.HWND, ctypes.POINTER(wintypes.RECT))
+    user32.GetWindowRect.restype = wintypes.BOOL
+    user32.GetClassNameW.argtypes = (wintypes.HWND, wintypes.LPWSTR, ctypes.c_int)
+    user32.GetClassNameW.restype = ctypes.c_int
+    user32.GetWindowTextW.argtypes = (wintypes.HWND, wintypes.LPWSTR, ctypes.c_int)
+    user32.GetWindowTextW.restype = ctypes.c_int
+    user32.MonitorFromWindow.argtypes = (wintypes.HWND, wintypes.DWORD)
+    user32.MonitorFromWindow.restype = wintypes.HMONITOR
+    user32.GetMonitorInfoW.argtypes = (wintypes.HMONITOR, ctypes.POINTER(_MonitorInfoW))
+    user32.GetMonitorInfoW.restype = wintypes.BOOL
     return user32
 
 
@@ -172,8 +199,15 @@ def apply_overlay_window_styles(
     click_through: bool = False,
     no_activate: bool = False,
     tool_window: bool = True,
+    use_transparent_exstyle: bool = False,
 ) -> bool:
-    """Apply 64-bit-safe Win32 topmost + optional click-through / no-activate extended styles."""
+    """Apply 64-bit-safe Win32 topmost + optional click-through / no-activate extended styles.
+
+    Note: ``WS_EX_TRANSPARENT`` is intentionally omitted by default because Win11/Intel
+    DirectX borderless composition can defer/flicker surfaces that carry it (matching
+    ``overlay.py``). Chroma-keyed windows (``-transparentcolor``) still pass clicks
+    through transparent background pixels natively without ``WS_EX_TRANSPARENT``.
+    """
     try:
         widget.attributes("-topmost", True)
     except tk.TclError:
@@ -188,10 +222,14 @@ def apply_overlay_window_styles(
         get_long = getattr(user32, "GetWindowLongPtrW", user32.GetWindowLongW)
         set_long = getattr(user32, "SetWindowLongPtrW", user32.SetWindowLongW)
         hwnd_obj = wintypes.HWND(hwnd)
-        style = int(get_long(hwnd_obj, _GWL_EXSTYLE))
-        style |= _WS_EX_TOPMOST
+        old_style = int(get_long(hwnd_obj, _GWL_EXSTYLE))
+        style = old_style | _WS_EX_TOPMOST
         if click_through:
-            style |= _WS_EX_LAYERED | _WS_EX_TRANSPARENT
+            style |= _WS_EX_LAYERED
+            if use_transparent_exstyle:
+                style |= _WS_EX_TRANSPARENT
+            else:
+                style &= ~_WS_EX_TRANSPARENT
         else:
             style &= ~_WS_EX_TRANSPARENT
         if tool_window:
@@ -200,13 +238,192 @@ def apply_overlay_window_styles(
             style |= _WS_EX_NOACTIVATE
         else:
             style &= ~_WS_EX_NOACTIVATE
-        set_long(hwnd_obj, _GWL_EXSTYLE, style)
-        flags = _SWP_NOMOVE | _SWP_NOSIZE | _SWP_NOACTIVATE | _SWP_FRAMECHANGED
+        changed = style != old_style
+        if changed:
+            set_long(hwnd_obj, _GWL_EXSTYLE, style)
+        flags = _SWP_NOMOVE | _SWP_NOSIZE | _SWP_NOACTIVATE
+        if changed:
+            flags |= _SWP_FRAMECHANGED
         user32.SetWindowPos(hwnd_obj, wintypes.HWND(_HWND_TOPMOST), 0, 0, 0, 0, flags)
         verified = int(get_long(hwnd_obj, _GWL_EXSTYLE))
         return bool(verified & _WS_EX_TOPMOST)
     except Exception:
         return False
+
+
+def detect_exclusive_fullscreen_hint(own_hwnds: set[int] | None = None) -> str:
+    """Return a concise Vietnamese hint if Petit Planet appears to be in Exclusive Fullscreen."""
+    if sys.platform != "win32":
+        return ""
+    try:
+        user32 = _get_user32()
+        fg = user32.GetForegroundWindow()
+        if not fg:
+            return ""
+        fg_int = int(fg)
+        if own_hwnds and fg_int in own_hwnds:
+            return ""
+        cls_buf = ctypes.create_unicode_buffer(128)
+        user32.GetClassNameW(fg, cls_buf, 128)
+        cls_name = cls_buf.value.strip()
+        title_buf = ctypes.create_unicode_buffer(256)
+        user32.GetWindowTextW(fg, title_buf, 256)
+        title = title_buf.value.strip().casefold()
+        is_game = (
+            cls_name == "UnityWndClass"
+            or "petit planet" in title
+            or "星布谷地" in title
+        )
+        if not is_game:
+            return ""
+        wrect = wintypes.RECT()
+        if not user32.GetWindowRect(fg, ctypes.byref(wrect)):
+            return ""
+        mon = user32.MonitorFromWindow(fg, _MONITOR_DEFAULTTONEAREST)
+        if not mon:
+            return ""
+        mi = _MonitorInfoW()
+        mi.cbSize = ctypes.sizeof(_MonitorInfoW)
+        if not user32.GetMonitorInfoW(mon, ctypes.byref(mi)):
+            return ""
+        mr = mi.rcMonitor
+        covers_monitor = (
+            wrect.left <= mr.left
+            and wrect.top <= mr.top
+            and wrect.right >= mr.right
+            and wrect.bottom >= mr.bottom
+        )
+        if not covers_monitor:
+            return ""
+        get_long = getattr(user32, "GetWindowLongPtrW", user32.GetWindowLongW)
+        style = int(get_long(fg, _GWL_STYLE))
+        exstyle = int(get_long(fg, _GWL_EXSTYLE))
+        no_caption = (style & _WS_CAPTION) == 0
+        is_popup_exclusive = ((style & _WS_POPUP) != 0) or ((exstyle & _WS_EX_TOPMOST) != 0)
+        if no_caption and is_popup_exclusive:
+            return (
+                "🎮 Game đang chạy toàn màn hình — nếu overlay bị che, đổi sang "
+                "Toàn màn hình không viền (Borderless) hoặc bấm Alt+Enter."
+            )
+        return ""
+    except Exception:
+        return ""
+
+
+class ZOrderCoordinator:
+    """Process-wide event-driven Z-order coordinator eliminating dual-timer topmost fights.
+
+    Fixed priority hierarchy (lower number = closer to viewer / raised last):
+    ``reticle (10) > drawer (20) > spatial_bubbles (30) > pin_card (40) > manager (50)``.
+    """
+
+    def __init__(self) -> None:
+        self._surfaces: dict[str, tuple[int, tk.Misc]] = {}
+        self._last_fg_hwnd: int = 0
+
+    def register(self, key: str, widget: tk.Misc, priority: int) -> None:
+        self._surfaces[str(key)] = (int(priority), widget)
+
+    def unregister(self, key: str) -> None:
+        self._surfaces.pop(str(key), None)
+
+    def registered_keys(self) -> list[str]:
+        return [k for k, _v in sorted(self._surfaces.items(), key=lambda kv: kv[1][0])]
+
+    def own_hwnds(self) -> set[int]:
+        out: set[int] = set()
+        for _prio, widget in list(self._surfaces.values()):
+            try:
+                if widget.winfo_exists():
+                    h = resolve_toplevel_hwnd(widget)
+                    if h:
+                        out.add(h)
+            except Exception:
+                continue
+        return out
+
+    def sync_now(self, *, force: bool = False) -> bool:
+        """Raise active registered surfaces once in strict priority order (bottom -> top)."""
+        if not self._surfaces:
+            return False
+        ordered = sorted(self._surfaces.items(), key=lambda kv: kv[1][0], reverse=True)
+        raised_any = False
+        stale_keys: list[str] = []
+        for key, (_prio, widget) in ordered:
+            try:
+                if not widget.winfo_exists():
+                    stale_keys.append(key)
+                    continue
+                if widget.state() == "withdrawn":
+                    continue
+            except tk.TclError:
+                stale_keys.append(key)
+                continue
+            if raise_window_topmost(widget):
+                raised_any = True
+        for k in stale_keys:
+            self._surfaces.pop(k, None)
+        if force and sys.platform == "win32":
+            try:
+                fg = _get_user32().GetForegroundWindow()
+                self._last_fg_hwnd = int(fg) if fg else 0
+            except Exception:
+                pass
+        return raised_any
+
+    def check_foreground_change(self) -> bool:
+        """Poll foreground HWND cheaply; only touch Z-order when an external app takes focus."""
+        if sys.platform != "win32" or not self._surfaces:
+            return False
+        try:
+            fg = _get_user32().GetForegroundWindow()
+            fg_int = int(fg) if fg else 0
+        except Exception:
+            return False
+        if fg_int == 0 or fg_int == self._last_fg_hwnd:
+            return False
+        own = self.own_hwnds()
+        self._last_fg_hwnd = fg_int
+        if fg_int in own:
+            return False
+        return self.sync_now(force=False)
+
+
+_GLOBAL_ZORDER_COORDINATOR = ZOrderCoordinator()
+
+
+def get_zorder_coordinator() -> ZOrderCoordinator:
+    """Return the process-wide zero-flicker Z-order coordinator."""
+    return _GLOBAL_ZORDER_COORDINATOR
+
+
+def cancel_debounced(widget: tk.Misc, job_attr: str) -> None:
+    """Cancel a pending ``after()`` debounce job stored on ``widget``."""
+    job = getattr(widget, job_attr, None)
+    if job is not None:
+        try:
+            widget.after_cancel(job)
+        except tk.TclError:
+            pass
+        setattr(widget, job_attr, None)
+
+
+def schedule_debounced(widget: tk.Misc, job_attr: str, delay_ms: int, callback: Any) -> None:
+    """Debounce rapid Tkinter callbacks (e.g. search keystrokes) to prevent UI flicker."""
+    cancel_debounced(widget, job_attr)
+
+    def _run() -> None:
+        setattr(widget, job_attr, None)
+        try:
+            if widget.winfo_exists():
+                callback()
+        except tk.TclError:
+            pass
+
+    try:
+        setattr(widget, job_attr, widget.after(int(delay_ms), _run))
+    except tk.TclError:
+        setattr(widget, job_attr, None)
 
 
 def raise_window_topmost(widget: tk.Misc) -> bool:

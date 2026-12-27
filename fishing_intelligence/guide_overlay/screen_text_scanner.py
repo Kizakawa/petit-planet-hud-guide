@@ -9,6 +9,7 @@ Safety & hardware guarantees:
 
 from __future__ import annotations
 
+import threading
 from typing import TYPE_CHECKING, Callable, Sequence
 
 from .models import DetectedTextBlock
@@ -134,20 +135,32 @@ class ScreenTextScanner:
         self._ocr_boxes_fn = ocr_boxes_fn
         self._active_preset: str | None = None
         self._provider = None
+        self._lock = threading.Lock()
 
     def _ensure_provider(self, preset: str):
         preset_key = preset if preset in OCR_PRESET_TO_LANG else "cjk"
-        if self._provider is not None and self._active_preset == preset_key:
-            return self._provider
-        # Swap out old provider so only 1 ONNX recognizer lives in RAM at once
-        self._provider = None
-        self._active_preset = None
-        from ..ocr import OnnxOcrProvider, _resolve_model_dir
+        with self._lock:
+            if self._provider is not None and self._active_preset == preset_key:
+                return self._provider
+            # Swap out old provider so only 1 ONNX recognizer lives in RAM at once
+            self._provider = None
+            self._active_preset = None
+            from ..ocr import OnnxOcrProvider, _resolve_model_dir
 
-        lang = OCR_PRESET_TO_LANG[preset_key]
-        self._provider = OnnxOcrProvider(language=lang, model_dir=_resolve_model_dir())
-        self._active_preset = preset_key
-        return self._provider
+            lang = OCR_PRESET_TO_LANG[preset_key]
+            self._provider = OnnxOcrProvider(language=lang, model_dir=_resolve_model_dir())
+            self._active_preset = preset_key
+            return self._provider
+
+    def prewarm(self, ocr_preset: str = "cjk") -> bool:
+        """Lazily load the single active PP-OCRv5 recognizer in a background thread."""
+        if self._ocr_boxes_fn is not None:
+            return True
+        try:
+            self._ensure_provider(ocr_preset)
+            return True
+        except Exception:
+            return False
 
     def _read_boxes(self, image: Image.Image, preset: str) -> list[tuple[str, float, tuple[int, int, int, int]]]:
         if self._ocr_boxes_fn is not None:
@@ -179,6 +192,7 @@ class ScreenTextScanner:
         target_lang: str = "vi",
         ocr_preset: str = "cjk",
         origin_offset: tuple[int, int] = (0, 0),
+        exclude_rect: tuple[int, int, int, int] | None = None,
         max_blocks: int = 12,
     ) -> list[DetectedTextBlock]:
         raw_items = self._read_boxes(image, ocr_preset)
@@ -189,10 +203,17 @@ class ScreenTextScanner:
             if should_skip_for_target(blk.text, target_lang):
                 continue
             x0, y0, x1, y1 = blk.bbox
+            sx0, sy0, sx1, sy1 = x0 + ox, y0 + oy, x1 + ox, y1 + oy
+            if exclude_rect is not None:
+                ex0, ey0, ex1, ey1 = exclude_rect
+                cx = (sx0 + sx1) / 2.0
+                cy = (sy0 + sy1) / 2.0
+                if ex0 <= cx <= ex1 and ey0 <= cy <= ey1:
+                    continue
             out.append(
                 DetectedTextBlock(
                     text=blk.text,
-                    bbox=(x0 + ox, y0 + oy, x1 + ox, y1 + oy),
+                    bbox=(sx0, sy0, sx1, sy1),
                     confidence=blk.confidence,
                     detected_lang=blk.detected_lang,
                 )
@@ -207,11 +228,19 @@ class ScreenTextScanner:
         target_lang: str = "vi",
         ocr_preset: str = "cjk",
         bbox: tuple[int, int, int, int] | None = None,
+        exclude_rect: tuple[int, int, int, int] | None = None,
         max_blocks: int = 12,
     ) -> list[DetectedTextBlock]:
         img = capture_screen_region(bbox=bbox, prefer_game_wgc=False)
         offset = (int(bbox[0]), int(bbox[1])) if bbox is not None else (0, 0)
-        return self.scan_image(img, target_lang=target_lang, ocr_preset=ocr_preset, origin_offset=offset, max_blocks=max_blocks)
+        return self.scan_image(
+            img,
+            target_lang=target_lang,
+            ocr_preset=ocr_preset,
+            origin_offset=offset,
+            exclude_rect=exclude_rect,
+            max_blocks=max_blocks,
+        )
 
     def release(self) -> None:
         self._provider = None

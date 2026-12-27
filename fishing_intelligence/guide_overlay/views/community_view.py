@@ -1,6 +1,6 @@
 # PEP HUD — Copyright (c) 2026 LongLeo (https://github.com/LongLeo287/PEP-HUD)
 # SPDX-License-Identifier: AGPL-3.0-or-later
-"""Tab 5: Gameta Neighbors (gifts/birthdays), Live/Offline Gift Codes, and Starsea Map & Star Drops."""
+"""Tab 5: Gameta Neighbors, Gift Codes, and Starsea Map — progressive disclosure (9–11pt)."""
 
 from __future__ import annotations
 
@@ -14,11 +14,18 @@ from ...app_paths import resolve_data_dir
 from ..community_engine import CommunityGuideEngine
 from ..gameta_sync import fetch_live_gameta_codes, load_cached_gameta_codes
 from ..models import NeighborProfile
-from .window import GuidePalette, IconLoader, bind_canvas_mousewheel, style_option_menu
+from .window import (
+    GuidePalette,
+    IconLoader,
+    bind_canvas_mousewheel,
+    cancel_debounced,
+    schedule_debounced,
+    style_option_menu,
+)
 
 
 class CommunityGuideView(tk.Frame):
-    """Neighbors gift lookup, one-click Gift Code copy + sync, and Starsea Map."""
+    """Search-first Neighbors gift lookup, top Gift Codes, and Starsea Map."""
 
     def __init__(
         self,
@@ -40,6 +47,11 @@ class CommunityGuideView(tk.Frame):
         self._search_var = tk.StringVar(value="")
         self._selected_zone = engine.list_starsea_zones()[0].zone_code if engine.list_starsea_zones() else "H83"
         self._selected_neighbor: NeighborProfile | None = engine.repo.neighbors[0] if engine.repo.neighbors else None
+        self._neighbor_detail_open = False
+        self._show_all_neighbors = False
+        self._show_all_codes = False
+        self._show_starsea_more = False
+        self._search_job: str | None = None
         self._sync_status_var = tk.StringVar(value="Dữ liệu ngoại tuyến (cập nhật 25/12/2026)")
         self._sync_queue: queue.Queue[tuple[list[Any], str]] = queue.Queue()
         self._syncing = False
@@ -54,12 +66,20 @@ class CommunityGuideView(tk.Frame):
             pass
 
         self._build_shell()
+        self._search_var.trace_add("write", self._on_search_changed)
         self.bind("<Destroy>", self._on_destroy, add="+")
         self._render_subtab()
+
+    def _on_search_changed(self, *_args: Any) -> None:
+        if self._subtab == "neighbors":
+            self._neighbor_detail_open = False
+            self._show_all_neighbors = False
+            schedule_debounced(self, "_search_job", 150, self._render_subtab)
 
     def _on_destroy(self, event: tk.Event) -> None:
         if event.widget is not self:
             return
+        cancel_debounced(self, "_search_job")
         if self._poll_job is not None:
             try:
                 self.after_cancel(self._poll_job)
@@ -69,7 +89,7 @@ class CommunityGuideView(tk.Frame):
 
     def _build_shell(self) -> None:
         p = self.palette
-        self._nav_bar = tk.Frame(self, bg=p.window_bg, padx=8, pady=4)
+        self._nav_bar = tk.Frame(self, bg=p.window_bg, padx=8, pady=5)
         self._nav_bar.pack(fill="x")
         self._nav_btns: dict[str, tk.Button] = {}
         for key, label in (("neighbors", "👥 Hàng Xóm"), ("codes", "🎁 Mã Quà"), ("starsea", "🌌 Biển Sao")):
@@ -80,7 +100,7 @@ class CommunityGuideView(tk.Frame):
                 bd=0,
                 padx=10,
                 pady=4,
-                font=(p.font_family, 8, "bold"),
+                font=(p.font_family, 9, "bold"),
                 cursor="hand2",
             )
             b.pack(side="left", padx=(0, 4))
@@ -155,65 +175,131 @@ class CommunityGuideView(tk.Frame):
     def _render_neighbors(self) -> None:
         p = self.palette
         bar = tk.Frame(self._body, bg=p.window_bg, pady=2)
-        bar.pack(fill="x", pady=(0, 4))
-        ropt = tk.OptionMenu(bar, self._region_var, *self.engine.list_regions(), command=lambda _v: self._render_subtab())
-        style_option_menu(ropt, p, font_size=8)
+        bar.pack(fill="x", pady=(0, 5))
+        ropt = tk.OptionMenu(
+            bar, self._region_var, *self.engine.list_regions(),
+            command=lambda _v: (setattr(self, "_neighbor_detail_open", False), self._render_subtab()),
+        )
+        style_option_menu(ropt, p, font_size=9)
         ropt.pack(side="left", padx=(0, 6))
 
         entry = tk.Entry(
             bar, textvariable=self._search_var, bg=p.surface, fg=p.fg,
             insertbackground=p.fg, relief="flat", highlightbackground=p.border, highlightthickness=1,
-            font=(p.font_family, 8),
+            font=(p.font_family, 10),
         )
-        entry.pack(side="left", fill="x", expand=True, ipady=2)
+        entry.pack(side="left", fill="x", expand=True, ipady=4)
         entry.bind("<Return>", lambda _e: self._render_subtab())
-        tk.Button(
-            bar, text="Tìm", command=self._render_subtab, bg=p.accent, fg=p.accent_fg,
-            bd=0, padx=8, pady=2, font=(p.font_family, 8, "bold"), cursor="hand2",
-        ).pack(side="left", padx=(4, 0))
 
-        neighbors = self.engine.search_neighbors(self._search_var.get(), region=self._region_var.get())
+        if self._neighbor_detail_open and self._selected_neighbor is not None:
+            self._render_neighbor_detail(self._selected_neighbor)
+            return
+
+        query = self._search_var.get().strip()
+        neighbors = self.engine.search_neighbors(query, region=self._region_var.get())
+        cap = len(neighbors) if self._show_all_neighbors else (10 if query else 5)
+        shown = neighbors[:cap]
+
+        hint = (
+            f"Tìm thấy {len(neighbors)} hàng xóm:"
+            if query
+            else f"Hàng xóm ({len(shown)}/{len(neighbors)}) · bấm xem quà hoặc gõ tên quà (vd: Táo)"
+        )
         tk.Label(
-            self._body,
-            text=f"Tìm thấy {len(neighbors)}/16 hàng xóm (tìm được cả theo tên quà như \"Táo\", \"Bọ Kabuto\"):",
-            bg=p.window_bg, fg=p.muted, font=(p.font_family, 7), anchor="w", wraplength=395,
-        ).pack(fill="x", pady=(0, 4))
+            self._body, text=hint, bg=p.window_bg, fg=p.muted,
+            font=(p.font_family, 9), anchor="w", wraplength=410,
+        ).pack(fill="x", pady=(0, 5))
 
-        for nb in neighbors:
+        for nb in shown:
             card = tk.Frame(
-                self._body, bg=p.surface, padx=8, pady=6,
-                highlightbackground=p.accent if (self._selected_neighbor and self._selected_neighbor.slug == nb.slug) else p.border,
-                highlightthickness=1,
+                self._body, bg=p.surface, padx=10, pady=7,
+                highlightbackground=p.border, highlightthickness=1, cursor="hand2",
             )
-            card.pack(fill="x", pady=(0, 4))
-            hdr = tk.Frame(card, bg=p.surface)
-            hdr.pack(fill="x")
-            photo = self.icons.get(nb.icon_path, 34)
+            card.pack(fill="x", pady=(0, 5))
+            photo = self.icons.get(nb.icon_path, 36)
             if photo is not None:
-                tk.Label(hdr, image=photo, bg=p.surface, bd=0).pack(side="left", padx=(0, 8))
-            tb = tk.Frame(hdr, bg=p.surface)
+                ic = tk.Label(card, image=photo, bg=p.surface, bd=0, cursor="hand2")
+                ic.pack(side="left", padx=(0, 10))
+                ic.bind("<Button-1>", lambda _e, n=nb: self._open_neighbor(n))
+            tb = tk.Frame(card, bg=p.surface, cursor="hand2")
             tb.pack(side="left", fill="x", expand=True)
             title = nb.name + (f" “{nb.nickname}”" if nb.nickname else "")
-            tk.Label(tb, text=title, bg=p.surface, fg=p.fg, font=(p.font_family, 9, "bold"), anchor="w").pack(fill="x")
-            tk.Label(
+            t_lbl = tk.Label(tb, text=title, bg=p.surface, fg=p.fg, font=(p.font_family, 10, "bold"), anchor="w", cursor="hand2")
+            t_lbl.pack(fill="x")
+            s_lbl = tk.Label(
                 tb, text=f"{nb.region} · 🎂 {nb.birthday}",
-                bg=p.surface, fg=p.accent, font=(p.font_family, 7), anchor="w",
-            ).pack(fill="x")
-            tk.Button(
-                hdr, text="📌", command=lambda n=nb: self._pin_neighbor(n),
-                bg=p.surface_alt, fg=p.fg, bd=0, padx=5, pady=2, font=(p.font_family, 8), cursor="hand2",
-            ).pack(side="right")
+                bg=p.surface, fg=p.accent, font=(p.font_family, 9), anchor="w", cursor="hand2",
+            )
+            s_lbl.pack(fill="x")
+            arr = tk.Label(card, text="Xem →", bg=p.surface, fg=p.accent, font=(p.font_family, 9, "bold"), cursor="hand2")
+            arr.pack(side="right", padx=(4, 0))
+            for w in (card, tb, t_lbl, s_lbl, arr):
+                w.bind("<Button-1>", lambda _e, n=nb: self._open_neighbor(n))
 
-            if nb.role_vi and not nb.favorite_items:
-                tk.Label(card, text=f"Vai trò: {nb.role_vi}", bg=p.surface, fg=p.muted, font=(p.font_family, 8), anchor="w").pack(fill="x", pady=(3, 0))
-            if nb.signature_dish:
-                tk.Label(card, text=f"🍳 Món chủ đạo: {nb.signature_dish}", bg=p.surface, fg=p.ok_fg, font=(p.font_family, 8, "bold"), anchor="w").pack(fill="x", pady=(2, 0))
-            if nb.preferred_tag:
-                tk.Label(card, text=f"💖 Quà thích: {nb.preferred_tag}", bg=p.surface, fg=p.fg, font=(p.font_family, 7), anchor="w", wraplength=375, justify="left").pack(fill="x", pady=(1, 0))
-            if nb.favorite_items:
-                tk.Label(card, text="⭐ Vật phẩm yêu thích: " + ", ".join(nb.favorite_items), bg=p.surface, fg=p.muted, font=(p.font_family, 7), anchor="w", wraplength=375, justify="left").pack(fill="x", pady=(1, 0))
-            if nb.lv4_unlock:
-                tk.Label(card, text=f"🔓 Lv.4: {nb.lv4_unlock}", bg=p.warn_bg, fg=p.warn_fg, font=(p.font_family, 7), padx=4, pady=2, anchor="w", wraplength=375, justify="left").pack(fill="x", pady=(3, 0))
+        if len(neighbors) > len(shown):
+            tk.Button(
+                self._body,
+                text=f"▾ Xem đủ {len(neighbors)} hàng xóm",
+                command=self._expand_all_neighbors,
+                bg=p.surface_alt, fg=p.fg, bd=0, padx=10, pady=6,
+                font=(p.font_family, 9, "bold"), cursor="hand2",
+            ).pack(fill="x", pady=(2, 4))
+
+    def _open_neighbor(self, nb: NeighborProfile) -> None:
+        self._selected_neighbor = nb
+        self._neighbor_detail_open = True
+        self._render_subtab()
+
+    def _expand_all_neighbors(self) -> None:
+        self._show_all_neighbors = True
+        self._render_subtab()
+
+    def _render_neighbor_detail(self, nb: NeighborProfile) -> None:
+        p = self.palette
+        tk.Button(
+            self._body, text="← Quay lại danh sách",
+            command=lambda: (setattr(self, "_neighbor_detail_open", False), self._render_subtab()),
+            bg=p.surface_alt, fg=p.fg, bd=0, padx=10, pady=5,
+            font=(p.font_family, 9, "bold"), anchor="w", cursor="hand2",
+        ).pack(fill="x", pady=(0, 6))
+
+        card = tk.Frame(
+            self._body, bg=p.surface, padx=12, pady=10,
+            highlightbackground=p.accent, highlightthickness=1,
+        )
+        card.pack(fill="x", pady=(0, 6))
+        hdr = tk.Frame(card, bg=p.surface)
+        hdr.pack(fill="x")
+        photo = self.icons.get(nb.icon_path, 48)
+        if photo is not None:
+            tk.Label(hdr, image=photo, bg=p.surface, bd=0).pack(side="left", padx=(0, 10))
+        tb = tk.Frame(hdr, bg=p.surface)
+        tb.pack(side="left", fill="x", expand=True)
+        title = nb.name + (f" “{nb.nickname}”" if nb.nickname else "")
+        tk.Label(tb, text=title, bg=p.surface, fg=p.fg, font=(p.font_family, 11, "bold"), anchor="w").pack(fill="x")
+        tk.Label(
+            tb, text=f"{nb.region} · {nb.planet} · 🎂 {nb.birthday}",
+            bg=p.surface, fg=p.accent, font=(p.font_family, 9), anchor="w", wraplength=310, justify="left",
+        ).pack(fill="x")
+
+        tk.Frame(card, bg=p.border, height=1).pack(fill="x", pady=8)
+        if nb.role_vi and not nb.favorite_items:
+            tk.Label(card, text=f"Vai trò: {nb.role_vi}", bg=p.surface, fg=p.muted, font=(p.font_family, 9), anchor="w", wraplength=390).pack(fill="x", pady=2)
+        if nb.signature_dish:
+            tk.Label(card, text=f"🍳 Món chủ đạo: {nb.signature_dish}", bg=p.surface, fg=p.ok_fg, font=(p.font_family, 10, "bold"), anchor="w", wraplength=390).pack(fill="x", pady=3)
+        if nb.preferred_tag:
+            tk.Label(card, text=f"💖 Quà thích: {nb.preferred_tag}", bg=p.surface, fg=p.fg, font=(p.font_family, 9), anchor="w", wraplength=390, justify="left").pack(fill="x", pady=2)
+        if nb.favorite_items:
+            tk.Label(card, text="⭐ Yêu thích: " + ", ".join(nb.favorite_items), bg=p.surface, fg=p.muted, font=(p.font_family, 9), anchor="w", wraplength=390, justify="left").pack(fill="x", pady=2)
+        if nb.lv4_unlock:
+            tk.Label(card, text=f"🔓 Lv.4: {nb.lv4_unlock}", bg=p.warn_bg, fg=p.warn_fg, font=(p.font_family, 9), padx=6, pady=4, anchor="w", wraplength=385, justify="left").pack(fill="x", pady=(6, 0))
+
+        tk.Button(
+            self._body, text="📌 Ghim hồ sơ lên game (F9)",
+            command=lambda n=nb: self._pin_neighbor(n),
+            bg=p.accent, fg=p.accent_fg, bd=0, padx=10, pady=7,
+            font=(p.font_family, 10, "bold"), cursor="hand2",
+        ).pack(fill="x", pady=(2, 4))
 
     def _pin_neighbor(self, nb: NeighborProfile) -> None:
         self._selected_neighbor = nb
@@ -222,51 +308,62 @@ class CommunityGuideView(tk.Frame):
     def _render_codes(self) -> None:
         p = self.palette
         top = tk.Frame(self._body, bg=p.window_bg, pady=2)
-        top.pack(fill="x", pady=(0, 4))
+        top.pack(fill="x", pady=(0, 5))
         tk.Button(
             top,
             text="🔄 Làm mới từ Gameta",
             command=self._start_live_code_sync,
-            bg=p.accent, fg=p.accent_fg, bd=0, padx=8, pady=4,
-            font=(p.font_family, 8, "bold"), cursor="hand2",
+            bg=p.accent, fg=p.accent_fg, bd=0, padx=10, pady=5,
+            font=(p.font_family, 9, "bold"), cursor="hand2",
         ).pack(side="left", padx=(0, 6))
         tk.Button(
             top,
             text="📌 Ghim",
             command=lambda: self._on_pin(self.get_pin_payload()),
-            bg=p.surface_alt, fg=p.fg, bd=0, padx=8, pady=4,
-            font=(p.font_family, 8), cursor="hand2",
+            bg=p.surface_alt, fg=p.fg, bd=0, padx=10, pady=5,
+            font=(p.font_family, 9, "bold"), cursor="hand2",
         ).pack(side="left")
 
         tk.Label(
             self._body, textvariable=self._sync_status_var, bg=p.window_bg, fg=p.muted,
-            font=(p.font_family, 7), anchor="w",
-        ).pack(fill="x", pady=(0, 4))
+            font=(p.font_family, 9), anchor="w",
+        ).pack(fill="x", pady=(0, 5))
 
-        for c in self.engine.list_codes(include_expired=False):
-            row = tk.Frame(self._body, bg=p.surface, padx=8, pady=5, highlightbackground=p.accent if c.is_new else p.border, highlightthickness=1)
-            row.pack(fill="x", pady=(0, 3))
+        all_codes = self.engine.list_codes(include_expired=False)
+        shown = all_codes if self._show_all_codes else all_codes[:5]
+        for c in shown:
+            row = tk.Frame(self._body, bg=p.surface, padx=10, pady=7, highlightbackground=p.accent if c.is_new else p.border, highlightthickness=1)
+            row.pack(fill="x", pady=(0, 4))
             left = tk.Frame(row, bg=p.surface)
             left.pack(side="left", fill="x", expand=True)
             tag = "  [MỚI]" if c.is_new else ""
             tk.Label(
                 left, text=f"{c.code}{tag}", bg=p.surface,
-                fg=p.accent if c.is_new else p.fg, font=(p.font_family, 9, "bold"), anchor="w",
+                fg=p.accent if c.is_new else p.fg, font=(p.font_family, 10, "bold"), anchor="w",
             ).pack(fill="x")
             tk.Label(
                 left, text=f"{c.rewards_vi}  ·  Hạn: {c.expires_vi}",
-                bg=p.surface, fg=p.muted, font=(p.font_family, 7), anchor="w", wraplength=290, justify="left",
+                bg=p.surface, fg=p.muted, font=(p.font_family, 9), anchor="w", wraplength=290, justify="left",
             ).pack(fill="x")
             tk.Button(
                 row, text="📋 Copy", command=lambda code=c.code: self._copy_code(code),
-                bg=p.surface_alt, fg=p.fg, bd=0, padx=8, pady=3, font=(p.font_family, 7, "bold"), cursor="hand2",
-            ).pack(side="right", padx=(4, 0))
+                bg=p.surface_alt, fg=p.fg, bd=0, padx=9, pady=5, font=(p.font_family, 9, "bold"), cursor="hand2",
+            ).pack(side="right", padx=(6, 0))
 
-        steps_box = tk.Frame(self._body, bg=p.ok_bg, padx=8, pady=6)
+        if len(all_codes) > len(shown):
+            tk.Button(
+                self._body,
+                text=f"▾ Xem tất cả ({len(all_codes)} mã quà)",
+                command=lambda: (setattr(self, "_show_all_codes", True), self._render_subtab()),
+                bg=p.surface_alt, fg=p.fg, bd=0, padx=10, pady=6,
+                font=(p.font_family, 9, "bold"), cursor="hand2",
+            ).pack(fill="x", pady=(2, 6))
+
+        steps_box = tk.Frame(self._body, bg=p.ok_bg, padx=10, pady=8)
         steps_box.pack(fill="x", pady=(6, 0))
-        tk.Label(steps_box, text="Cách nhập mã:", bg=p.ok_bg, fg=p.ok_fg, font=(p.font_family, 8, "bold"), anchor="w").pack(fill="x")
+        tk.Label(steps_box, text="Cách nhập mã:", bg=p.ok_bg, fg=p.ok_fg, font=(p.font_family, 9, "bold"), anchor="w").pack(fill="x")
         for st in self.engine.redeem_steps():
-            tk.Label(steps_box, text=f"• {st}", bg=p.ok_bg, fg=p.ok_fg, font=(p.font_family, 7), anchor="w", wraplength=375, justify="left").pack(fill="x")
+            tk.Label(steps_box, text=f"• {st}", bg=p.ok_bg, fg=p.ok_fg, font=(p.font_family, 9), anchor="w", wraplength=385, justify="left").pack(fill="x")
 
     def _copy_code(self, code: str) -> None:
         try:
@@ -321,40 +418,48 @@ class CommunityGuideView(tk.Frame):
         p = self.palette
         zones = self.engine.list_starsea_zones()
         zrow = tk.Frame(self._body, bg=p.window_bg, pady=2)
-        zrow.pack(fill="x", pady=(0, 4))
+        zrow.pack(fill="x", pady=(0, 5))
         for z in zones:
             active = z.zone_code == self._selected_zone
             tk.Button(
                 zrow, text=z.zone_code, command=lambda code=z.zone_code: self._pick_zone(code),
                 bg=p.accent if active else p.surface_alt, fg=p.accent_fg if active else p.fg,
-                bd=0, padx=12, pady=4, font=(p.font_family, 8, "bold"), cursor="hand2",
-            ).pack(side="left", padx=(0, 4))
+                bd=0, padx=14, pady=5, font=(p.font_family, 9, "bold"), cursor="hand2",
+            ).pack(side="left", padx=(0, 5))
 
         zone = next((z for z in zones if z.zone_code == self._selected_zone), None)
         if zone is not None:
-            card = tk.Frame(self._body, bg=p.surface, padx=8, pady=6, highlightbackground=p.border, highlightthickness=1)
+            card = tk.Frame(self._body, bg=p.surface, padx=10, pady=8, highlightbackground=p.border, highlightthickness=1)
             card.pack(fill="x", pady=(0, 6))
-            tk.Label(card, text=f"🌌 {zone.name_vi} ({len(zone.islands)} đảo)", bg=p.surface, fg=p.accent, font=(p.font_family, 9, "bold"), anchor="w").pack(fill="x")
-            tk.Label(card, text="Gặp gỡ lần đầu:", bg=p.surface, fg=p.muted, font=(p.font_family, 7, "bold"), anchor="w").pack(fill="x", pady=(3, 1))
-            for enc in zone.encounters:
-                tk.Label(card, text=f"• {enc}", bg=p.surface, fg=p.fg, font=(p.font_family, 8), anchor="w", wraplength=375, justify="left").pack(fill="x")
-            tk.Label(card, text="12 đảo trong khu:", bg=p.surface, fg=p.muted, font=(p.font_family, 7, "bold"), anchor="w").pack(fill="x", pady=(4, 1))
-            grid_txt = " · ".join(zone.islands)
-            tk.Label(card, text=grid_txt, bg=p.surface, fg=p.fg, font=(p.font_family, 8), anchor="w", wraplength=375, justify="left").pack(fill="x")
+            tk.Label(card, text=f"🌌 {zone.name_vi} ({len(zone.islands)} đảo)", bg=p.surface, fg=p.accent, font=(p.font_family, 10, "bold"), anchor="w").pack(fill="x")
+            tk.Label(card, text="Gặp gỡ lần đầu:", bg=p.surface, fg=p.muted, font=(p.font_family, 9, "bold"), anchor="w").pack(fill="x", pady=(5, 2))
+            for enc in zone.encounters[:4]:
+                tk.Label(card, text=f"• {enc}", bg=p.surface, fg=p.fg, font=(p.font_family, 9), anchor="w", wraplength=390, justify="left").pack(fill="x")
 
-            excl = self.engine.creatures_in_zone(zone.zone_code)
-            if excl:
-                names = ", ".join(c.name_vi for c in excl[:10])
-                tk.Label(card, text=f"Sinh vật độc quyền ({len(excl)}): {names}...", bg=p.ok_bg, fg=p.ok_fg, font=(p.font_family, 7), padx=4, pady=2, anchor="w", wraplength=375, justify="left").pack(fill="x", pady=(5, 0))
+            tgl_txt = "▾ Ẩn danh sách 12 đảo & bảng rơi Sao" if self._show_starsea_more else "▸ Xem 12 đảo & bảng rơi Sao"
+            tk.Button(
+                card, text=tgl_txt,
+                command=lambda: (setattr(self, "_show_starsea_more", not self._show_starsea_more), self._render_subtab()),
+                bg=p.surface_alt, fg=p.accent, bd=0, padx=8, pady=5,
+                font=(p.font_family, 9, "bold"), anchor="w", cursor="hand2",
+            ).pack(fill="x", pady=(8, 0))
 
-        # Shooting Star & Drifting Star drop tables
-        for tbl in self.engine.get_star_drop_tables():
-            sc = tk.Frame(self._body, bg=p.surface, padx=8, pady=6, highlightbackground=p.border, highlightthickness=1)
-            sc.pack(fill="x", pady=(0, 5))
-            tk.Label(sc, text=f"🌠 {tbl['name_vi']} — {tbl['summary_vi']}", bg=p.surface, fg=p.accent, font=(p.font_family, 8, "bold"), anchor="w", wraplength=375, justify="left").pack(fill="x")
-            tk.Label(sc, text=tbl["method_vi"], bg=p.surface, fg=p.muted, font=(p.font_family, 7), anchor="w").pack(fill="x")
-            for dl in tbl.get("drops_vi") or ():
-                tk.Label(sc, text=f"• {dl}", bg=p.surface, fg=p.fg, font=(p.font_family, 7), anchor="w", wraplength=375, justify="left").pack(fill="x")
+            if self._show_starsea_more:
+                tk.Label(card, text="12 đảo trong khu:", bg=p.surface, fg=p.muted, font=(p.font_family, 9, "bold"), anchor="w").pack(fill="x", pady=(6, 1))
+                tk.Label(card, text=" · ".join(zone.islands), bg=p.surface, fg=p.fg, font=(p.font_family, 9), anchor="w", wraplength=390, justify="left").pack(fill="x")
+                excl = self.engine.creatures_in_zone(zone.zone_code)
+                if excl:
+                    names = ", ".join(c.name_vi for c in excl[:10])
+                    tk.Label(card, text=f"Sinh vật độc quyền ({len(excl)}): {names}...", bg=p.ok_bg, fg=p.ok_fg, font=(p.font_family, 9), padx=6, pady=4, anchor="w", wraplength=385, justify="left").pack(fill="x", pady=(6, 0))
+
+        if self._show_starsea_more:
+            for tbl in self.engine.get_star_drop_tables():
+                sc = tk.Frame(self._body, bg=p.surface, padx=10, pady=8, highlightbackground=p.border, highlightthickness=1)
+                sc.pack(fill="x", pady=(0, 5))
+                tk.Label(sc, text=f"🌠 {tbl['name_vi']} — {tbl['summary_vi']}", bg=p.surface, fg=p.accent, font=(p.font_family, 9, "bold"), anchor="w", wraplength=390, justify="left").pack(fill="x")
+                tk.Label(sc, text=tbl["method_vi"], bg=p.surface, fg=p.muted, font=(p.font_family, 9), anchor="w", wraplength=390).pack(fill="x")
+                for dl in tbl.get("drops_vi") or ():
+                    tk.Label(sc, text=f"• {dl}", bg=p.surface, fg=p.fg, font=(p.font_family, 9), anchor="w", wraplength=390, justify="left").pack(fill="x")
 
     def _pick_zone(self, code: str) -> None:
         self._selected_zone = code

@@ -1,0 +1,3391 @@
+{
+  "version": "1.0.0",
+  "updated_at": "2026-12-28",
+  "description": "Pre-translated Petit Planet Asia co-op chat corpus & <ITEM> slot templates for offline lightweight RAG.",
+  "entries": [
+    {
+      "id": "rag_hi_01",
+      "category": "Chào hỏi & Cảm ơn",
+      "featured": true,
+      "has_slot": false,
+      "texts": {
+        "vi": "Chào bạn! Rất vui được gặp bạn nhé.",
+        "zh-CN": "你好呀！很高兴认识你~",
+        "zh-TW": "你好呀！很高興認識你~",
+        "ja": "こんにちは！よろしくお願いします！",
+        "ko": "안녕하세요! 만나서 반가워요!",
+        "th": "สวัสดีจ้า! ยินดีที่ได้รู้จักนะ",
+        "id": "Halo! Senang bertemu denganmu ya!",
+        "en": "Hi there! Nice to meet you!"
+      },
+      "aliases": [
+        "你好",
+        "嗨",
+        "哈喽",
+        "你好呀",
+        "こんにちは",
+        "안녕하세요",
+        "สวัสดี",
+        "hello",
+        "hi",
+        "halo",
+        "chao ban"
+      ]
+    },
+    {
+      "id": "rag_hi_02",
+      "category": "Chào hỏi & Cảm ơn",
+      "featured": true,
+      "has_slot": false,
+      "texts": {
+        "vi": "Cảm ơn bạn nhiều lắm nha!",
+        "zh-CN": "太谢谢你啦！",
+        "zh-TW": "太謝謝你啦！",
+        "ja": "本当にありがとう！",
+        "ko": "정말 감사합니다!",
+        "th": "ขอบคุณมากๆ เลยนะ!",
+        "id": "Makasih banyak banget ya!",
+        "en": "Thank you so much!"
+      },
+      "aliases": [
+        "谢谢",
+        "谢啦",
+        "多谢",
+        "非常感谢",
+        "謝謝",
+        "ありがとう",
+        "あざす",
+        "あざます",
+        "고마워",
+        "ㄱㅅ",
+        "감사",
+        "ขอบคุณ",
+        "makasih",
+        "tysm",
+        "ty",
+        "thx"
+      ]
+    },
+    {
+      "id": "rag_hi_03",
+      "category": "Chào hỏi & Cảm ơn",
+      "featured": false,
+      "has_slot": false,
+      "texts": {
+        "vi": "Chào buổi sáng nhé!",
+        "zh-CN": "早上好呀！",
+        "zh-TW": "早安呀！",
+        "ja": "おはよう！",
+        "ko": "좋은 아침이에요!",
+        "th": "อรุณสวัสดิ์นะ!",
+        "id": "Selamat pagi ya!",
+        "en": "Good morning!"
+      },
+      "aliases": [
+        "早安",
+        "早上好",
+        "おはよう",
+        "굿모닝",
+        "อรุณสวัสดิ์",
+        "good morning",
+        "gm"
+      ]
+    },
+    {
+      "id": "rag_hi_04",
+      "category": "Chào hỏi & Cảm ơn",
+      "featured": false,
+      "has_slot": false,
+      "texts": {
+        "vi": "Chào buổi tối! Hôm nay bạn chơi vui không?",
+        "zh-CN": "晚上好呀！今天玩得开心吗？",
+        "zh-TW": "晚安呀！今天玩得開心嗎？",
+        "ja": "こんばんは！今日も楽しんでますか？",
+        "ko": "안녕하세요! 오늘 재밌게 놀고 계세요?",
+        "th": "สวัสดีตอนเย็น! วันนี้เล่นสนุกไหม?",
+        "id": "Selamat malam! Hari ini seru nggak mainnya?",
+        "en": "Good evening! Having fun today?"
+      },
+      "aliases": [
+        "晚上好",
+        "こんばんは",
+        "good evening"
+      ]
+    },
+    {
+      "id": "rag_hi_05",
+      "category": "Chào hỏi & Cảm ơn",
+      "featured": false,
+      "has_slot": false,
+      "texts": {
+        "vi": "Không có chi đâu, bạn khách sáo quá!",
+        "zh-CN": "不客气啦，别这么见外~",
+        "zh-TW": "不客氣啦，別這麼見外~",
+        "ja": "どういたしまして！気にしないでね~",
+        "ko": "별말씀을요, 천만에요!",
+        "th": "ไม่เป็นไรเลยจ้า!",
+        "id": "Sama-sama, santai aja ya!",
+        "en": "You're welcome, no problem at all!"
+      },
+      "aliases": [
+        "不客气",
+        "没事",
+        "小事",
+        "不客氣",
+        "どういたしまして",
+        "천만에요",
+        "ไม่เป็นไร",
+        "sama-sama",
+        "yw",
+        "np"
+      ]
+    },
+    {
+      "id": "rag_hi_06",
+      "category": "Chào hỏi & Cảm ơn",
+      "featured": false,
+      "has_slot": false,
+      "texts": {
+        "vi": "Xin lỗi để bạn chờ lâu nhé!",
+        "zh-CN": "不好意思让你久等啦！",
+        "zh-TW": "不好意思讓你久等啦！",
+        "ja": "お待たせしてごめんね！",
+        "ko": "기다리게 해서 죄송해요!",
+        "th": "ขอโทษที่ให้รอนานนะ!",
+        "id": "Maaf bikin menunggu lama ya!",
+        "en": "Sorry to keep you waiting!"
+      },
+      "aliases": [
+        "久等了",
+        "不好意思",
+        "抱歉",
+        "ごめん",
+        "お待たせ",
+        "죄송",
+        "ㅈㅅ",
+        "ขอโทษ",
+        "maaf",
+        "sorry"
+      ]
+    },
+    {
+      "id": "rag_hi_07",
+      "category": "Chào hỏi & Cảm ơn",
+      "featured": false,
+      "has_slot": false,
+      "texts": {
+        "vi": "Kết bạn với mình nhé!",
+        "zh-CN": "我们加个好友吧！",
+        "zh-TW": "我們加個好友吧！",
+        "ja": "フレンドになってくれますか？",
+        "ko": "저랑 친구 추가해요!",
+        "th": "แอดเพื่อนกันไหม?",
+        "id": "Yuk berteman / add friend ya!",
+        "en": "Let's be friends! Add me please!"
+      },
+      "aliases": [
+        "加好友",
+        "互关",
+        "交个朋友",
+        "フレンド",
+        "フレ",
+        "친추",
+        "친구해요",
+        "แอดเพื่อน",
+        "add friend"
+      ]
+    },
+    {
+      "id": "rag_hi_08",
+      "category": "Chào hỏi & Cảm ơn",
+      "featured": false,
+      "has_slot": false,
+      "texts": {
+        "vi": "Mình vừa đồng ý kết bạn rồi nha.",
+        "zh-CN": "我已经通过好友申请啦~",
+        "zh-TW": "我已經通過好友申請啦~",
+        "ja": "フレンド承認したよ！",
+        "ko": "친구 수락했어요!",
+        "th": "รับแอดเพื่อนแล้วนะ!",
+        "id": "Sudah aku acc pertemanannya ya!",
+        "en": "I accepted your friend request!"
+      },
+      "aliases": [
+        "通过好友",
+        "已同意",
+        "承認した",
+        "수락했어요"
+      ]
+    },
+    {
+      "id": "rag_hi_09",
+      "category": "Chào hỏi & Cảm ơn",
+      "featured": false,
+      "has_slot": false,
+      "texts": {
+        "vi": "Mình người Việt, tiếng mình chưa rành lắm mong bạn thông cảm nhé!",
+        "zh-CN": "我是越南玩家，中文不太好请多包涵~",
+        "zh-TW": "我是越南玩家，中文不太好請多包涵~",
+        "ja": "ベトナム人です、日本語があまり得意じゃなくてごめんね！",
+        "ko": "베트남 유저예요, 한국어 서툴러서 죄송해요!",
+        "th": "เราเป็นคนเวียดนาม ภาษาไทยไม่ถนัด ขอโทษด้วยนะ!",
+        "id": "Aku pemain Vietnam, maaf kalau bahasaku kurang lancar!",
+        "en": "I'm from Vietnam, sorry if my English isn't perfect!"
+      },
+      "aliases": [
+        "越南玩家",
+        "中文不太好",
+        "ベトナム",
+        "베트남"
+      ]
+    },
+    {
+      "id": "rag_hi_10",
+      "category": "Chào hỏi & Cảm ơn",
+      "featured": false,
+      "has_slot": false,
+      "texts": {
+        "vi": "Bạn vất vả rồi! Cảm ơn bạn nha.",
+        "zh-CN": "辛苦啦！谢谢你~",
+        "zh-TW": "辛苦啦！謝謝你~",
+        "ja": "お疲れ様でした！ありがとう！",
+        "ko": "수고하셨어요! 감사해요!",
+        "th": "เหนื่อยแย่เลย ขอบคุณนะ!",
+        "id": "Makasih atas kerja kerasnya ya!",
+        "en": "Thanks for your hard work!"
+      },
+      "aliases": [
+        "辛苦了",
+        "辛苦啦",
+        "お疲れ",
+        "おつ",
+        "おつかれ",
+        "수고",
+        "ㅅㄱ"
+      ]
+    },
+    {
+      "id": "rag_hi_11",
+      "category": "Chào hỏi & Cảm ơn",
+      "featured": false,
+      "has_slot": false,
+      "texts": {
+        "vi": "Được rồi, mình hiểu ý bạn rồi nhé!",
+        "zh-CN": "好的，我明白啦！",
+        "zh-TW": "好的，我明白啦！",
+        "ja": "了解です、わかりました！",
+        "ko": "네, 알겠어요!",
+        "th": "โอเค เข้าใจแล้วจ้า!",
+        "id": "Oke, aku paham kok!",
+        "en": "Got it, I understand!"
+      },
+      "aliases": [
+        "好的",
+        "收到",
+        "明白",
+        "りょ",
+        "りょうかい",
+        "ㅇㅋ",
+        "알겠어요",
+        "เข้าใจแล้ว",
+        "oke",
+        "roger"
+      ]
+    },
+    {
+      "id": "rag_hi_12",
+      "category": "Chào hỏi & Cảm ơn",
+      "featured": false,
+      "has_slot": false,
+      "texts": {
+        "vi": "Đợi mình một xíu nhé!",
+        "zh-CN": "稍等我一下下哦~",
+        "zh-TW": "稍等我一下下喔~",
+        "ja": "ちょっと待っててね！",
+        "ko": "잠시만 기다려 주세요!",
+        "th": "รอแป๊บนึงนะ!",
+        "id": "Tunggu sebentar ya!",
+        "en": "Hold on, wait a sec!"
+      },
+      "aliases": [
+        "稍等",
+        "等一下",
+        "马上",
+        "ちょっと待って",
+        "잠만",
+        "ㅈㅁ",
+        "รอแป๊บ",
+        "bentar",
+        "wait a sec"
+      ]
+    },
+    {
+      "id": "rag_hi_13",
+      "category": "Chào hỏi & Cảm ơn",
+      "featured": false,
+      "has_slot": false,
+      "texts": {
+        "vi": "Mình tới liền đây!",
+        "zh-CN": "我马上就来啦！",
+        "zh-TW": "我馬上就來啦！",
+        "ja": "今すぐ行くね！",
+        "ko": "지금 바로 갈게요!",
+        "th": "กำลังไปเลยจ้า!",
+        "id": "Aku otw sekarang ya!",
+        "en": "I'm on my way!"
+      },
+      "aliases": [
+        "马上来",
+        "来啦",
+        "在路上",
+        "今行く",
+        "바로 갈게",
+        "omw",
+        "otw"
+      ]
+    },
+    {
+      "id": "rag_hi_14",
+      "category": "Chào hỏi & Cảm ơn",
+      "featured": false,
+      "has_slot": false,
+      "texts": {
+        "vi": "Mình là người mới chơi, mong bạn chỉ giúp nhé!",
+        "zh-CN": "我是萌新，请多多指教~",
+        "zh-TW": "我是萌新，請多多指教~",
+        "ja": "初心者です、いろいろ教えてね！",
+        "ko": "뉴비예요, 잘 부탁드려요!",
+        "th": "มือใหม่หัดเล่นนะ ฝากตัวด้วย!",
+        "id": "Aku masih newbie, mohon bantuannya ya!",
+        "en": "I'm new to the game, please guide me!"
+      },
+      "aliases": [
+        "萌新",
+        "新手",
+        "初心者",
+        "뉴비",
+        "มือใหม่",
+        "newbie"
+      ]
+    },
+    {
+      "id": "rag_hi_15",
+      "category": "Chào hỏi & Cảm ơn",
+      "featured": false,
+      "has_slot": false,
+      "texts": {
+        "vi": "Bạn chơi đỉnh thật sự luôn!",
+        "zh-CN": "大佬太强啦！666！",
+        "zh-TW": "大佬太強啦！超強！",
+        "ja": "すごく上手！神すぎる！",
+        "ko": "진짜 대박이에요! 고수시다!",
+        "th": "เก่งมากเลย ปังมาก!",
+        "id": "Keren banget kamu pro parah!",
+        "en": "You're so awesome and pro!"
+      },
+      "aliases": [
+        "大佬",
+        "牛逼",
+        "yyds",
+        "666",
+        "超強",
+        "神",
+        "대박",
+        "ปังมาก",
+        "goat"
+      ]
+    },
+    {
+      "id": "rag_hi_16",
+      "category": "Chào hỏi & Cảm ơn",
+      "featured": false,
+      "has_slot": false,
+      "texts": {
+        "vi": "Haha buồn cười xỉu luôn!",
+        "zh-CN": "哈哈哈笑死我了！",
+        "zh-TW": "哈哈哈笑死我了！",
+        "ja": "www 草、面白すぎる！",
+        "ko": "ㅋㅋㅋ 너무 웃겨요!",
+        "th": "5555 ตลกมากเลย!",
+        "id": "Wkwkwk lucu banget sih!",
+        "en": "Haha that's so hilarious!"
+      },
+      "aliases": [
+        "哈哈",
+        "xswl",
+        "笑死",
+        "www",
+        "草",
+        "ㅋㅋㅋ",
+        "555",
+        "5555",
+        "wkwk",
+        "lol",
+        "lmao"
+      ]
+    },
+    {
+      "id": "rag_hi_17",
+      "category": "Chào hỏi & Cảm ơn",
+      "featured": false,
+      "has_slot": false,
+      "texts": {
+        "vi": "Dễ thương xỉu luôn á!",
+        "zh-CN": "天哪太可爱了吧！awsl！",
+        "zh-TW": "天哪太可愛了吧！",
+        "ja": "かわいすぎる！尊い！",
+        "ko": "진짜 너무 귀여워요!",
+        "th": "น่ารักมากเลย!",
+        "id": "Lucu banget gemes deh!",
+        "en": "OMG that is so adorable!"
+      },
+      "aliases": [
+        "awsl",
+        "好可爱",
+        "太可爱",
+        "かわいい",
+        "尊い",
+        "귀여워",
+        "น่ารักมาก",
+        "so cute"
+      ]
+    },
+    {
+      "id": "rag_hi_18",
+      "category": "Chào hỏi & Cảm ơn",
+      "featured": false,
+      "has_slot": false,
+      "texts": {
+        "vi": "Bạn hôm nay may mắn ghê!",
+        "zh-CN": "你今天运气也太欧了吧！",
+        "zh-TW": "你今天運氣也太歐了吧！",
+        "ja": "今日めっちゃ運いいね！",
+        "ko": "오늘 운 진짜 좋으시네요!",
+        "th": "วันนี้โชคดีมากเลยนะ!",
+        "id": "Hoki banget kamu hari ini!",
+        "en": "You're so lucky today!"
+      },
+      "aliases": [
+        "欧皇",
+        "运气真好",
+        "好欧",
+        "운 좋다",
+        "hoki"
+      ]
+    },
+    {
+      "id": "rag_hi_19",
+      "category": "Chào hỏi & Cảm ơn",
+      "featured": false,
+      "has_slot": false,
+      "texts": {
+        "vi": "Mình số nhọ quá chưa ra gì luôn huhu.",
+        "zh-CN": "我太非了什么都没出呜呜~",
+        "zh-TW": "我太非了什麼都沒出嗚嗚~",
+        "ja": "全然出なくて泣きそう…",
+        "ko": "너무 안 나와서 슬퍼요ㅠㅠ",
+        "th": "ดวงไม่ดีเลย ยังไม่ได้สักที",
+        "id": "Lagi apes banget belum dapet apa-apa nih.",
+        "en": "I'm so unlucky today, nothing dropped yet."
+      },
+      "aliases": [
+        "非酋",
+        "太非了",
+        "不出货",
+        "呜呜",
+        "sad"
+      ]
+    },
+    {
+      "id": "rag_hi_20",
+      "category": "Chào hỏi & Cảm ơn",
+      "featured": false,
+      "has_slot": false,
+      "texts": {
+        "vi": "Không sao đâu, lần sau chắc chắn ra thôi!",
+        "zh-CN": "没关系啦，下次一定能出的！",
+        "zh-TW": "沒關係啦，下次一定能出的！",
+        "ja": "大丈夫、次はきっと出るよ！",
+        "ko": "괜찮아요, 다음엔 꼭 나올 거예요!",
+        "th": "ไม่เป็นไรนะ รอบหน้าต้องได้แน่นอน!",
+        "id": "Gapapa kok, lain kali pasti dapet!",
+        "en": "It's okay, you'll get it next time!"
+      },
+      "aliases": [
+        "没关系",
+        "下次一定",
+        "大丈夫",
+        "괜찮아요"
+      ]
+    },
+    {
+      "id": "rag_hi_21",
+      "category": "Chào hỏi & Cảm ơn",
+      "featured": false,
+      "has_slot": false,
+      "texts": {
+        "vi": "Bạn có muốn trò chuyện chơi chút không?",
+        "zh-CN": "要不要一起聊聊天呀？",
+        "zh-TW": "要不要一起聊聊天呀？",
+        "ja": "少しお話ししませんか？",
+        "ko": "잠깐 얘기하면서 놀아요!",
+        "th": "มาคุยเล่นกันไหม?",
+        "id": "Mau ngobrol santai dulu nggak?",
+        "en": "Want to hang out and chat for a bit?"
+      },
+      "aliases": [
+        "聊聊天",
+        "お話し",
+        "hang out"
+      ]
+    },
+    {
+      "id": "rag_hi_22",
+      "category": "Chào hỏi & Cảm ơn",
+      "featured": false,
+      "has_slot": false,
+      "texts": {
+        "vi": "Chúc bạn chơi game vui vẻ nha!",
+        "zh-CN": "祝你玩得开心哦！",
+        "zh-TW": "祝你玩得開心喔！",
+        "ja": "ゲーム楽しんでね！",
+        "ko": "즐거운 게임 되세요!",
+        "th": "ขอให้เล่นเกมให้สนุกนะ!",
+        "id": "Selamat bermain ya!",
+        "en": "Have fun playing!"
+      },
+      "aliases": [
+        "玩得开心",
+        "楽しんでね",
+        "have fun"
+      ]
+    },
+    {
+      "id": "rag_fl_01",
+      "category": "Tưới hoa & Lai hoa",
+      "featured": true,
+      "has_slot": false,
+      "texts": {
+        "vi": "Bạn giúp mình tưới hoa với nhé!",
+        "zh-CN": "可以帮我浇一下花吗？谢谢~",
+        "zh-TW": "可以幫我澆一下花嗎？謝謝~",
+        "ja": "お花に水やりを手伝ってもらえますか？",
+        "ko": "꽃에 물 좀 줄 수 있나요? 감사해요~",
+        "th": "ช่วยรดน้ำดอกไม้ให้หน่อยได้ไหม?",
+        "id": "Boleh bantu siram bungaku nggak? Makasih~",
+        "en": "Could you help water my flowers please?"
+      },
+      "aliases": [
+        "帮我浇花",
+        "帮忙浇水",
+        "浇一下花",
+        "求浇水",
+        "水やりお願い",
+        "水やり手伝って",
+        "물 좀 주세요",
+        "รดน้ำให้หน่อย",
+        "siram bunga",
+        "water my flowers"
+      ]
+    },
+    {
+      "id": "rag_fl_02",
+      "category": "Tưới hoa & Lai hoa",
+      "featured": true,
+      "has_slot": false,
+      "texts": {
+        "vi": "Tưới chéo hoa giúp nhau nha! Xong mình qua đảo bạn ngay.",
+        "zh-CN": "我们来互浇花吧！浇完我马上过去~",
+        "zh-TW": "我們來互澆花吧！澆完我馬上過去~",
+        "ja": "お互いに水やりしましょう！すぐ行きますね！",
+        "ko": "서로 물주기 해요! 바로 갈게요~",
+        "th": "มาแลกกันรดน้ำไหม? เดี๋ยวไปเกาะเธอให้เลย!",
+        "id": "Yuk saling siram bunga! Aku langsung nyusul ya~",
+        "en": "Let's trade watering! I'll come right after!"
+      },
+      "aliases": [
+        "互浇",
+        "互浇花",
+        "互浇吗",
+        "互澆",
+        "互水",
+        "お水交換",
+        "서로 물주기",
+        "แลกรดน้ำ",
+        "saling siram",
+        "water for water",
+        "w4w"
+      ]
+    },
+    {
+      "id": "rag_fl_03",
+      "category": "Tưới hoa & Lai hoa",
+      "featured": true,
+      "has_slot": false,
+      "texts": {
+        "vi": "Mình tưới xong hoa cho bạn rồi nhé!",
+        "zh-CN": "帮你浇完花啦！",
+        "zh-TW": "幫你澆完花啦！",
+        "ja": "水やり終わったよ！",
+        "ko": "물 다 줬어요!",
+        "th": "รดน้ำให้ครบแล้วนะ!",
+        "id": "Sudah selesai siram bungamu ya!",
+        "en": "I finished watering your flowers!"
+      },
+      "aliases": [
+        "浇完了",
+        "帮你浇好了",
+        "水やり完了",
+        "水やり終わった",
+        "물 다 줬어",
+        "รดน้ำแล้ว",
+        "udah siram",
+        "done watering"
+      ]
+    },
+    {
+      "id": "rag_fl_04",
+      "category": "Tưới hoa & Lai hoa",
+      "featured": false,
+      "has_slot": false,
+      "texts": {
+        "vi": "Luống hoa bên này của mình cần tưới nè!",
+        "zh-CN": "这边这片花田麻烦帮我浇一下~",
+        "zh-TW": "這邊這片花田麻煩幫我澆一下~",
+        "ja": "こっちの花壇にお水をお願いしたいです！",
+        "ko": "이쪽 화단에 물 좀 부탁해요!",
+        "th": "ช่วยรดน้ำแปลงดอกไม้ตรงนี้นะ!",
+        "id": "Yang petak bunga sebelah sini tolong disiram ya!",
+        "en": "Please water this flower bed over here!"
+      },
+      "aliases": [
+        "这边花田",
+        "这片花",
+        "こっちの花壇",
+        "이쪽 화단",
+        "this bed"
+      ]
+    },
+    {
+      "id": "rag_fl_05",
+      "category": "Tưới hoa & Lai hoa",
+      "featured": false,
+      "has_slot": false,
+      "texts": {
+        "vi": "Hôm nay đủ 4 người tưới rồi, cảm ơn mọi người!",
+        "zh-CN": "今天已经凑满4人浇水啦，谢谢大家！",
+        "zh-TW": "今天已經湊滿4人澆水啦，謝謝大家！",
+        "ja": "今日はもう4人分の水やり揃ったよ、ありがとう！",
+        "ko": "오늘 4명 물주기 다 채웠어요, 감사해요!",
+        "th": "วันนี้ครบ 4 คนรดน้ำแล้ว ขอบคุณทุกคนนะ!",
+        "id": "Hari ini sudah lengkap 4 orang siram, makasih semua!",
+        "en": "Got all 4 friend waters today, thank you everyone!"
+      },
+      "aliases": [
+        "满4人",
+        "浇满了",
+        "4人揃った",
+        "full water"
+      ]
+    },
+    {
+      "id": "rag_fl_06",
+      "category": "Tưới hoa & Lai hoa",
+      "featured": false,
+      "has_slot": false,
+      "texts": {
+        "vi": "Còn thiếu 1 người tưới nữa thôi, ai rảnh giúp mình với!",
+        "zh-CN": "还差1个人浇水，有空可以帮一下吗？",
+        "zh-TW": "還差1個人澆水，有空可以幫一下嗎？",
+        "ja": "あと1人お水足りなくて、手伝ってもらえる？",
+        "ko": "물주기 한 명만 더 필요한데 도와주실 분?",
+        "th": "ขาดคนรดน้ำอีก 1 คน ใครว่างช่วยหน่อย!",
+        "id": "Kurang 1 orang lagi buat siram, ada yang senggang?",
+        "en": "Need just 1 more person to water, anyone free?"
+      },
+      "aliases": [
+        "还差1人",
+        "缺1人浇水",
+        "あと1人",
+        "need 1 water"
+      ]
+    },
+    {
+      "id": "rag_fl_07",
+      "category": "Tưới hoa & Lai hoa",
+      "featured": false,
+      "has_slot": false,
+      "texts": {
+        "vi": "Vườn hoa của bạn lai được màu hiếm đẹp quá!",
+        "zh-CN": "你杂交出的稀有花色好好看呀！",
+        "zh-TW": "你雜交出的稀有花色好好看呀！",
+        "ja": "レアカラーのお花すごくきれいだね！",
+        "ko": "교배하신 희귀 색 꽃 너무 예뻐요!",
+        "th": "สีดอกไม้ผสมพันธุ์หายากสวยมากเลย!",
+        "id": "Bunga warna langka hasil silanganmu cantik banget!",
+        "en": "Your rare hybrid flower colors look gorgeous!"
+      },
+      "aliases": [
+        "稀有花色",
+        "杂交花好看",
+        "レアカラー",
+        "희귀 꽃"
+      ]
+    },
+    {
+      "id": "rag_fl_08",
+      "category": "Tưới hoa & Lai hoa",
+      "featured": false,
+      "has_slot": false,
+      "texts": {
+        "vi": "Bạn có dư hạt giống hoa để lai không?",
+        "zh-CN": "请问有多余的花种可以杂交吗？",
+        "zh-TW": "請問有多餘的花種可以雜交嗎？",
+        "ja": "余っている花の種ありますか？",
+        "ko": "혹시 남는 꽃 씨앗 있으신가요?",
+        "th": "มีเมล็ดดอกไม้เหลือไหม?",
+        "id": "Ada sisa bibit bunga buat disilang nggak?",
+        "en": "Do you have any spare flower seeds for breeding?"
+      },
+      "aliases": [
+        "多余的花种",
+        "有多余种子",
+        "花の種",
+        "꽃 씨앗",
+        "spare seeds"
+      ]
+    },
+    {
+      "id": "rag_fl_09",
+      "category": "Tưới hoa & Lai hoa",
+      "featured": false,
+      "has_slot": false,
+      "texts": {
+        "vi": "Mình mới bắt đầu học lai tạo hoa thôi.",
+        "zh-CN": "我才刚开始学杂交种花呢~",
+        "zh-TW": "我才剛開始學雜交種花呢~",
+        "ja": "最近お花の交配を始めたばかりなんです！",
+        "ko": "꽃 교배 이제 막 시작했어요!",
+        "th": "เพิ่งเริ่มหัดผสมพันธุ์ดอกไม้เหมือนกัน!",
+        "id": "Aku baru mulai belajar menyilangkan bunga nih!",
+        "en": "I just started learning flower breeding!"
+      },
+      "aliases": [
+        "刚学杂交",
+        "学种花",
+        "交配始めた"
+      ]
+    },
+    {
+      "id": "rag_fl_10",
+      "category": "Tưới hoa & Lai hoa",
+      "featured": false,
+      "has_slot": false,
+      "texts": {
+        "vi": "Bạn trồng ô bàn cờ 2×2 để dễ ra màu mới nhé.",
+        "zh-CN": "用2×2棋盘格摆法更容易出新花色哦~",
+        "zh-TW": "用2×2棋盤格擺法更容易出新花色喔~",
+        "ja": "2×2の市松模様で植えると新色が出やすいよ！",
+        "ko": "2×2 체크무늬로 심으면 새 색깔이 잘 나와요!",
+        "th": "ปลูกแบบตารางหมากรุก 2×2 จะออกสีใหม่ง่ายนะ!",
+        "id": "Tanam pola catur 2×2 biar warna baru gampang muncul!",
+        "en": "Try a 2x2 checkerboard layout for better hybrid odds!"
+      },
+      "aliases": [
+        "棋盘格",
+        "2x2",
+        "市松模様",
+        "체크무늬",
+        "checkerboard"
+      ]
+    },
+    {
+      "id": "rag_fl_11",
+      "category": "Tưới hoa & Lai hoa",
+      "featured": false,
+      "has_slot": false,
+      "texts": {
+        "vi": "Làm ơn chừa ô trống quanh hoa để hoa con mọc nhé!",
+        "zh-CN": "记得给花旁边留空位让新花长出来哦~",
+        "zh-TW": "記得給花旁邊留空位讓新花長出來喔~",
+        "ja": "周りに空きマスを残すと新芽が出るよ！",
+        "ko": "주변에 빈칸을 남겨두셔야 새 꽃이 자라요!",
+        "th": "อย่าลืมเว้นช่องว่างให้ดอกไม้ใหม่โตนะ!",
+        "id": "Jangan lupa sisain petak kosong biar bunga baru bisa tumbuh!",
+        "en": "Remember to leave empty tiles around parents for new blooms!"
+      },
+      "aliases": [
+        "留空位",
+        "空きマス",
+        "빈칸"
+      ]
+    },
+    {
+      "id": "rag_fl_12",
+      "category": "Tưới hoa & Lai hoa",
+      "featured": false,
+      "has_slot": false,
+      "texts": {
+        "vi": "Hoa này nhuộm tóc màu xinh ghê!",
+        "zh-CN": "这个花用来染发颜色超好看！",
+        "zh-TW": "這個花用來染髮顏色超好看！",
+        "ja": "この花で作るヘアカラー可愛いね！",
+        "ko": "이 꽃으로 염색하면 색깔 진짜 예뻐요!",
+        "th": "ดอกนี้เอาไปย้อมผมสีสวยมาก!",
+        "id": "Bunga ini kalau buat cat rambut warnanya cakep banget!",
+        "en": "This flower makes such a pretty hair dye!"
+      },
+      "aliases": [
+        "染发",
+        "ヘアカラー",
+        "염색",
+        "hair dye"
+      ]
+    },
+    {
+      "id": "rag_fl_13",
+      "category": "Tưới hoa & Lai hoa",
+      "featured": false,
+      "has_slot": false,
+      "texts": {
+        "vi": "Mình nhớ rồi, mình không bón phân tăng tốc lên cây mẹ đâu!",
+        "zh-CN": "知道啦，我不会给母株施催熟肥的！",
+        "zh-TW": "知道啦，我不會給母株施催熟肥的！",
+        "ja": "わかった、親株には加速肥料使わないね！",
+        "ko": "알겠어요, 모체에는 촉진 비료 안 줄게요!",
+        "th": "โอเค ไม่ใส่ปุ๋ยเร่งโตให้ต้นแม่แน่นอน!",
+        "id": "Siap, nggak bakal kasih pupuk cepat ke pohon induk kok!",
+        "en": "Got it, won't put speed fertilizer on the mother plant!"
+      },
+      "aliases": [
+        "催熟肥",
+        "母株",
+        "加速肥料",
+        "speed fertilizer"
+      ]
+    },
+    {
+      "id": "rag_fl_14",
+      "category": "Tưới hoa & Lai hoa",
+      "featured": false,
+      "has_slot": false,
+      "texts": {
+        "vi": "Tưới xong nhớ ghé lại lấy hoa nha!",
+        "zh-CN": "浇完记得回来看看有没有出新花呀~",
+        "zh-TW": "澆完記得回來看看有沒有出新花呀~",
+        "ja": "また新色が咲いたか見に来てね！",
+        "ko": "새 꽃 피었는지 나중에 또 보러 오세요!",
+        "th": "เดี๋ยวดอกใหม่บานแล้วแวะมาดูอีกนะ!",
+        "id": "Nanti mampir lagi lihat bunga barunya mekar ya!",
+        "en": "Come check back later to see if new colors bloom!"
+      },
+      "aliases": [
+        "新花",
+        "新色咲いた"
+      ]
+    },
+    {
+      "id": "rag_fl_15",
+      "category": "Tưới hoa & Lai hoa",
+      "featured": false,
+      "has_slot": false,
+      "texts": {
+        "vi": "Ô đất kia bị vây kín rồi, hoa con không mọc được đâu.",
+        "zh-CN": "那块花田围太满啦，没空位长新花哦。",
+        "zh-TW": "那塊花田圍太滿啦，沒空位長新花喔。",
+        "ja": "そこ囲まれすぎて新花が生えないかも！",
+        "ko": "거기는 꽉 막혀서 새 꽃이 못 자랄 것 같아요!",
+        "th": "ตรงนั้นปลูกติดกันแน่นไป ไม่มีที่ให้ดอกใหม่ออกนะ",
+        "id": "Yang itu terlalu rapat, bunga baru nggak ada ruang tumbuh!",
+        "en": "That patch looks boxed in, no empty space for offspring!"
+      },
+      "aliases": [
+        "围太满",
+        "没空位",
+        "boxed in"
+      ]
+    },
+    {
+      "id": "rag_fl_16",
+      "category": "Tưới hoa & Lai hoa",
+      "featured": false,
+      "has_slot": false,
+      "texts": {
+        "vi": "Cho mình xin 1 bông để phối màu tóc được không?",
+        "zh-CN": "可以送我一朵拿去调染发剂吗？",
+        "zh-TW": "可以送我一朵拿去調染髮劑嗎？",
+        "ja": "髪染め用にお花1輪分けてもらえますか？",
+        "ko": "머리 염색하게 꽃 한 송이만 주실 수 있나요?",
+        "th": "ขอดอกไม้สักดอกไปผสมสีย้อมผมได้ไหม?",
+        "id": "Boleh minta 1 bunga buat bikin cat rambut nggak?",
+        "en": "Could I grab one flower to mix hair dye?"
+      },
+      "aliases": [
+        "一朵花",
+        "染发剂"
+      ]
+    },
+    {
+      "id": "rag_slot_fl_01",
+      "category": "Tưới hoa & Lai hoa",
+      "featured": false,
+      "has_slot": true,
+      "texts": {
+        "vi": "Bạn giúp mình tưới <ITEM> với nhé!",
+        "zh-CN": "可以帮我浇一下<ITEM>吗？",
+        "zh-TW": "可以幫我澆一下<ITEM>嗎？",
+        "ja": "<ITEM>に水やりを手伝ってもらえますか？",
+        "ko": "<ITEM>에 물 좀 주실 수 있나요?",
+        "th": "ช่วยรดน้ำ<ITEM>ให้หน่อยได้ไหม?",
+        "id": "Boleh bantu siram <ITEM> aku nggak?",
+        "en": "Could you help water my <ITEM> please?"
+      },
+      "aliases": [
+        "帮我浇<ITEM>",
+        "浇一下<ITEM>",
+        "<ITEM>水やり",
+        "<ITEM> 물 좀"
+      ]
+    },
+    {
+      "id": "rag_slot_fl_02",
+      "category": "Tưới hoa & Lai hoa",
+      "featured": false,
+      "has_slot": true,
+      "texts": {
+        "vi": "Mình tưới xong <ITEM> cho bạn rồi nha!",
+        "zh-CN": "我已经帮你浇完<ITEM>啦！",
+        "zh-TW": "我已經幫你澆完<ITEM>啦！",
+        "ja": "<ITEM>の水やり終わったよ！",
+        "ko": "<ITEM> 물 다 줬어요!",
+        "th": "รดน้ำ<ITEM>ให้เรียบร้อยแล้วนะ!",
+        "id": "Sudah selesai siram <ITEM> kamu ya!",
+        "en": "I finished watering your <ITEM>!"
+      },
+      "aliases": [
+        "浇完<ITEM>",
+        "<ITEM>浇好了"
+      ]
+    },
+    {
+      "id": "rag_slot_fl_03",
+      "category": "Tưới hoa & Lai hoa",
+      "featured": false,
+      "has_slot": true,
+      "texts": {
+        "vi": "Bạn có dư hạt giống <ITEM> không?",
+        "zh-CN": "你有多余的<ITEM>种子吗？",
+        "zh-TW": "你有多餘的<ITEM>種子嗎？",
+        "ja": "<ITEM>の種、余っていたりしますか？",
+        "ko": "혹시 <ITEM> 씨앗 남는 거 있나요?",
+        "th": "มีเมล็ด<ITEM>เหลือบ้างไหม?",
+        "id": "Ada sisa bibit <ITEM> nggak ya?",
+        "en": "Do you have any spare <ITEM> seeds?"
+      },
+      "aliases": [
+        "有多余<ITEM>",
+        "<ITEM>种子"
+      ]
+    },
+    {
+      "id": "rag_slot_fl_04",
+      "category": "Tưới hoa & Lai hoa",
+      "featured": false,
+      "has_slot": true,
+      "texts": {
+        "vi": "Mình đang lai tạo để kiếm <ITEM> nè!",
+        "zh-CN": "我正在努力杂交<ITEM>呢！",
+        "zh-TW": "我正在努力雜交<ITEM>呢！",
+        "ja": "今<ITEM>を目指して交配中だよ！",
+        "ko": "지금 <ITEM> 나오게 교배 중이에요!",
+        "th": "กำลังผสมพันธุ์หา<ITEM>อยู่เลย!",
+        "id": "Aku lagi usaha nyilang buat dapetin <ITEM>!",
+        "en": "I'm currently breeding for <ITEM>!"
+      },
+      "aliases": [
+        "正在杂交<ITEM>",
+        "想种<ITEM>",
+        "刷<ITEM>"
+      ]
+    },
+    {
+      "id": "rag_slot_fl_05",
+      "category": "Tưới hoa & Lai hoa",
+      "featured": false,
+      "has_slot": true,
+      "texts": {
+        "vi": "Làm cách nào để trồng ra <ITEM> vậy bạn?",
+        "zh-CN": "请问<ITEM>要怎么种出来呀？",
+        "zh-TW": "請問<ITEM>要怎麼種出來呀？",
+        "ja": "<ITEM>はどうやって育てられますか？",
+        "ko": "<ITEM>은 어떻게 키우나요?",
+        "th": "<ITEM>ปลูกยังไงเหรอ?",
+        "id": "Gimana cara nanem biar dapet <ITEM> ya?",
+        "en": "How do you grow/breed <ITEM>?"
+      },
+      "aliases": [
+        "<ITEM>怎么种",
+        "怎么出<ITEM>",
+        "how to get <ITEM>"
+      ]
+    },
+    {
+      "id": "rag_slot_fl_06",
+      "category": "Tưới hoa & Lai hoa",
+      "featured": false,
+      "has_slot": true,
+      "texts": {
+        "vi": "Chúc mừng bạn ra được <ITEM> rồi nha!",
+        "zh-CN": "恭喜你种出<ITEM>啦！",
+        "zh-TW": "恭喜你種出<ITEM>啦！",
+        "ja": "<ITEM>が咲いたんだね、おめでとう！",
+        "ko": "<ITEM> 얻으신 거 축하해요!",
+        "th": "ยินดีด้วยนะ ได้<ITEM>แล้ว!",
+        "id": "Selamat ya akhirnya dapet <ITEM>!",
+        "en": "Congrats on getting <ITEM>!"
+      },
+      "aliases": [
+        "恭喜<ITEM>",
+        "出<ITEM>了"
+      ]
+    },
+    {
+      "id": "rag_slot_fl_07",
+      "category": "Tưới hoa & Lai hoa",
+      "featured": false,
+      "has_slot": true,
+      "texts": {
+        "vi": "Cảm ơn bạn đã tặng mình <ITEM> nha!",
+        "zh-CN": "谢谢你送我的<ITEM>呀！",
+        "zh-TW": "謝謝你送我的<ITEM>呀！",
+        "ja": "<ITEM>をくれてありがとう！",
+        "ko": "<ITEM> 주셔서 정말 감사해요!",
+        "th": "ขอบคุณสำหรับ<ITEM>นะ!",
+        "id": "Makasih banyak buat <ITEM> nya ya!",
+        "en": "Thank you so much for the <ITEM>!"
+      },
+      "aliases": [
+        "谢谢<ITEM>",
+        "多谢<ITEM>"
+      ]
+    },
+    {
+      "id": "rag_slot_fl_08",
+      "category": "Tưới hoa & Lai hoa",
+      "featured": false,
+      "has_slot": true,
+      "texts": {
+        "vi": "Bạn có cần <ITEM> không? Mình chia cho bạn nè!",
+        "zh-CN": "你需要<ITEM>吗？我可以分你一点~",
+        "zh-TW": "你需要<ITEM>嗎？我可以分你一點~",
+        "ja": "<ITEM>いりますか？少し分けられますよ！",
+        "ko": "<ITEM> 필요하세요? 조금 나눠드릴 수 있어요!",
+        "th": "อยากได้<ITEM>ไหม? เราแบ่งให้ได้นะ!",
+        "id": "Kamu butuh <ITEM> nggak? Aku bisa bagi dikit~",
+        "en": "Do you need any <ITEM>? I can share some!"
+      },
+      "aliases": [
+        "需要<ITEM>吗",
+        "分你<ITEM>"
+      ]
+    },
+    {
+      "id": "rag_vs_01",
+      "category": "Thăm đảo & Mã Sao",
+      "featured": true,
+      "has_slot": false,
+      "texts": {
+        "vi": "Cho mình xin Mã Sao (Star Code) để qua đảo bạn chơi nhé!",
+        "zh-CN": "可以发一下星码吗？我想去你岛上串门~",
+        "zh-TW": "可以發一下星碼嗎？我想去你島上串門~",
+        "ja": "スターコードを教えてもらえますか？遊びに行きたいです！",
+        "ko": "스타 코드 알려주실 수 있나요? 놀러 가고 싶어요!",
+        "th": "ขอโค้ดดาวหน่อยได้ไหม? อยากไปเที่ยวเกาะ!",
+        "id": "Boleh minta Star Code-nya? Aku mau mampir ke pulaumu~",
+        "en": "Could I have your Star Code? I'd love to visit!"
+      },
+      "aliases": [
+        "星码",
+        "发星码",
+        "求星码",
+        "串门",
+        "スターコード",
+        "스타 코드",
+        "โค้ดดาว",
+        "star code",
+        "visit"
+      ]
+    },
+    {
+      "id": "rag_vs_02",
+      "category": "Thăm đảo & Mã Sao",
+      "featured": false,
+      "has_slot": false,
+      "texts": {
+        "vi": "Mình mở cổng đảo rồi, bạn qua chơi đi!",
+        "zh-CN": "我开门啦，随时欢迎来串门~",
+        "zh-TW": "我開門啦，隨時歡迎來串門~",
+        "ja": "島を開けてるよ、いつでも遊びに来てね！",
+        "ko": "섬 열어뒀어요, 편하게 놀러 오세요!",
+        "th": "เปิดเกาะแล้วนะ แวะมาเที่ยวได้เลย!",
+        "id": "Pulaunya sudah kubuka, silakan mampir ya!",
+        "en": "My island gate is open, feel free to drop by!"
+      },
+      "aliases": [
+        "开门了",
+        "欢迎来",
+        "島開けてる",
+        "섬 열었어요",
+        "gate open"
+      ]
+    },
+    {
+      "id": "rag_vs_03",
+      "category": "Thăm đảo & Mã Sao",
+      "featured": false,
+      "has_slot": false,
+      "texts": {
+        "vi": "Cho mình ghé thăm đảo bạn chút xíu nhé!",
+        "zh-CN": "我可以去你的星球逛一逛吗？",
+        "zh-TW": "我可以去你的星球逛一逛嗎？",
+        "ja": "島にお邪魔してもいいですか？",
+        "ko": "섬에 잠깐 구경 가도 될까요?",
+        "th": "ขอแวะไปเดินเล่นเกาะเธอหน่อยได้ไหม?",
+        "id": "Boleh aku mampir jalan-jalan ke pulaumu?",
+        "en": "May I visit your island for a bit?"
+      },
+      "aliases": [
+        "去逛逛",
+        "お邪魔します",
+        "구경 가도 될까요"
+      ]
+    },
+    {
+      "id": "rag_vs_04",
+      "category": "Thăm đảo & Mã Sao",
+      "featured": false,
+      "has_slot": false,
+      "texts": {
+        "vi": "Cứ tự nhiên như ở nhà nhé!",
+        "zh-CN": "欢迎欢迎，随便逛不用客气~",
+        "zh-TW": "歡迎歡迎，隨便逛不用客氣~",
+        "ja": "ようこそ！ゆっくり見ていってね！",
+        "ko": "어서 오세요! 편하게 둘러보세요!",
+        "th": "ยินดีต้อนรับจ้า เดินเล่นตามสบายเลย!",
+        "id": "Selamat datang, santai aja kelilingnya ya!",
+        "en": "Welcome! Make yourself at home!"
+      },
+      "aliases": [
+        "欢迎",
+        "随便逛",
+        "ようこそ",
+        "어서 오세요",
+        "welcome"
+      ]
+    },
+    {
+      "id": "rag_vs_05",
+      "category": "Thăm đảo & Mã Sao",
+      "featured": false,
+      "has_slot": false,
+      "texts": {
+        "vi": "Mình đã qua tới đảo bạn rồi nè!",
+        "zh-CN": "我已经到你岛上啦~",
+        "zh-TW": "我已經到你島上啦~",
+        "ja": "今、島に到着したよ！",
+        "ko": "지금 섬에 도착했어요!",
+        "th": "มาถึงเกาะเธอแล้วจ้า!",
+        "id": "Aku sudah sampai di pulaumu nih!",
+        "en": "I just arrived on your island!"
+      },
+      "aliases": [
+        "到岛上了",
+        "到着した",
+        "도착했어요"
+      ]
+    },
+    {
+      "id": "rag_vs_06",
+      "category": "Thăm đảo & Mã Sao",
+      "featured": false,
+      "has_slot": false,
+      "texts": {
+        "vi": "Đi cùng mình qua đảo khác chơi không?",
+        "zh-CN": "要不要一起去串门玩？",
+        "zh-TW": "要不要一起去串门玩？",
+        "ja": "一緒に別の島に遊びに行きませんか？",
+        "ko": "같이 다른 섬 놀러 갈래요?",
+        "th": "ไปเที่ยวเกาะอื่นด้วยกันไหม?",
+        "id": "Yuk mabar jalan-jalan bareng!",
+        "en": "Want to visit islands together?"
+      },
+      "aliases": [
+        "一起串门",
+        "mabar",
+        "一緒に"
+      ]
+    },
+    {
+      "id": "rag_vs_07",
+      "category": "Thăm đảo & Mã Sao",
+      "featured": false,
+      "has_slot": false,
+      "texts": {
+        "vi": "Hôm nay đảo bạn có khách ghé thăm chưa?",
+        "zh-CN": "你今天有友邻来拜访吗？",
+        "zh-TW": "你今天有友鄰來拜訪嗎？",
+        "ja": "今日は誰かお客さん来ましたか？",
+        "ko": "오늘 손님 오셨어요?",
+        "th": "วันนี้มีเพื่อนบ้านมาเที่ยวไหม?",
+        "id": "Hari ini ada tetangga yang mampir nggak?",
+        "en": "Did any neighbors visit your island today?"
+      },
+      "aliases": [
+        "友邻",
+        "拜访"
+      ]
+    },
+    {
+      "id": "rag_vs_08",
+      "category": "Thăm đảo & Mã Sao",
+      "featured": false,
+      "has_slot": false,
+      "texts": {
+        "vi": "Quay về quảng trường đi, mình đang đợi ở đó nè!",
+        "zh-CN": "来广场集合吧，我在这边等你~",
+        "zh-TW": "來廣場集合吧，我在這邊等你~",
+        "ja": "広場で待ってるね！",
+        "ko": "광장에서 기다리고 있을게요!",
+        "th": "มารอกันที่ลานกลางนะ เราอยู่ตรงนี้!",
+        "id": "Aku tunggu di alun-alun ya!",
+        "en": "Meet me at the plaza, I'm waiting there!"
+      },
+      "aliases": [
+        "广场",
+        "在这等你",
+        "広場",
+        "광장",
+        "plaza"
+      ]
+    },
+    {
+      "id": "rag_vs_09",
+      "category": "Thăm đảo & Mã Sao",
+      "featured": false,
+      "has_slot": false,
+      "texts": {
+        "vi": "Bạn đang ở chỗ nào trên đảo thế?",
+        "zh-CN": "你现在在岛上哪里呀？",
+        "zh-TW": "你現在在島上哪裡呀？",
+        "ja": "今、島のどの辺にいますか？",
+        "ko": "지금 섬 어디쯤 계세요?",
+        "th": "ตอนนี้เธออยู่ตรงไหนของเกาะเหรอ?",
+        "id": "Kamu lagi di sebelah mana pulau nih?",
+        "en": "Where on the island are you right now?"
+      },
+      "aliases": [
+        "你在哪里",
+        "どこにいますか",
+        "어디 계세요"
+      ]
+    },
+    {
+      "id": "rag_vs_10",
+      "category": "Thăm đảo & Mã Sao",
+      "featured": false,
+      "has_slot": false,
+      "texts": {
+        "vi": "Đi theo mình nhé, mình dẫn đường cho!",
+        "zh-CN": "跟我来吧，我带你去~",
+        "zh-TW": "跟我來吧，我帶你去~",
+        "ja": "ついてきて、案内するよ！",
+        "ko": "따라오세요, 안내해 드릴게요!",
+        "th": "ตามเรามานะ เดี๋ยวพาไป!",
+        "id": "Ikutin aku ya, aku tunjukin jalannya!",
+        "en": "Follow me, I'll show you the way!"
+      },
+      "aliases": [
+        "跟我来",
+        "带你去",
+        "ついてきて",
+        "따라오세요",
+        "follow me"
+      ]
+    },
+    {
+      "id": "rag_vs_11",
+      "category": "Thăm đảo & Mã Sao",
+      "featured": false,
+      "has_slot": false,
+      "texts": {
+        "vi": "Cổng đang bị đầy người, chờ xíu mình vô nhé!",
+        "zh-CN": "房间好像满啦，我等下再试试~",
+        "zh-TW": "房間好像滿啦，我等下再試試~",
+        "ja": "満員みたいなので少し待ってから入り直すね！",
+        "ko": "인원이 꽉 찬 것 같아서 잠시 후 다시 올게요!",
+        "th": "เกาะเต็มอยู่นะ เดี๋ยวรอสักพักลองเข้าใหม่!",
+        "id": "Kelihatannya penuh nih, nanti aku coba masuk lagi ya!",
+        "en": "Looks full right now, I'll try again in a bit!"
+      },
+      "aliases": [
+        "房间满了",
+        "满员",
+        "꽉 찬",
+        "full"
+      ]
+    },
+    {
+      "id": "rag_vs_12",
+      "category": "Thăm đảo & Mã Sao",
+      "featured": false,
+      "has_slot": false,
+      "texts": {
+        "vi": "Mạng mình hơi lag chút, nếu bị văng bạn thông cảm nha!",
+        "zh-CN": "我网络有点卡，要是掉线了不好意思呀！",
+        "zh-TW": "我網路有點卡，要是斷線了不好意思呀！",
+        "ja": "ちょっと回線重くて落ちたらごめんね！",
+        "ko": "인터넷이 좀 렉 걸려서 튕기면 죄송해요!",
+        "th": "เน็ตค้างนิดนึงนะ ถ้าหลุดไปขอโทษด้วย!",
+        "id": "Jaringanku agak lag nih, maaf kalau tiba-tiba DC!",
+        "en": "My ping is a bit laggy, sorry if I disconnect!"
+      },
+      "aliases": [
+        "有点卡",
+        "掉线",
+        "lag",
+        "dc",
+        "回線重い",
+        "렉"
+      ]
+    },
+    {
+      "id": "rag_vs_13",
+      "category": "Thăm đảo & Mã Sao",
+      "featured": false,
+      "has_slot": false,
+      "texts": {
+        "vi": "Mình vừa gửi mã cho bạn qua chat riêng đó!",
+        "zh-CN": "我把星码发给你啦，快来看看~",
+        "zh-TW": "我把星碼發給你啦，快來看看~",
+        "ja": "コード送ったから見てみてね！",
+        "ko": "코드 보내드렸어요 확인해 보세요!",
+        "th": "ส่งโค้ดให้แล้วนะ ลองดูเลย!",
+        "id": "Kodenya udah kukirim ya!",
+        "en": "I just sent you the code!"
+      },
+      "aliases": [
+        "发给你了",
+        "コード送った"
+      ]
+    },
+    {
+      "id": "rag_vs_14",
+      "category": "Thăm đảo & Mã Sao",
+      "featured": false,
+      "has_slot": false,
+      "texts": {
+        "vi": "Bạn có hay online giờ này không?",
+        "zh-CN": "你平时一般这个时间在线吗？",
+        "zh-TW": "你平時一般這個時間在線嗎？",
+        "ja": "いつもこの時間にインしてますか？",
+        "ko": "보통 이 시간에 접속하세요?",
+        "th": "ปกติออนไลน์เวลานี้ตลอดไหม?",
+        "id": "Biasanya online jam segini ya?",
+        "en": "Are you usually online around this time?"
+      },
+      "aliases": [
+        "平时在线",
+        "在线时间"
+      ]
+    },
+    {
+      "id": "rag_vs_15",
+      "category": "Thăm đảo & Mã Sao",
+      "featured": false,
+      "has_slot": false,
+      "texts": {
+        "vi": "Nhà bạn thiết kế ấm cúng quá trời!",
+        "zh-CN": "你家布置得好温馨好舒服啊！",
+        "zh-TW": "你家布置得好溫馨好舒服啊！",
+        "ja": "おうちの中、すごく落ち着くデザインだね！",
+        "ko": "집 안을 너무 아늑하게 꾸미셨네요!",
+        "th": "แต่งบ้านได้อบอุ่นน่ารักมากเลย!",
+        "id": "Rumahmu nyaman banget desainnya!",
+        "en": "Your house looks so cozy and warm!"
+      },
+      "aliases": [
+        "好温馨",
+        "家布置"
+      ]
+    },
+    {
+      "id": "rag_vs_16",
+      "category": "Thăm đảo & Mã Sao",
+      "featured": false,
+      "has_slot": false,
+      "texts": {
+        "vi": "Chủ đề đảo bạn làm đẹp thật sự!",
+        "zh-CN": "你的星球主题好统一好好看！",
+        "zh-TW": "你的星球主題好統一好好看！",
+        "ja": "島のテーマが素敵すぎる！",
+        "ko": "섬 테마가 정말 멋지네요!",
+        "th": "ธีมเกาะสวยเข้ากันมากเลย!",
+        "id": "Tema pulaumu keren dan rapi banget!",
+        "en": "Your island theme is so cohesive and pretty!"
+      },
+      "aliases": [
+        "主题好看",
+        "島のテーマ"
+      ]
+    },
+    {
+      "id": "rag_vs_17",
+      "category": "Thăm đảo & Mã Sao",
+      "featured": false,
+      "has_slot": false,
+      "texts": {
+        "vi": "Mai mình lại ghé qua đảo bạn chơi tiếp nhé!",
+        "zh-CN": "明天我再来你岛上找你玩呀~",
+        "zh-TW": "明天我再來你島上找你玩呀~",
+        "ja": "また明日も遊びに来させてね！",
+        "ko": "내일 또 놀러 올게요!",
+        "th": "พรุ่งนี้แวะมาหาใหม่นะ!",
+        "id": "Besok aku mampir main lagi ya!",
+        "en": "I'll come visit again tomorrow!"
+      },
+      "aliases": [
+        "明天再来",
+        "また明日",
+        "내일 또"
+      ]
+    },
+    {
+      "id": "rag_vs_18",
+      "category": "Thăm đảo & Mã Sao",
+      "featured": false,
+      "has_slot": false,
+      "texts": {
+        "vi": "Rất vui khi có bạn làm hàng xóm!",
+        "zh-CN": "能和你当邻居真开心！",
+        "zh-TW": "能和你當鄰居真開心！",
+        "ja": "お隣さんになれて嬉しいよ！",
+        "ko": "이웃이 되어서 정말 기뻐요!",
+        "th": "ดีใจมากที่ได้เป็นเพื่อนบ้านกันนะ!",
+        "id": "Senang banget bisa jadi tetanggamu!",
+        "en": "So happy to have you as a neighbor!"
+      },
+      "aliases": [
+        "当邻居",
+        "嬉しい"
+      ]
+    },
+    {
+      "id": "rag_tr_01",
+      "category": "Chợ Xanh & Trao đổi",
+      "featured": false,
+      "has_slot": false,
+      "texts": {
+        "vi": "Hôm nay giá Chợ Xanh bên đảo bạn bao nhiêu vậy?",
+        "zh-CN": "今天你岛上菜价多少钱呀？",
+        "zh-TW": "今天你島上菜價多少錢呀？",
+        "ja": "今日のマーケットの値段はいくらですか？",
+        "ko": "오늘 상점 시세가 얼마예요?",
+        "th": "วันนี้ราคาตลาดเกาะเธอเท่าไหร่เหรอ?",
+        "id": "Harga pasar di pulaumu hari ini berapa ya?",
+        "en": "What's your Greenmarket price today?"
+      },
+      "aliases": [
+        "菜价",
+        "菜价多少",
+        "今日菜价",
+        "价格多少",
+        "マーケット",
+        "시세",
+        "ราคาตลาด",
+        "market price"
+      ]
+    },
+    {
+      "id": "rag_tr_02",
+      "category": "Chợ Xanh & Trao đổi",
+      "featured": false,
+      "has_slot": false,
+      "texts": {
+        "vi": "Bên mình hôm nay giá bán rất cao, qua bán nè!",
+        "zh-CN": "我这边今天收购价超高，快来卖！",
+        "zh-TW": "我這邊今天收購價超高，快來賣！",
+        "ja": "今日こっちの買い取り価格すごく高いよ！売りにおいで！",
+        "ko": "오늘 여기 판매가 진짜 높아요! 팔러 오세요!",
+        "th": "วันนี้เกาะเรารับซื้อราคาสูงมาก รีบมาขายเร็ว!",
+        "id": "Harga jual di pulauku lagi tinggi banget, yuk jual sini!",
+        "en": "Selling prices are super high on my island today, come sell!"
+      },
+      "aliases": [
+        "收购价高",
+        "高菜价",
+        "快来卖",
+        "price high"
+      ]
+    },
+    {
+      "id": "rag_tr_03",
+      "category": "Chợ Xanh & Trao đổi",
+      "featured": false,
+      "has_slot": false,
+      "texts": {
+        "vi": "Cho mình qua đảo bạn bán nông sản với nhé!",
+        "zh-CN": "我可以去你岛上卖菜吗？",
+        "zh-TW": "我可以去你島上賣菜嗎？",
+        "ja": "島で農作物を売らせてもらえますか？",
+        "ko": "섬에 작물 좀 팔러 가도 될까요?",
+        "th": "ขอไปขายผลผลิตที่เกาะเธอได้ไหม?",
+        "id": "Boleh aku numpang jual panen di pulaumu?",
+        "en": "Can I come sell my crops on your island?"
+      },
+      "aliases": [
+        "卖菜",
+        "去卖",
+        "sell crops"
+      ]
+    },
+    {
+      "id": "rag_tr_04",
+      "category": "Chợ Xanh & Trao đổi",
+      "featured": false,
+      "has_slot": false,
+      "texts": {
+        "vi": "Giá hôm nay bên mình thấp quá huhu.",
+        "zh-CN": "今天我这边价格好低呀~",
+        "zh-TW": "今天我這邊價格好低呀~",
+        "ja": "今日はこっち安めでした…",
+        "ko": "오늘은 여기 시세가 좀 낮네요.",
+        "th": "วันนี้ราคาเกาะเราต่ำมากเลย",
+        "id": "Hari ini harga di sini lagi murah banget.",
+        "en": "Prices are pretty low on my island today."
+      },
+      "aliases": [
+        "价格低",
+        "菜价低"
+      ]
+    },
+    {
+      "id": "rag_tr_05",
+      "category": "Chợ Xanh & Trao đổi",
+      "featured": false,
+      "has_slot": false,
+      "texts": {
+        "vi": "Mình có thể đổi đồ với bạn không?",
+        "zh-CN": "我们可以交换东西吗？",
+        "zh-TW": "我們可以交換東西嗎？",
+        "ja": "アイテム交換してもらえますか？",
+        "ko": "아이템 교환하실래요?",
+        "th": "แลกของกันไหม?",
+        "id": "Mau tukeran item nggak?",
+        "en": "Would you like to trade items?"
+      },
+      "aliases": [
+        "交换",
+        "换东西",
+        "トレード",
+        "교환",
+        "แลกของ",
+        "trade"
+      ]
+    },
+    {
+      "id": "rag_tr_06",
+      "category": "Chợ Xanh & Trao đổi",
+      "featured": false,
+      "has_slot": false,
+      "texts": {
+        "vi": "Mình để đồ tặng bạn ở trước cửa nhà rồi nha!",
+        "zh-CN": "我把东西放你家门口啦，记得捡哦~",
+        "zh-TW": "我把東西放你家門口啦，記得撿喔~",
+        "ja": "おうちの前に置いておいたよ！",
+        "ko": "집 앞에 놔뒀어요, 챙기세요!",
+        "th": "วางไว้ให้หน้าบ้านแล้วนะ เก็บด้วย!",
+        "id": "Sudah kutaruh di depan rumahmu ya!",
+        "en": "I dropped it right outside your house!"
+      },
+      "aliases": [
+        "放门口",
+        "家の前",
+        "집 앞"
+      ]
+    },
+    {
+      "id": "rag_tr_07",
+      "category": "Chợ Xanh & Trao đổi",
+      "featured": false,
+      "has_slot": false,
+      "texts": {
+        "vi": "Mình nhận được rồi, cảm ơn bạn nhiều!",
+        "zh-CN": "收到啦，太感谢你了！",
+        "zh-TW": "收到啦，太感謝你了！",
+        "ja": "受け取りました、本当にありがとう！",
+        "ko": "잘 받았어요, 감사해요!",
+        "th": "ได้รับแล้วนะ ขอบคุณมากเลย!",
+        "id": "Sudah kuterima, makasih banyak ya!",
+        "en": "Got it, thank you so much!"
+      },
+      "aliases": [
+        "收到了",
+        "受け取りました",
+        "잘 받았어요"
+      ]
+    },
+    {
+      "id": "rag_tr_08",
+      "category": "Chợ Xanh & Trao đổi",
+      "featured": false,
+      "has_slot": false,
+      "texts": {
+        "vi": "Bạn muốn đổi lấy món gì vậy?",
+        "zh-CN": "你想换什么东西呀？",
+        "zh-TW": "你想換什麼東西呀？",
+        "ja": "何と交換したいですか？",
+        "ko": "뭐랑 바꾸고 싶으세요?",
+        "th": "อยากแลกกับอะไรเหรอ?",
+        "id": "Kamu mau ditukar sama apa?",
+        "en": "What would you like in return?"
+      },
+      "aliases": [
+        "想换什么",
+        "what do you want"
+      ]
+    },
+    {
+      "id": "rag_tr_09",
+      "category": "Chợ Xanh & Trao đổi",
+      "featured": false,
+      "has_slot": false,
+      "texts": {
+        "vi": "Mình tặng luôn không cần đổi gì đâu!",
+        "zh-CN": "不用换啦，直接送给你！",
+        "zh-TW": "不用換啦，直接送給你！",
+        "ja": "お返しはいらないよ、プレゼント！",
+        "ko": "안 주셔도 돼요, 그냥 드릴게요!",
+        "th": "ไม่ต้องแลกหรอก ให้ฟรีเลย!",
+        "id": "Nggak usah tuker, buat kamu aja gratis!",
+        "en": "No trade needed, it's a gift for you!"
+      },
+      "aliases": [
+        "直接送",
+        "不用还",
+        "free gift"
+      ]
+    },
+    {
+      "id": "rag_tr_10",
+      "category": "Chợ Xanh & Trao đổi",
+      "featured": false,
+      "has_slot": false,
+      "texts": {
+        "vi": "Bạn cho mình mua ít đồ ở cửa hàng đảo bạn nhé!",
+        "zh-CN": "我去你商店逛逛买点东西可以吗？",
+        "zh-TW": "我去你商店逛逛買點東西可以嗎？",
+        "ja": "お店でお買い物してもいいですか？",
+        "ko": "상점에서 쇼핑 좀 해도 될까요?",
+        "th": "ขอแวะซื้อของร้านค้าเกาะเธอหน่อยนะ!",
+        "id": "Boleh aku belanja di tokomu sebentar?",
+        "en": "Mind if I shop at your island's store?"
+      },
+      "aliases": [
+        "逛商店",
+        "买东西",
+        "shop"
+      ]
+    },
+    {
+      "id": "rag_tr_11",
+      "category": "Chợ Xanh & Trao đổi",
+      "featured": false,
+      "has_slot": false,
+      "texts": {
+        "vi": "Cửa hàng hôm nay bán đồ nội thất xinh lắm!",
+        "zh-CN": "今天商店刷出来的家具好好看！",
+        "zh-TW": "今天商店刷出來的家具好好看！",
+        "ja": "今日のショップの家具すごくかわいいよ！",
+        "ko": "오늘 상점 가구 너무 예뻐요!",
+        "th": "เฟอร์นิเจอร์ร้านค้าวันนี้น่ารักมาก!",
+        "id": "Furnitur di toko hari ini lucu banget!",
+        "en": "Today's shop furniture is super cute!"
+      },
+      "aliases": [
+        "商店家具",
+        "가구"
+      ]
+    },
+    {
+      "id": "rag_tr_12",
+      "category": "Chợ Xanh & Trao đổi",
+      "featured": false,
+      "has_slot": false,
+      "texts": {
+        "vi": "Bạn bán món này bao nhiêu Xu vậy?",
+        "zh-CN": "这个东西卖多少碎星币呀？",
+        "zh-TW": "這個東西賣多少碎星幣呀？",
+        "ja": "これいくらで売れますか？",
+        "ko": "이거 얼마에 팔아요?",
+        "th": "อันนี้ขายได้เท่าไหร่เหรอ?",
+        "id": "Ini dijual berapa koin ya?",
+        "en": "How many coins does this sell for?"
+      },
+      "aliases": [
+        "卖多少",
+        "多少钱"
+      ]
+    },
+    {
+      "id": "rag_slot_tr_01",
+      "category": "Chợ Xanh & Trao đổi",
+      "featured": false,
+      "has_slot": true,
+      "texts": {
+        "vi": "Bạn có dư <ITEM> không? Mình đang cần gấp.",
+        "zh-CN": "请问你有多余的<ITEM>吗？急需~",
+        "zh-TW": "請問你有多餘的<ITEM>嗎？急需~",
+        "ja": "<ITEM>余っていたら譲ってもらえますか？",
+        "ko": "혹시 <ITEM> 남는 거 있으신가요?",
+        "th": "มี<ITEM>เหลือไหม? กำลังต้องการเลย!",
+        "id": "Ada sisa <ITEM> nggak? Aku lagi butuh nih!",
+        "en": "Do you have any spare <ITEM>? I really need some!"
+      },
+      "aliases": [
+        "求<ITEM>",
+        "收<ITEM>",
+        "有多余<ITEM>吗"
+      ]
+    },
+    {
+      "id": "rag_slot_tr_02",
+      "category": "Chợ Xanh & Trao đổi",
+      "featured": false,
+      "has_slot": true,
+      "texts": {
+        "vi": "Cho mình đổi <ITEM> nhé!",
+        "zh-CN": "我想跟你交换<ITEM>可以吗？",
+        "zh-TW": "我想跟你交換<ITEM>可以嗎？",
+        "ja": "<ITEM>と交換できますか？",
+        "ko": "<ITEM> 교환 가능할까요?",
+        "th": "ขอแลก<ITEM>ได้ไหม?",
+        "id": "Boleh tuker sama <ITEM> nggak?",
+        "en": "Can we trade for <ITEM>?"
+      },
+      "aliases": [
+        "换<ITEM>",
+        "交换<ITEM>"
+      ]
+    },
+    {
+      "id": "rag_slot_tr_03",
+      "category": "Chợ Xanh & Trao đổi",
+      "featured": false,
+      "has_slot": true,
+      "texts": {
+        "vi": "Nấu món <ITEM> cần nguyên liệu gì vậy?",
+        "zh-CN": "<ITEM>这道菜需要什么食材呀？",
+        "zh-TW": "<ITEM>這道菜需要什麼食材呀？",
+        "ja": "<ITEM>のレシピはどんな材料がいりますか？",
+        "ko": "<ITEM> 요리는 재료가 뭐 필요해요?",
+        "th": "<ITEM>ใช้ส่วนผสมอะไรทำเหรอ?",
+        "id": "Resep <ITEM> butuh bahan apa aja ya?",
+        "en": "What ingredients do you need for <ITEM>?"
+      },
+      "aliases": [
+        "<ITEM>怎么煮",
+        "<ITEM>食材",
+        "<ITEM>配方"
+      ]
+    },
+    {
+      "id": "rag_slot_tr_04",
+      "category": "Chợ Xanh & Trao đổi",
+      "featured": false,
+      "has_slot": true,
+      "texts": {
+        "vi": "Mình vừa nấu xong <ITEM>, tặng bạn ăn thử nè!",
+        "zh-CN": "我刚做好<ITEM>，分你一份尝尝~",
+        "zh-TW": "我剛做好<ITEM>，分你一份嚐嚐~",
+        "ja": "<ITEM>作ったから食べてみてね！",
+        "ko": "<ITEM> 방금 만들었어요, 드셔보세요!",
+        "th": "เพิ่งทำ<ITEM>เสร็จ เอาไปชิมนะ!",
+        "id": "Baru mateng nih <ITEM>, cobain yuk!",
+        "en": "Just cooked some <ITEM>, here try one!"
+      },
+      "aliases": [
+        "做了<ITEM>"
+      ]
+    },
+    {
+      "id": "rag_slot_tr_05",
+      "category": "Chợ Xanh & Trao đổi",
+      "featured": false,
+      "has_slot": true,
+      "texts": {
+        "vi": "Mua <ITEM> ở đâu thế bạn?",
+        "zh-CN": "<ITEM>在哪里可以买到呀？",
+        "zh-TW": "<ITEM>在哪裡可以買到呀？",
+        "ja": "<ITEM>はどこで買えますか？",
+        "ko": "<ITEM>는 어디서 사나요?",
+        "th": "<ITEM>ซื้อได้ที่ไหนเหรอ?",
+        "id": "Beli <ITEM> di mana ya?",
+        "en": "Where can I buy <ITEM>?"
+      },
+      "aliases": [
+        "<ITEM>在哪买"
+      ]
+    },
+    {
+      "id": "rag_slot_tr_06",
+      "category": "Chợ Xanh & Trao đổi",
+      "featured": false,
+      "has_slot": true,
+      "texts": {
+        "vi": "Quà yêu thích của <ITEM> là gì vậy?",
+        "zh-CN": "<ITEM>最喜欢的礼物是什么呀？",
+        "zh-TW": "<ITEM>最喜歡的禮物是什麼呀？",
+        "ja": "<ITEM>の好きなプレゼントは何ですか？",
+        "ko": "<ITEM>이 좋아하는 선물이 뭐예요?",
+        "th": "<ITEM>ชอบของขวัญอะไรเหรอ?",
+        "id": "Hadiah favoritnya <ITEM> apa ya?",
+        "en": "What's <ITEM>'s favorite gift?"
+      },
+      "aliases": [
+        "<ITEM>喜欢什么"
+      ]
+    },
+    {
+      "id": "rag_slot_tr_07",
+      "category": "Chợ Xanh & Trao đổi",
+      "featured": false,
+      "has_slot": true,
+      "texts": {
+        "vi": "Hôm nay shop có bán <ITEM> đó!",
+        "zh-CN": "今天商店里刷出<ITEM>啦！",
+        "zh-TW": "今天商店裡刷出<ITEM>啦！",
+        "ja": "今日のショップに<ITEM>が出てるよ！",
+        "ko": "오늘 상점에 <ITEM> 떴어요!",
+        "th": "ร้านค้าวันนี้มี<ITEM>ขายด้วยนะ!",
+        "id": "Di toko hari ini ada <ITEM> lho!",
+        "en": "The shop has <ITEM> today!"
+      },
+      "aliases": [
+        "商店有<ITEM>"
+      ]
+    },
+    {
+      "id": "rag_slot_tr_08",
+      "category": "Chợ Xanh & Trao đổi",
+      "featured": false,
+      "has_slot": true,
+      "texts": {
+        "vi": "Giá <ITEM> hôm nay tăng cao ghê!",
+        "zh-CN": "今天<ITEM>的卖价好高啊！",
+        "zh-TW": "今天<ITEM>的賣價好高啊！",
+        "ja": "今日は<ITEM>の値段がすごく高いね！",
+        "ko": "오늘 <ITEM> 시세가 엄청 높네요!",
+        "th": "วันนี้ราคา<ITEM>สูงมากเลย!",
+        "id": "Harga <ITEM> hari ini tinggi banget!",
+        "en": "<ITEM> is selling for a lot today!"
+      },
+      "aliases": [
+        "<ITEM>价格"
+      ]
+    },
+    {
+      "id": "rag_fs_01",
+      "category": "Câu cá & Bắt bọ & Biển Sao",
+      "featured": false,
+      "has_slot": false,
+      "texts": {
+        "vi": "Đi câu cá chung cho vui không?",
+        "zh-CN": "要不要一起去钓鱼呀？",
+        "zh-TW": "要不要一起去釣魚呀？",
+        "ja": "一緒に釣りしませんか？",
+        "ko": "같이 낚시할래요?",
+        "th": "ไปตกปลาด้วยกันไหม?",
+        "id": "Yuk mancing bareng!",
+        "en": "Wanna go fishing together?"
+      },
+      "aliases": [
+        "一起钓鱼",
+        "钓鱼吗",
+        "釣りしよう",
+        "같이 낚시",
+        "ตกปลา",
+        "mancing",
+        "fishing"
+      ]
+    },
+    {
+      "id": "rag_fs_02",
+      "category": "Câu cá & Bắt bọ & Biển Sao",
+      "featured": false,
+      "has_slot": false,
+      "texts": {
+        "vi": "Chỗ này có bóng cá lớn nè, mau lại câu đi!",
+        "zh-CN": "这边有大鱼影！快过来钓！",
+        "zh-TW": "這邊有大魚影！快過來釣！",
+        "ja": "ここに大きい魚影があるよ！",
+        "ko": "여기에 큰 물고기 그림자 있어요!",
+        "th": "ตรงนี้มีเงาปลาตัวใหญ่ รีบมาตกเร็ว!",
+        "id": "Di sini ada bayangan ikan besar, cepet ke sini!",
+        "en": "There's a huge fish shadow here, come reel it in!"
+      },
+      "aliases": [
+        "大鱼影",
+        "大魚",
+        "大きい魚",
+        "큰 물고기"
+      ]
+    },
+    {
+      "id": "rag_fs_03",
+      "category": "Câu cá & Bắt bọ & Biển Sao",
+      "featured": false,
+      "has_slot": false,
+      "texts": {
+        "vi": "Trời ơi cá hiếm cắn câu mà bị tuột mất rồi!",
+        "zh-CN": "呜呜稀有鱼跑掉了好可惜~",
+        "zh-TW": "嗚嗚稀有魚跑掉了好可惜~",
+        "ja": "レア魚逃げちゃった、悔しい！",
+        "ko": "희귀 물고기 놓쳤어요 아쉽다!",
+        "th": "ปลาหายากหลุดไปแล้ว เสียดายจัง!",
+        "id": "Yah ikan langkanya lepas, sayang banget!",
+        "en": "Aww the rare fish got away!"
+      },
+      "aliases": [
+        "鱼跑了",
+        "逃掉了"
+      ]
+    },
+    {
+      "id": "rag_fs_04",
+      "category": "Câu cá & Bắt bọ & Biển Sao",
+      "featured": false,
+      "has_slot": false,
+      "texts": {
+        "vi": "Cẩn thận nhé, chạy nhanh quá là làm bay bọ đó!",
+        "zh-CN": "小心别跑太快，会把虫子吓跑哦！",
+        "zh-TW": "小心別跑太快，會把蟲子嚇跑喔！",
+        "ja": "走ると虫が逃げちゃうからそっと近づいてね！",
+        "ko": "뛰면 벌레 도망가니까 천천히 걸으세요!",
+        "th": "ระวังนะ วิ่งเร็วเดี๋ยวแมลงบินหนีหมด!",
+        "id": "Jangan lari ya, nanti serangganya kabur!",
+        "en": "Walk slowly so we don't scare the bugs away!"
+      },
+      "aliases": [
+        "吓跑虫子",
+        "别跑",
+        "scare bug"
+      ]
+    },
+    {
+      "id": "rag_fs_05",
+      "category": "Câu cá & Bắt bọ & Biển Sao",
+      "featured": false,
+      "has_slot": false,
+      "texts": {
+        "vi": "Đi Biển Sao săn cá và côn trùng hiếm không?",
+        "zh-CN": "要不要一起出海去星海找稀有生物？",
+        "zh-TW": "要不要一起出海去星海找稀有生物？",
+        "ja": "一緒に星海へ探検に行きませんか？",
+        "ko": "같이 별바다 탐험 가실래요?",
+        "th": "ไปทะเลดาวหาสัตว์หายากด้วยกันไหม?",
+        "id": "Yuk jalan ke Starsea cari makhluk langka!",
+        "en": "Wanna head out to the Starsea together?"
+      },
+      "aliases": [
+        "星海",
+        "出海",
+        "星海探险",
+        "별바다",
+        "starsea"
+      ]
+    },
+    {
+      "id": "rag_fs_06",
+      "category": "Câu cá & Bắt bọ & Biển Sao",
+      "featured": false,
+      "has_slot": false,
+      "texts": {
+        "vi": "Có mưa sao băng kìa! Mau ra ước nguyện đi!",
+        "zh-CN": "下流星雨啦！快去看流星捡星星~",
+        "zh-TW": "下流星雨啦！快去看流星撿星星~",
+        "ja": "流星群が来てるよ！願い事しよう！",
+        "ko": "유성우 내려요! 빨리 소원 빌러 가요!",
+        "th": "ฝนดาวตกมาแล้ว! รีบไปดูดาวกัน!",
+        "id": "Ada hujan meteor nih! Yuk lihat bintang jatuh!",
+        "en": "There's a meteor shower! Let's catch shooting stars!"
+      },
+      "aliases": [
+        "流星雨",
+        "流星",
+        "流星群",
+        "유성우",
+        "shooting star"
+      ]
+    },
+    {
+      "id": "rag_fs_07",
+      "category": "Câu cá & Bắt bọ & Biển Sao",
+      "featured": false,
+      "has_slot": false,
+      "texts": {
+        "vi": "Ở bãi biển hôm nay có nhiều vỏ sò xịn lắm!",
+        "zh-CN": "今天海边刷了好多贝壳和螃蟹！",
+        "zh-TW": "今天海邊刷了好多貝殼和螃蟹！",
+        "ja": "今日は浜辺に貝殻やカニがいっぱい落ちてるよ！",
+        "ko": "오늘 해변에 조개랑 게가 많네요!",
+        "th": "วันนี้ชายหาดมีเปลือกหอยกับปูเยอะมาก!",
+        "id": "Hari ini di pantai banyak banget kerang dan kepiting!",
+        "en": "Lots of shells and crabs on the beach today!"
+      },
+      "aliases": [
+        "贝壳",
+        "海边",
+        "抓螃蟹"
+      ]
+    },
+    {
+      "id": "rag_fs_08",
+      "category": "Câu cá & Bắt bọ & Biển Sao",
+      "featured": false,
+      "has_slot": false,
+      "texts": {
+        "vi": "Trời đang mưa rồi, dễ câu cá hiếm lắm nè!",
+        "zh-CN": "下雨啦！雨天超容易出稀有鱼！",
+        "zh-TW": "下雨啦！雨天超容易出稀有魚！",
+        "ja": "雨降ってきたね！レア魚狙い目だよ！",
+        "ko": "비 오네요! 비 올 때 희귀 물고기 잘 나와요!",
+        "th": "ฝนตกแล้ว ปลาหายากออกง่ายมาก!",
+        "id": "Lagi hujan nih, cocok banget buat cari ikan langka!",
+        "en": "It's raining! Great time to hunt rain-only fish!"
+      },
+      "aliases": [
+        "下雨了",
+        "雨天鱼",
+        "raining"
+      ]
+    },
+    {
+      "id": "rag_fs_09",
+      "category": "Câu cá & Bắt bọ & Biển Sao",
+      "featured": false,
+      "has_slot": false,
+      "texts": {
+        "vi": "Ban đêm có đom đóm với côn trùng hiếm xuất hiện đó!",
+        "zh-CN": "晚上了，可以去抓萤火虫和夜行虫啦~",
+        "zh-TW": "晚上了，可以去抓螢火蟲和夜行蟲啦~",
+        "ja": "夜になったから限定ムシ捕まえに行こう！",
+        "ko": "밤이라서 야간 곤충 잡기 좋아요!",
+        "th": "กลางคืนแล้ว แมลงกลางคืนออกมาเพียบเลย!",
+        "id": "Sudah malam nih, serangga malam mulai keluar!",
+        "en": "It's nighttime, time to catch night creatures!"
+      },
+      "aliases": [
+        "晚上抓虫",
+        "夜行虫"
+      ]
+    },
+    {
+      "id": "rag_fs_10",
+      "category": "Câu cá & Bắt bọ & Biển Sao",
+      "featured": false,
+      "has_slot": false,
+      "texts": {
+        "vi": "Mình câu được cá vàng siêu hiếm luôn nè!",
+        "zh-CN": "我钓到金色传说鱼啦！！太欧了！",
+        "zh-TW": "我釣到金色傳說魚啦！！太歐了！",
+        "ja": "金レアの魚釣れたー！！",
+        "ko": "황금 희귀 물고기 낚았어요!!",
+        "th": "ตกได้ปลาทองหายากแล้ว!!",
+        "id": "Aku dapet ikan emas super langka dong!",
+        "en": "I just caught a super rare golden fish!"
+      },
+      "aliases": [
+        "金鱼",
+        "传说鱼",
+        "金色鱼"
+      ]
+    },
+    {
+      "id": "rag_fs_11",
+      "category": "Câu cá & Bắt bọ & Biển Sao",
+      "featured": false,
+      "has_slot": false,
+      "texts": {
+        "vi": "Hòn đảo này ở Biển Sao đẹp quá trời!",
+        "zh-CN": "星海这个小岛风景也太美了吧！",
+        "zh-TW": "星海這個小島風景也太美了吧！",
+        "ja": "星海のこの島すごく景色がきれいだね！",
+        "ko": "별바다 이 섬 풍경 진짜 좋네요!",
+        "th": "เกาะนี้ในทะเลดาววิวสวยมากเลย!",
+        "id": "Pulau di Starsea ini pemandangannya indah banget!",
+        "en": "This Starsea island is so scenic!"
+      },
+      "aliases": [
+        "星海岛"
+      ]
+    },
+    {
+      "id": "rag_fs_12",
+      "category": "Câu cá & Bắt bọ & Biển Sao",
+      "featured": false,
+      "has_slot": false,
+      "texts": {
+        "vi": "Chế thêm cần câu/vợt mới rồi đi tiếp nha!",
+        "zh-CN": "我先修一下工具再继续抓~",
+        "zh-TW": "我先修一下工具再繼續抓~",
+        "ja": "道具クラフトし直してから続けよう！",
+        "ko": "도구 좀 만들고 다시 갈게요!",
+        "th": "ขอคราฟเครื่องมือใหม่แป๊บนะ!",
+        "id": "Aku bikin alat baru dulu baru lanjut ya!",
+        "en": "Gonna craft a fresh tool then keep going!"
+      },
+      "aliases": [
+        "修工具",
+        "鱼竿坏了"
+      ]
+    },
+    {
+      "id": "rag_fs_13",
+      "category": "Câu cá & Bắt bọ & Biển Sao",
+      "featured": false,
+      "has_slot": false,
+      "texts": {
+        "vi": "Cảm ơn bạn đã dẫn mình đi khám phá Biển Sao!",
+        "zh-CN": "谢谢你带我一起逛星海呀！",
+        "zh-TW": "謝謝你帶我一起逛星海呀！",
+        "ja": "星海案内してくれてありがとう！",
+        "ko": "별바다 데려다주셔서 감사해요!",
+        "th": "ขอบคุณที่พาไปเที่ยวทะเลดาวนะ!",
+        "id": "Makasih sudah diajak keliling Starsea!",
+        "en": "Thanks for exploring the Starsea with me!"
+      },
+      "aliases": [
+        "带逛星海"
+      ]
+    },
+    {
+      "id": "rag_fs_14",
+      "category": "Câu cá & Bắt bọ & Biển Sao",
+      "featured": false,
+      "has_slot": false,
+      "texts": {
+        "vi": "Hồ cá trên đảo bạn nhìn chill thật sự!",
+        "zh-CN": "你岛上的钓鱼点布置得好惬意啊！",
+        "zh-TW": "你島上的釣魚點布置得好愜意啊！",
+        "ja": "この釣りスポットすごく癒やされるね！",
+        "ko": "여기 낚시터 분위기 너무 좋아요!",
+        "th": "มุมตกปลาตรงนี้ชิลล์มากเลย!",
+        "id": "Spot mancing di sini adem banget!",
+        "en": "This fishing spot feels so peaceful!"
+      },
+      "aliases": [
+        "钓鱼点"
+      ]
+    },
+    {
+      "id": "rag_slot_fs_01",
+      "category": "Câu cá & Bắt bọ & Biển Sao",
+      "featured": false,
+      "has_slot": true,
+      "texts": {
+        "vi": "Bắt con <ITEM> ở đâu vậy bạn?",
+        "zh-CN": "请问<ITEM>在哪里可以抓到/钓到呀？",
+        "zh-TW": "請問<ITEM>在哪裡可以抓到/釣到呀？",
+        "ja": "<ITEM>はどこで捕まえられますか？",
+        "ko": "<ITEM>는 어디서 잡을 수 있나요?",
+        "th": "<ITEM>จับได้ที่ไหนเหรอ?",
+        "id": "Nangkep <ITEM> di mana ya?",
+        "en": "Where can I catch <ITEM>?"
+      },
+      "aliases": [
+        "<ITEM>在哪钓",
+        "<ITEM>在哪抓",
+        "where <ITEM>"
+      ]
+    },
+    {
+      "id": "rag_slot_fs_02",
+      "category": "Câu cá & Bắt bọ & Biển Sao",
+      "featured": false,
+      "has_slot": true,
+      "texts": {
+        "vi": "Mình vừa bắt được <ITEM> luôn nè!",
+        "zh-CN": "我刚刚抓到/钓到<ITEM>啦！",
+        "zh-TW": "我剛剛抓到/釣到<ITEM>啦！",
+        "ja": "今<ITEM>を捕まえたよ！",
+        "ko": "방금 <ITEM> 잡았어요!",
+        "th": "เพิ่งจับ<ITEM>ได้เลย!",
+        "id": "Aku baru aja dapet <ITEM> nih!",
+        "en": "I just caught <ITEM>!"
+      },
+      "aliases": [
+        "抓到<ITEM>",
+        "钓到<ITEM>"
+      ]
+    },
+    {
+      "id": "rag_slot_fs_03",
+      "category": "Câu cá & Bắt bọ & Biển Sao",
+      "featured": false,
+      "has_slot": true,
+      "texts": {
+        "vi": "<ITEM> chỉ ra vào ban đêm thôi đó.",
+        "zh-CN": "<ITEM>好像只在晚上出现哦。",
+        "zh-TW": "<ITEM>好像只在晚上出現喔。",
+        "ja": "<ITEM>は夜にしか出ないみたいだよ。",
+        "ko": "<ITEM>는 밤에만 나오는 것 같아요.",
+        "th": "<ITEM>ออกเฉพาะตอนกลางคืนนะ",
+        "id": "<ITEM> kayaknya cuma keluar pas malam deh.",
+        "en": "<ITEM> only appears at night."
+      },
+      "aliases": [
+        "<ITEM>晚上"
+      ]
+    },
+    {
+      "id": "rag_slot_fs_04",
+      "category": "Câu cá & Bắt bọ & Biển Sao",
+      "featured": false,
+      "has_slot": true,
+      "texts": {
+        "vi": "Trời mưa mới dễ gặp <ITEM> nha!",
+        "zh-CN": "下雨天更容易遇到<ITEM>哦~",
+        "zh-TW": "下雨天更容易遇到<ITEM>喔~",
+        "ja": "雨の日だと<ITEM>が出やすいよ！",
+        "ko": "비 오는 날에 <ITEM>가 잘 나와요!",
+        "th": "วันฝนตกจะเจอ<ITEM>ง่ายกว่านะ!",
+        "id": "Pas hujan lebih gampang ketemu <ITEM>!",
+        "en": "It's easier to find <ITEM> when it rains!"
+      },
+      "aliases": [
+        "<ITEM>下雨"
+      ]
+    },
+    {
+      "id": "rag_slot_fs_05",
+      "category": "Câu cá & Bắt bọ & Biển Sao",
+      "featured": false,
+      "has_slot": true,
+      "texts": {
+        "vi": "Mình đang săn <ITEM> ở Biển Sao nè.",
+        "zh-CN": "我正在星海找<ITEM>呢！",
+        "zh-TW": "我正在星海找<ITEM>呢！",
+        "ja": "今、星海で<ITEM>を探してるよ！",
+        "ko": "지금 별바다에서 <ITEM> 찾는 중이에요!",
+        "th": "กำลังหา<ITEM>อยู่ที่ทะเลดาว!",
+        "id": "Aku lagi nyari <ITEM> di Starsea nih!",
+        "en": "I'm hunting for <ITEM> in the Starsea!"
+      },
+      "aliases": [
+        "星海找<ITEM>"
+      ]
+    },
+    {
+      "id": "rag_slot_fs_06",
+      "category": "Câu cá & Bắt bọ & Biển Sao",
+      "featured": false,
+      "has_slot": true,
+      "texts": {
+        "vi": "Đổi <ITEM> lấy vật phẩm khác không?",
+        "zh-CN": "你有多的<ITEM>可以换吗？",
+        "zh-TW": "你有多的<ITEM>可以換嗎？",
+        "ja": "余ってる<ITEM>交換できますか？",
+        "ko": "남는 <ITEM> 교환 가능할까요?",
+        "th": "มี<ITEM>เหลือแลกกันไหม?",
+        "id": "Ada sisa <ITEM> buat tukeran nggak?",
+        "en": "Got a spare <ITEM> to trade?"
+      },
+      "aliases": [
+        "换<ITEM>"
+      ]
+    },
+    {
+      "id": "rag_slot_fs_07",
+      "category": "Câu cá & Bắt bọ & Biển Sao",
+      "featured": false,
+      "has_slot": true,
+      "texts": {
+        "vi": "<ITEM> bán được nhiều Xu lắm nha!",
+        "zh-CN": "<ITEM>卖价超级高哦！",
+        "zh-TW": "<ITEM>賣價超級高喔！",
+        "ja": "<ITEM>はすごく高く売れるよ！",
+        "ko": "<ITEM> 엄청 비싸게 팔려요!",
+        "th": "<ITEM>ขายได้ราคาดีมากเลยนะ!",
+        "id": "<ITEM> harga jualnya mahal banget lho!",
+        "en": "<ITEM> sells for a ton of coins!"
+      },
+      "aliases": [
+        "<ITEM>很值钱"
+      ]
+    },
+    {
+      "id": "rag_slot_fs_08",
+      "category": "Câu cá & Bắt bọ & Biển Sao",
+      "featured": false,
+      "has_slot": true,
+      "texts": {
+        "vi": "Mình chưa có <ITEM> trong bộ sưu tập luôn.",
+        "zh-CN": "我图鉴里还缺<ITEM>呢~",
+        "zh-TW": "我圖鑑裡還缺<ITEM>呢~",
+        "ja": "図鑑に<ITEM>がまだ埋まってないんだ。",
+        "ko": "도감에 <ITEM> 아직 없어요.",
+        "th": "สมุดสะสมยังขาด<ITEM>อยู่เลย",
+        "id": "Di ensiklopedia aku belum punya <ITEM> nih.",
+        "en": "I'm still missing <ITEM> in my collection!"
+      },
+      "aliases": [
+        "图鉴缺<ITEM>"
+      ]
+    },
+    {
+      "id": "rag_ph_01",
+      "category": "Khen đảo & Chụp ảnh",
+      "featured": true,
+      "has_slot": false,
+      "texts": {
+        "vi": "Đảo của bạn trang trí xinh quá trời!",
+        "zh-CN": "你的岛布置得好漂亮呀！",
+        "zh-TW": "你的島布置得好漂亮呀！",
+        "ja": "あなたの島、すごく可愛いですね！",
+        "ko": "섬 너무 예쁘게 꾸미셨어요!",
+        "th": "เกาะเธอแต่งสวยมากเลย!",
+        "id": "Pulaumu keren dan cantik banget!",
+        "en": "Your island is decorated so beautifully!"
+      },
+      "aliases": [
+        "岛好漂亮",
+        "岛好看",
+        "布置好看",
+        "可愛い島",
+        "섬 예쁘다",
+        "เกาะสวย",
+        "pulau cantik",
+        "nice island"
+      ]
+    },
+    {
+      "id": "rag_ph_02",
+      "category": "Khen đảo & Chụp ảnh",
+      "featured": false,
+      "has_slot": false,
+      "texts": {
+        "vi": "Chụp chung 1 tấm ảnh kỷ niệm nhé!",
+        "zh-CN": "我们来一起合张影吧！",
+        "zh-TW": "我們來一起合張影吧！",
+        "ja": "一緒に記念写真を撮りませんか？",
+        "ko": "같이 사진 한 장 찍을까요?",
+        "th": "ถ่ายรูปคู่ด้วยกันสักรูปไหม?",
+        "id": "Yuk foto bareng buat kenang-kenangan!",
+        "en": "Let's take a photo together!"
+      },
+      "aliases": [
+        "合张影",
+        "拍照",
+        "合照",
+        "記念写真",
+        "사진 찍자",
+        "ถ่ายรูป",
+        "foto bareng",
+        "take a photo"
+      ]
+    },
+    {
+      "id": "rag_ph_03",
+      "category": "Khen đảo & Chụp ảnh",
+      "featured": false,
+      "has_slot": false,
+      "texts": {
+        "vi": "Bộ đồ nhân vật của bạn phối dễ thương xỉu!",
+        "zh-CN": "你的穿搭好好看呀，好可爱！",
+        "zh-TW": "你的穿搭好好看呀，好可愛！",
+        "ja": "コーデすごく似合ってて可愛い！",
+        "ko": "코디가 너무 예쁘고 잘 어울려요!",
+        "th": "ชุดแต่งตัวน่ารักมากเลย!",
+        "id": "Outfit kamu lucu banget cocok parah!",
+        "en": "Your outfit is so cute and stylish!"
+      },
+      "aliases": [
+        "穿搭好看",
+        "衣服好看",
+        "コーデ可愛い",
+        "코디 예뻐요",
+        "cute outfit"
+      ]
+    },
+    {
+      "id": "rag_ph_04",
+      "category": "Khen đảo & Chụp ảnh",
+      "featured": false,
+      "has_slot": false,
+      "texts": {
+        "vi": "Góc này lên hình đẹp mê ly luôn!",
+        "zh-CN": "这个角度拍照绝了！",
+        "zh-TW": "這個角度拍照絕了！",
+        "ja": "ここすごく映えるスポットだね！",
+        "ko": "여기 완전 포토존이에요!",
+        "th": "มุมนี้ถ่ายรูปสวยสุดๆ เลย!",
+        "id": "Spot ini bagus banget buat foto!",
+        "en": "This spot is so photogenic!"
+      },
+      "aliases": [
+        "绝了",
+        "角度绝了",
+        "映える",
+        "포토존"
+      ]
+    },
+    {
+      "id": "rag_ph_05",
+      "category": "Khen đảo & Chụp ảnh",
+      "featured": false,
+      "has_slot": false,
+      "texts": {
+        "vi": "Chuẩn bị nhé: 3... 2... 1... cười lên!",
+        "zh-CN": "准备咯，3、2、1，笑一个！",
+        "zh-TW": "準備囉，3、2、1，笑一個！",
+        "ja": "いくよ〜！3、2、1、はいチーズ！",
+        "ko": "자 찍습니다! 하나, 둘, 셋, 김치!",
+        "th": "พร้อมนะ 3 2 1 ยิ้มจ้า!",
+        "id": "Siap ya! 3, 2, 1, senyum!",
+        "en": "Ready? 3, 2, 1, smile!"
+      },
+      "aliases": [
+        "321",
+        "笑一个",
+        "はいチーズ",
+        "smile"
+      ]
+    },
+    {
+      "id": "rag_ph_06",
+      "category": "Khen đảo & Chụp ảnh",
+      "featured": false,
+      "has_slot": false,
+      "texts": {
+        "vi": "Kiểu tóc mới của bạn xinh quá!",
+        "zh-CN": "你的新发型超适合你！",
+        "zh-TW": "你的新髮型超適合你！",
+        "ja": "その髪型すごく似合ってるよ！",
+        "ko": "새 헤어스타일 진짜 잘 어울려요!",
+        "th": "ทรงผมใหม่เข้ากับเธอมากเลย!",
+        "id": "Gaya rambut barumu cocok banget!",
+        "en": "Your new hairstyle looks amazing on you!"
+      },
+      "aliases": [
+        "新发型",
+        "髪型"
+      ]
+    },
+    {
+      "id": "rag_ph_07",
+      "category": "Khen đảo & Chụp ảnh",
+      "featured": false,
+      "has_slot": false,
+      "texts": {
+        "vi": "Mình xin học hỏi cách bố trí góc vườn này nhé!",
+        "zh-CN": "这片花园的设计太棒了，我也想学！",
+        "zh-TW": "這片花園的設計太棒了，我也想學！",
+        "ja": "このお庭のレイアウト参考にさせてね！",
+        "ko": "이 정원 배치 너무 좋아서 참고하고 싶어요!",
+        "th": "จัดสวนสวยมากเลย ขอก๊อปไอเดียหน่อยนะ!",
+        "id": "Desain tamanmu keren banget, aku boleh nyontek ide?",
+        "en": "Love this garden layout, mind if I take inspiration?"
+      },
+      "aliases": [
+        "设计很棒",
+        "参考にさせて"
+      ]
+    },
+    {
+      "id": "rag_ph_08",
+      "category": "Khen đảo & Chụp ảnh",
+      "featured": false,
+      "has_slot": false,
+      "texts": {
+        "vi": "Làm động tác vẫy tay dễ thương nè!",
+        "zh-CN": "一起做个可爱的动作吧~",
+        "zh-TW": "一起做個可愛的動作吧~",
+        "ja": "お揃いのエモートしよう！",
+        "ko": "같이 귀여운 이모트 해요!",
+        "th": "ทำท่าทางน่ารักๆ พร้อมกันไหม?",
+        "id": "Yuk pakai emote bareng!",
+        "en": "Let's do a cute emote together!"
+      },
+      "aliases": [
+        "做动作",
+        "エモート",
+        "emote"
+      ]
+    },
+    {
+      "id": "rag_ph_09",
+      "category": "Khen đảo & Chụp ảnh",
+      "featured": false,
+      "has_slot": false,
+      "texts": {
+        "vi": "Ánh hoàng hôn ở đảo bạn đẹp xỉu!",
+        "zh-CN": "你岛上的夕阳光影太治愈了！",
+        "zh-TW": "你島上的夕陽光影太治癒了！",
+        "ja": "夕焼けがすごくきれいで癒やされるね。",
+        "ko": "노을이 너무 예쁘고 힐링돼요.",
+        "th": "แสงเย็นเกาะนี้สวยมาก ฮีลใจสุดๆ!",
+        "id": "Sunset di pulaumu estetik dan adem banget!",
+        "en": "The sunset on your island is so healing!"
+      },
+      "aliases": [
+        "夕阳",
+        "治愈"
+      ]
+    },
+    {
+      "id": "rag_ph_10",
+      "category": "Khen đảo & Chụp ảnh",
+      "featured": false,
+      "has_slot": false,
+      "texts": {
+        "vi": "Cảm ơn bạn vì lời khen nha, ngại quá trời!",
+        "zh-CN": "谢谢夸奖啦，好开心~",
+        "zh-TW": "謝謝誇獎啦，好開心~",
+        "ja": "褒めてくれてありがとう、嬉しい！",
+        "ko": "칭찬해 주셔서 감사해요, 기분 좋네요!",
+        "th": "ขอบคุณที่ชมนะ เขินเลย!",
+        "id": "Makasih pujiannya ya, jadi seneng deh!",
+        "en": "Aww thanks for the compliment!"
+      },
+      "aliases": [
+        "谢谢夸奖",
+        "嬉しい"
+      ]
+    },
+    {
+      "id": "rag_ph_11",
+      "category": "Khen đảo & Chụp ảnh",
+      "featured": false,
+      "has_slot": false,
+      "texts": {
+        "vi": "Cảnh biển ở đây thơ mộng thật sự!",
+        "zh-CN": "这里的海景好梦幻啊！",
+        "zh-TW": "這裡的海景好夢幻啊！",
+        "ja": "海の景色がとてもロマンチックだね。",
+        "ko": "바다 풍경이 진짜 몽환적이네요.",
+        "th": "วิวทะเลตรงนี้สวยฝันเลย!",
+        "id": "Pemandangan lautnya cakep banget!",
+        "en": "The ocean view here is so dreamy!"
+      },
+      "aliases": [
+        "海景"
+      ]
+    },
+    {
+      "id": "rag_ph_12",
+      "category": "Khen đảo & Chụp ảnh",
+      "featured": false,
+      "has_slot": false,
+      "texts": {
+        "vi": "Chụp xong nhớ gửi xem chung nhé!",
+        "zh-CN": "拍得好好看呀，留作纪念！",
+        "zh-TW": "拍得好好看呀，留作紀念！",
+        "ja": "すごくいい写真撮れたね！",
+        "ko": "사진 진짜 잘 나왔어요!",
+        "th": "รูปออกมาสวยมากเลย!",
+        "id": "Hasil fotonya bagus banget nih!",
+        "en": "That photo turned out so great!"
+      },
+      "aliases": [
+        "拍得好看"
+      ]
+    },
+    {
+      "id": "rag_ph_13",
+      "category": "Khen đảo & Chụp ảnh",
+      "featured": false,
+      "has_slot": false,
+      "texts": {
+        "vi": "Mình vừa đổi giao diện phòng xong, qua xem thử đi!",
+        "zh-CN": "我刚装修完新房间，快来看看~",
+        "zh-TW": "我剛裝修完新房間，快來看看~",
+        "ja": "お部屋の模様替え終わったから見てね！",
+        "ko": "방 인테리어 새로 했어요, 구경 오세요!",
+        "th": "เพิ่งแต่งห้องเสร็จใหม่ มาดูสิ!",
+        "id": "Aku baru selesai dekor kamar, yuk lihat!",
+        "en": "Just finished redecorating my room, come check it out!"
+      },
+      "aliases": [
+        "装修完"
+      ]
+    },
+    {
+      "id": "rag_ph_14",
+      "category": "Khen đảo & Chụp ảnh",
+      "featured": false,
+      "has_slot": false,
+      "texts": {
+        "vi": "Đèn lồng ban đêm lung linh quá!",
+        "zh-CN": "晚上点上灯氛围感拉满啦！",
+        "zh-TW": "晚上點上燈氛圍感拉滿啦！",
+        "ja": "夜のライトアップ雰囲気最高だね！",
+        "ko": "밤에 조명 켜니까 분위기 대박이네요!",
+        "th": "เปิดไฟตอนกลางคืนบรรยากาศดีสุดๆ!",
+        "id": "Pas malam lampunya bikin suasana makin cantik!",
+        "en": "The nighttime lights give such a magical vibe!"
+      },
+      "aliases": [
+        "氛围感",
+        "灯光"
+      ]
+    },
+    {
+      "id": "rag_ph_15",
+      "category": "Khen đảo & Chụp ảnh",
+      "featured": false,
+      "has_slot": false,
+      "texts": {
+        "vi": "Màu hoa với màu nhà phối hợp đỉnh ghê!",
+        "zh-CN": "花色和房子配色搭得真好！",
+        "zh-TW": "花色和房子配色搭得真好！",
+        "ja": "お花とお家の色の組み合わせが完璧だね！",
+        "ko": "꽃 색이랑 집 색깔 조합이 완벽해요!",
+        "th": "สีดอกไม้กับสีบ้านเข้ากันเป๊ะเลย!",
+        "id": "Kombinasi warna bunga dan rumahmu pas banget!",
+        "en": "The flower and house color palette matches so well!"
+      },
+      "aliases": [
+        "配色"
+      ]
+    },
+    {
+      "id": "rag_ph_16",
+      "category": "Khen đảo & Chụp ảnh",
+      "featured": false,
+      "has_slot": false,
+      "texts": {
+        "vi": "Hôm nay gặp bạn vui quá, đúng là kỷ niệm đẹp!",
+        "zh-CN": "今天和你一起玩超开心的！",
+        "zh-TW": "今天和你一起玩超開心的！",
+        "ja": "今日は一緒に遊べてすごく楽しかったよ！",
+        "ko": "오늘 같이 놀아서 너무 재밌었어요!",
+        "th": "วันนี้เล่นด้วยกันสนุกมากเลยนะ!",
+        "id": "Hari ini seru banget main bareng kamu!",
+        "en": "Had such a lovely time hanging out with you today!"
+      },
+      "aliases": [
+        "超开心",
+        "楽しかった"
+      ]
+    },
+    {
+      "id": "rag_pm_01",
+      "category": "Xin phép & Cây đặc biệt",
+      "featured": false,
+      "has_slot": false,
+      "texts": {
+        "vi": "Cho mình xin phép hái chút trái cây nhé?",
+        "zh-CN": "请问可以摘一点树上的果子吗？",
+        "zh-TW": "請問可以摘一點樹上的果子嗎？",
+        "ja": "木の実を少しだけ分けてもらえますか？",
+        "ko": "나무 열매 조금만 따도 될까요?",
+        "th": "ขอเก็บผลไม้นิดหน่อยได้ไหม?",
+        "id": "Boleh aku petik buah sedikit nggak?",
+        "en": "May I pick a few fruits from your trees?"
+      },
+      "aliases": [
+        "摘果子",
+        "木の実",
+        "pick fruit"
+      ]
+    },
+    {
+      "id": "rag_pm_02",
+      "category": "Xin phép & Cây đặc biệt",
+      "featured": false,
+      "has_slot": false,
+      "texts": {
+        "vi": "Cứ hái thoải mái đi, không cần ngại đâu!",
+        "zh-CN": "随便摘不用客气哦~",
+        "zh-TW": "隨便摘不用客氣喔~",
+        "ja": "どうぞ自由に取って大丈夫だよ！",
+        "ko": "편하게 따 가세요!",
+        "th": "เก็บได้เลยตามสบายจ้า!",
+        "id": "Ambil aja bebas kok, santai!",
+        "en": "Help yourself, feel free to take some!"
+      },
+      "aliases": [
+        "随便摘",
+        "どうぞ自由に"
+      ]
+    },
+    {
+      "id": "rag_pm_03",
+      "category": "Xin phép & Cây đặc biệt",
+      "featured": false,
+      "has_slot": false,
+      "texts": {
+        "vi": "Xin lỗi nha, cây này mình đang để dành làm Quả Vương!",
+        "zh-CN": "不好意思，这棵是在养果王的别摘哦~",
+        "zh-TW": "不好意思，這棵是在養果王的別摘喔~",
+        "ja": "ごめんね、この木は果王狙いなので残してもらえると嬉しい！",
+        "ko": "죄송한데 이 나무는 왕열매 키우는 중이라 남겨주세요!",
+        "th": "ขอโทษนะ ต้นนี้กำลังทำผลไม้วังอยู่ อย่าเพิ่งเก็บนะ!",
+        "id": "Maaf ya, pohon ini lagi dibikin buah raja jadi jangan dipetik!",
+        "en": "Sorry, please leave this tree alone — I'm growing a King Fruit!"
+      },
+      "aliases": [
+        "在养果王",
+        "果王",
+        "king fruit"
+      ]
+    },
+    {
+      "id": "rag_pm_04",
+      "category": "Xin phép & Cây đặc biệt",
+      "featured": false,
+      "has_slot": false,
+      "texts": {
+        "vi": "Ồ! Chỗ này mọc ra Quả Vương rồi nè!",
+        "zh-CN": "哇！这里长出果王啦！",
+        "zh-TW": "哇！這裡長出果王啦！",
+        "ja": "わぁ！ここに果王がなってるよ！",
+        "ko": "우와! 여기 왕열매 열렸네요!",
+        "th": "ว้าว! ตรงนี้มีผลไม้วังออกแล้ว!",
+        "id": "Wah! Di sini tumbuh buah raja nih!",
+        "en": "Whoa! A King Fruit spawned right here!"
+      },
+      "aliases": [
+        "长出果王",
+        "果王了"
+      ]
+    },
+    {
+      "id": "rag_pm_05",
+      "category": "Xin phép & Cây đặc biệt",
+      "featured": false,
+      "has_slot": false,
+      "texts": {
+        "vi": "Chúc mừng bạn ra được Vua Hoán Thải cực hiếm!",
+        "zh-CN": "恭喜你种出超稀有的焕彩果王！",
+        "zh-TW": "恭喜你種出超稀有的煥彩果王！",
+        "ja": "超レアな焕彩果王おめでとう！",
+        "ko": "초희귀 왕열매 축하해요!",
+        "th": "ยินดีด้วยนะ ได้ผลไม้วังหายากสุดๆ!",
+        "id": "Selamat dapet buah raja super langka!",
+        "en": "Congrats on the super rare Chromatic King Fruit!"
+      },
+      "aliases": [
+        "焕彩果王",
+        "煥彩"
+      ]
+    },
+    {
+      "id": "rag_pm_06",
+      "category": "Xin phép & Cây đặc biệt",
+      "featured": false,
+      "has_slot": false,
+      "texts": {
+        "vi": "Mình xin phép nhổ giúp đám cỏ dại nhé!",
+        "zh-CN": "我顺便帮你拔一下杂草吧~",
+        "zh-TW": "我順便幫你拔一下雜草吧~",
+        "ja": "雑草もついでに抜いておくね！",
+        "ko": "잡초도 같이 뽑아드릴게요!",
+        "th": "เดี๋ยวช่วยถอนหญ้าให้นะ!",
+        "id": "Sekalian aku bantuin cabut rumput liar ya!",
+        "en": "I'll help pull a few weeds too!"
+      },
+      "aliases": [
+        "拔杂草",
+        "雑草"
+      ]
+    },
+    {
+      "id": "rag_pm_07",
+      "category": "Xin phép & Cây đặc biệt",
+      "featured": false,
+      "has_slot": false,
+      "texts": {
+        "vi": "Mình xin phép chặt ít gỗ nhé?",
+        "zh-CN": "请问可以砍一点树枝或木头吗？",
+        "zh-TW": "請問可以砍一點樹枝或木頭嗎？",
+        "ja": "少しだけ木材を集めてもいいですか？",
+        "ko": "나무 조금만 캐도 될까요?",
+        "th": "ขอตัดไม้นิดหน่อยได้ไหม?",
+        "id": "Boleh aku ambil kayu sedikit nggak?",
+        "en": "Can I gather a bit of wood here?"
+      },
+      "aliases": [
+        "砍木头",
+        "木头"
+      ]
+    },
+    {
+      "id": "rag_pm_08",
+      "category": "Xin phép & Cây đặc biệt",
+      "featured": false,
+      "has_slot": false,
+      "texts": {
+        "vi": "Cảm ơn bạn đã nhắc mình trước nha!",
+        "zh-CN": "谢谢你提前告诉我！",
+        "zh-TW": "謝謝你提前告訴我！",
+        "ja": "先に教えてくれてありがとう！",
+        "ko": "미리 알려주셔서 감사해요!",
+        "th": "ขอบคุณที่บอกก่อนนะ!",
+        "id": "Makasih sudah bilang duluan ya!",
+        "en": "Thanks for letting me know beforehand!"
+      },
+      "aliases": [
+        "提前告诉我"
+      ]
+    },
+    {
+      "id": "rag_pm_09",
+      "category": "Xin phép & Cây đặc biệt",
+      "featured": false,
+      "has_slot": false,
+      "texts": {
+        "vi": "Cây này cần để tới bảo hiểm lần 4 mới chắc chắn ra đổi màu.",
+        "zh-CN": "这个要等保底第4次才必出焕彩哦~",
+        "zh-TW": "這個要等保底第4次才必出煥彩喔~",
+        "ja": "天井の4回目で確定になるよ！",
+        "ko": "천장 4번째에 확정으로 나와요!",
+        "th": "ต้องรอการันตีรอบที่ 4 ถึงจะออกแน่นอนนะ!",
+        "id": "Harus nunggu pity ke-4 baru pasti keluar!",
+        "en": "It takes the 4th pity guarantee to be 100% chromatic!"
+      },
+      "aliases": [
+        "保底",
+        "天井",
+        "pity"
+      ]
+    },
+    {
+      "id": "rag_pm_10",
+      "category": "Xin phép & Cây đặc biệt",
+      "featured": false,
+      "has_slot": false,
+      "texts": {
+        "vi": "Bạn có mẹo ủ phân N-P-K nào xịn không?",
+        "zh-CN": "你有好用的堆肥N-P-K配方吗？",
+        "zh-TW": "你有好用的堆肥N-P-K配方嗎？",
+        "ja": "おすすめの肥料レシピってありますか？",
+        "ko": "추천하는 비료 레시피 있으신가요?",
+        "th": "มีสูตรหมักปุ๋ยดีๆ แนะนำไหม?",
+        "id": "Punya resep pupuk kompos yang bagus nggak?",
+        "en": "Got any good N-P-K compost recipes?"
+      },
+      "aliases": [
+        "堆肥",
+        "肥料配方",
+        "compost"
+      ]
+    },
+    {
+      "id": "rag_pm_11",
+      "category": "Xin phép & Cây đặc biệt",
+      "featured": false,
+      "has_slot": false,
+      "texts": {
+        "vi": "Trồng cây đặc biệt nhớ canh thời gian tưới nhé.",
+        "zh-CN": "养特殊作物记得按时浇水哦~",
+        "zh-TW": "養特殊作物記得定時澆水喔~",
+        "ja": "特別な作物は水やりのタイミング大事だね！",
+        "ko": "특수 작물은 물 주는 타이밍이 중요해요!",
+        "th": "ปลูกพืชพิเศษอย่าลืมรดน้ำตรงเวลานะ!",
+        "id": "Tanaman spesial harus rajin disiram tepat waktu!",
+        "en": "Don't forget to keep special crops watered on time!"
+      },
+      "aliases": [
+        "特殊作物"
+      ]
+    },
+    {
+      "id": "rag_pm_12",
+      "category": "Xin phép & Cây đặc biệt",
+      "featured": false,
+      "has_slot": false,
+      "texts": {
+        "vi": "Mình không động vào đồ trang trí hay hoa của bạn đâu, yên tâm!",
+        "zh-CN": "放心，我不会乱动你的花和摆设的~",
+        "zh-TW": "放心，我不會亂動你的花和擺設的~",
+        "ja": "お花や家具は触らないから安心してね！",
+        "ko": "꽃이랑 장식은 안 건드릴 테니 안심하세요!",
+        "th": "วางใจได้เลย ไม่แตะดอกไม้หรือของแต่งแน่นอน!",
+        "id": "Tenang, aku nggak bakal ngutak-ngatik bunga atau dekor kamu!",
+        "en": "Don't worry, I won't touch your flowers or decor!"
+      },
+      "aliases": [
+        "不会乱动",
+        "放心"
+      ]
+    },
+    {
+      "id": "rag_pm_13",
+      "category": "Xin phép & Cây đặc biệt",
+      "featured": false,
+      "has_slot": false,
+      "texts": {
+        "vi": "Cho mình xin Quả Luca này với nhé?",
+        "zh-CN": "可以摘这个露卡果吗？",
+        "zh-TW": "可以摘這個露卡果嗎？",
+        "ja": "このルカの実もらってもいいですか？",
+        "ko": "이 루카 열매 따도 될까요?",
+        "th": "ขอเก็บผลลูก้านี้ได้ไหม?",
+        "id": "Boleh ambil buah Luca ini nggak?",
+        "en": "Can I grab this Luca fruit?"
+      },
+      "aliases": [
+        "露卡果",
+        "luca fruit"
+      ]
+    },
+    {
+      "id": "rag_pm_14",
+      "category": "Xin phép & Cây đặc biệt",
+      "featured": false,
+      "has_slot": false,
+      "texts": {
+        "vi": "Nhớ kiểm tra hộp thư để nhận quà cập nhật nha!",
+        "zh-CN": "记得去邮箱领更新奖励和兑换码哦！",
+        "zh-TW": "記得去郵箱領更新獎勵和兌換碼喔！",
+        "ja": "メールボックスの報酬と交換コード忘れずにね！",
+        "ko": "우편함 보상이랑 리딤코드 꼭 챙기세요!",
+        "th": "อย่าลืมกดรับของในจดหมายกับโค้ดแลกของนะ!",
+        "id": "Jangan lupa klaim hadiah di surat & kode redeem ya!",
+        "en": "Don't forget to check your mail and redeem codes!"
+      },
+      "aliases": [
+        "兑换码",
+        "邮箱",
+        "gift code",
+        "redeem"
+      ]
+    },
+    {
+      "id": "rag_pm_15",
+      "category": "Xin phép & Cây đặc biệt",
+      "featured": false,
+      "has_slot": false,
+      "texts": {
+        "vi": "Bạn có mã quà tặng mới nào không?",
+        "zh-CN": "最近有新的兑换码吗？",
+        "zh-TW": "最近有新的兌換碼嗎？",
+        "ja": "新しい交換コード出てますか？",
+        "ko": "새 리딤코드 나온 거 있나요?",
+        "th": "มีโค้ดแจกของใหม่ๆ บ้างไหม?",
+        "id": "Ada kode redeem baru nggak ya?",
+        "en": "Are there any new gift codes out?"
+      },
+      "aliases": [
+        "新兑换码",
+        "交換コード",
+        "리딤코드"
+      ]
+    },
+    {
+      "id": "rag_pm_16",
+      "category": "Xin phép & Cây đặc biệt",
+      "featured": false,
+      "has_slot": false,
+      "texts": {
+        "vi": "Cấp Nông Trại của bạn lên Lv.6 chưa?",
+        "zh-CN": "你的种植等级到6级了吗？",
+        "zh-TW": "你的種植等級到6級了嗎？",
+        "ja": "農業レベル6になりましたか？",
+        "ko": "농사 레벨 6 되셨어요?",
+        "th": "เลเวลทำฟาร์มถึง Lv.6 หรือยัง?",
+        "id": "Level farming kamu udah nyampe Lv.6 belum?",
+        "en": "Did you reach Farming Level 6 yet?"
+      },
+      "aliases": [
+        "种植等级",
+        "6级"
+      ]
+    },
+    {
+      "id": "rag_pm_17",
+      "category": "Xin phép & Cây đặc biệt",
+      "featured": false,
+      "has_slot": false,
+      "texts": {
+        "vi": "Bạn ơi đừng nhổ gốc cây đó giúp mình nhé!",
+        "zh-CN": "啊请先别拔那棵苗哦，谢谢！",
+        "zh-TW": "啊請先別拔那棵苗喔，謝謝！",
+        "ja": "その苗はまだ抜かないでね、ありがとう！",
+        "ko": "그 묘목은 아직 뽑지 말아 주세요!",
+        "th": "อย่าเพิ่งถอนต้นกล้านั้นนะ ขอบคุณจ้า!",
+        "id": "Jangan cabut bibit yang itu dulu ya, makasih!",
+        "en": "Please don't uproot that sprout yet, thanks!"
+      },
+      "aliases": [
+        "别拔"
+      ]
+    },
+    {
+      "id": "rag_pm_18",
+      "category": "Xin phép & Cây đặc biệt",
+      "featured": false,
+      "has_slot": false,
+      "texts": {
+        "vi": "Ôi xin lỗi mình bấm nhầm mất!",
+        "zh-CN": "啊不好意思我点错了！",
+        "zh-TW": "啊不好意思我點錯了！",
+        "ja": "あっ、ごめん押し間違えちゃった！",
+        "ko": "앗 죄송해요 잘못 눌렀어요!",
+        "th": "อุ๊ย ขอโทษที กดผิดจ้า!",
+        "id": "Aduh maaf salah pencet nih!",
+        "en": "Oops sorry, I misclicked!"
+      },
+      "aliases": [
+        "点错了",
+        "误触",
+        "misclick"
+      ]
+    },
+    {
+      "id": "rag_by_01",
+      "category": "Treo máy & Tạm biệt",
+      "featured": true,
+      "has_slot": false,
+      "texts": {
+        "vi": "Mình treo máy (AFK) chút xíu, lát quay lại nha!",
+        "zh-CN": "我挂机一下下，马上回来哦~",
+        "zh-TW": "我掛機一下下，馬上回來喔~",
+        "ja": "ちょっと離席します、すぐ戻りますね！",
+        "ko": "잠깐 자리 비울게요, 금방 올게요!",
+        "th": "ขอ AFK แป๊บนึงนะ เดี๋ยวมา!",
+        "id": "Aku AFK bentar ya, nanti balik lagi!",
+        "en": "Going AFK for a moment, be right back!"
+      },
+      "aliases": [
+        "挂机",
+        "离开一下",
+        "brb",
+        "afk",
+        "離席",
+        "자리 비움",
+        "ไปแป๊บ"
+      ]
+    },
+    {
+      "id": "rag_by_02",
+      "category": "Treo máy & Tạm biệt",
+      "featured": true,
+      "has_slot": false,
+      "texts": {
+        "vi": "Mình offline đây, tạm biệt và chúc ngủ ngon nhé!",
+        "zh-CN": "我先下线啦，拜拜晚安！",
+        "zh-TW": "我先下線啦，掰掰晚安！",
+        "ja": "そろそろ落ちますね、またねおやすみ！",
+        "ko": "저 이제 나갈게요, 잘 자요!",
+        "th": "ขอไปก่อนนะ บ๊ายบาย ฝันดีจ้า!",
+        "id": "Aku off dulu ya, dadah selamat malam!",
+        "en": "Logging off now, bye and good night!"
+      },
+      "aliases": [
+        "下线了",
+        "拜拜",
+        "晚安",
+        "88",
+        "886",
+        "おやすみ",
+        "またね",
+        "ㅂㅂ",
+        "บ๊ายบาย",
+        "ฝันดี",
+        "gn",
+        "good night"
+      ]
+    },
+    {
+      "id": "rag_by_03",
+      "category": "Treo máy & Tạm biệt",
+      "featured": false,
+      "has_slot": false,
+      "texts": {
+        "vi": "Mình quay lại rồi nè!",
+        "zh-CN": "我回来啦~",
+        "zh-TW": "我回來啦~",
+        "ja": "ただいま、戻ったよ！",
+        "ko": "다녀왔어요!",
+        "th": "กลับมาแล้วจ้า!",
+        "id": "Aku sudah balik lagi nih!",
+        "en": "I'm back!"
+      },
+      "aliases": [
+        "回来了",
+        "ただいま",
+        "back",
+        "wb"
+      ]
+    },
+    {
+      "id": "rag_by_04",
+      "category": "Treo máy & Tạm biệt",
+      "featured": false,
+      "has_slot": false,
+      "texts": {
+        "vi": "Mình đi ăn cơm chút xíu nhé!",
+        "zh-CN": "我去吃个饭，待会儿见~",
+        "zh-TW": "我去吃個飯，待會兒見~",
+        "ja": "ご飯食べてくるね、また後で！",
+        "ko": "밥 먹고 올게요, 이따 봐요!",
+        "th": "ไปกินข้าวแป๊บนึงนะ เดี๋ยวมา!",
+        "id": "Aku makan dulu ya, nanti lanjut!",
+        "en": "Gonna grab some food, see you soon!"
+      },
+      "aliases": [
+        "去吃饭",
+        "吃饭去",
+        "ご飯"
+      ]
+    },
+    {
+      "id": "rag_by_05",
+      "category": "Treo máy & Tạm biệt",
+      "featured": false,
+      "has_slot": false,
+      "texts": {
+        "vi": "Đợi mình 5 phút nhé!",
+        "zh-CN": "等我五分钟哦~",
+        "zh-TW": "等我五分鐘喔~",
+        "ja": "5分だけ待っててね！",
+        "ko": "5분만 기다려 주세요!",
+        "th": "รอเรา 5 นาทีนะ!",
+        "id": "Tungguin 5 menit ya!",
+        "en": "Give me 5 minutes!"
+      },
+      "aliases": [
+        "5分钟",
+        "五分钟"
+      ]
+    },
+    {
+      "id": "rag_by_06",
+      "category": "Treo máy & Tạm biệt",
+      "featured": false,
+      "has_slot": false,
+      "texts": {
+        "vi": "Tạm biệt nha, hẹn gặp lại bạn sau!",
+        "zh-CN": "拜拜啦，下次再一起玩！",
+        "zh-TW": "掰掰啦，下次再一起玩！",
+        "ja": "また一緒に遊ぼうね、バイバイ！",
+        "ko": "안녕히 가세요, 다음에 또 놀아요!",
+        "th": "บ๊ายบายนะ ไว้เล่นด้วยกันใหม่!",
+        "id": "Dadah ya, kapan-kapan main bareng lagi!",
+        "en": "Bye bye, see you next time!"
+      },
+      "aliases": [
+        "下次再玩",
+        "バイバイ",
+        "bye",
+        "cya"
+      ]
+    },
+    {
+      "id": "rag_by_07",
+      "category": "Treo máy & Tạm biệt",
+      "featured": false,
+      "has_slot": false,
+      "texts": {
+        "vi": "Hôm nay game bảo trì rồi, nghỉ sớm thôi!",
+        "zh-CN": "快维护了，大家早点休息呀~",
+        "zh-TW": "快維護了，大家早點休息呀~",
+        "ja": "もうすぐメンテだね、ゆっくり休んでね！",
+        "ko": "곧 점검이네요, 푹 쉬세요!",
+        "th": "ใกล้ปิดปรับปรุงแล้ว พักผ่อนนะ!",
+        "id": "Sebentar lagi maintenance, istirahat ya!",
+        "en": "Maintenance soon, get some good rest!"
+      },
+      "aliases": [
+        "维护",
+        "メンテ",
+        "점검",
+        "maintenance"
+      ]
+    },
+    {
+      "id": "rag_by_08",
+      "category": "Treo máy & Tạm biệt",
+      "featured": false,
+      "has_slot": false,
+      "texts": {
+        "vi": "Chào bạn nhé, mình về đảo mình làm việc tiếp đây!",
+        "zh-CN": "我先回自己岛收拾啦，有空再来找我~",
+        "zh-TW": "我先回自己島收拾啦，有空再來找我~",
+        "ja": "自分の島に戻るね、また遊びに来て！",
+        "ko": "제 섬으로 돌아갈게요, 또 놀러 오세요!",
+        "th": "ขอกลับเกาะก่อนนะ ว่างๆ แวะมาเล่นได้!",
+        "id": "Aku balik ke pulauku dulu ya, mampir kapan-kapan!",
+        "en": "Heading back to my island now, visit anytime!"
+      },
+      "aliases": [
+        "回岛了",
+        "戻るね"
+      ]
+    },
+    {
+      "id": "rag_by_09",
+      "category": "Treo máy & Tạm biệt",
+      "featured": false,
+      "has_slot": false,
+      "texts": {
+        "vi": "Muộn rồi, bạn nhớ đi ngủ sớm giữ sức khỏe nha!",
+        "zh-CN": "很晚啦，记得早点睡觉注意休息哦！",
+        "zh-TW": "很晚啦，記得早點睡覺注意休息喔！",
+        "ja": "遅い時間だから無理せず早めに寝てね！",
+        "ko": "늦었으니까 건강 챙기시고 일찍 주무세요!",
+        "th": "ดึกแล้วนะ อย่าลืมพักผ่อนนอนเร็วๆ ล่ะ!",
+        "id": "Sudah malam nih, jangan lupa tidur cukup ya!",
+        "en": "It's getting late, take care and sleep well!"
+      },
+      "aliases": [
+        "早点睡",
+        "注意休息"
+      ]
+    },
+    {
+      "id": "rag_by_10",
+      "category": "Treo máy & Tạm biệt",
+      "featured": false,
+      "has_slot": false,
+      "texts": {
+        "vi": "Đúng 06:00 sáng là game reset ngày mới nha!",
+        "zh-CN": "记得早上6点刷新每日任务和浇水哦~",
+        "zh-TW": "記得早上6點刷新每日任務和澆水喔~",
+        "ja": "朝6時にデイリー更新されるよ！",
+        "ko": "오전 6시에 일일 초기화돼요!",
+        "th": "อย่าลืมนะ เกมรีเซ็ตวันใหม่ตอน 06:00!",
+        "id": "Reset harian jam 06:00 pagi ya!",
+        "en": "Daily tasks and watering reset at 06:00 AM!"
+      },
+      "aliases": [
+        "刷新时间",
+        "6点重置",
+        "reset"
+      ]
+    },
+    {
+      "id": "rag_by_11",
+      "category": "Treo máy & Tạm biệt",
+      "featured": false,
+      "has_slot": false,
+      "texts": {
+        "vi": "Mình phải đi học / đi làm rồi, tối gặp lại nhé!",
+        "zh-CN": "要去上课/上班啦，晚上见！",
+        "zh-TW": "要去上課/上班啦，晚上見！",
+        "ja": "そろそろ仕事/学校に行くね、また夜に！",
+        "ko": "일/수업 가야 해서 저녁에 봐요!",
+        "th": "ต้องไปเรียน/ทำงานแล้ว เดี๋ยวเจอกันตอนเย็น!",
+        "id": "Aku harus kuliah/kerja dulu, sampai ketemu malam!",
+        "en": "Off to class/work now, catch you tonight!"
+      },
+      "aliases": [
+        "上课",
+        "上班",
+        "仕事",
+        "学校"
+      ]
+    },
+    {
+      "id": "rag_by_12",
+      "category": "Treo máy & Tạm biệt",
+      "featured": false,
+      "has_slot": false,
+      "texts": {
+        "vi": "Máy mình sắp hết pin rồi, out đây!",
+        "zh-CN": "手机/电脑快没电啦，先撤了！",
+        "zh-TW": "手機/電腦快沒電啦，先撤了！",
+        "ja": "充電なくなりそうだから落ちるね！",
+        "ko": "배터리 다 돼서 나갈게요!",
+        "th": "แบตจะหมดแล้ว ขอไปชาร์จก่อนนะ!",
+        "id": "Bateraiku mau habis nih, off dulu ya!",
+        "en": "Battery's about to die, gotta log off!"
+      },
+      "aliases": [
+        "没电了",
+        "low battery"
+      ]
+    },
+    {
+      "id": "rag_by_13",
+      "category": "Treo máy & Tạm biệt",
+      "featured": false,
+      "has_slot": false,
+      "texts": {
+        "vi": "Mai lại tưới chéo hoa tiếp nha!",
+        "zh-CN": "明天继续互浇哦~",
+        "zh-TW": "明天繼續互澆喔~",
+        "ja": "明日もまたお水よろしくね！",
+        "ko": "내일도 물주기 잘 부탁해요!",
+        "th": "พรุ่งนี้มาแลกกันรดน้ำอีกนะ!",
+        "id": "Besok saling siram bunga lagi ya!",
+        "en": "Let's trade watering again tomorrow!"
+      },
+      "aliases": [
+        "明天互浇"
+      ]
+    },
+    {
+      "id": "rag_by_14",
+      "category": "Treo máy & Tạm biệt",
+      "featured": false,
+      "has_slot": false,
+      "texts": {
+        "vi": "Chúc bạn một ngày thật tốt lành!",
+        "zh-CN": "祝你今天开心顺心呀！",
+        "zh-TW": "祝你今天開心順心呀！",
+        "ja": "素敵な一日を過ごしてね！",
+        "ko": "좋은 하루 보내세요!",
+        "th": "ขอให้เป็นวันที่ดีนะ!",
+        "id": "Semoga harimu menyenangkan!",
+        "en": "Hope you have a wonderful day!"
+      },
+      "aliases": [
+        "祝你开心",
+        "좋은 하루"
+      ]
+    },
+    {
+      "id": "rag_by_15",
+      "category": "Treo máy & Tạm biệt",
+      "featured": false,
+      "has_slot": false,
+      "texts": {
+        "vi": "Mình đi tắm chút rồi online lại nhé!",
+        "zh-CN": "我去洗个澡，等下回来~",
+        "zh-TW": "我去洗個澡，等下回來~",
+        "ja": "お風呂入ってくるね、またあとで！",
+        "ko": "샤워하고 금방 올게요!",
+        "th": "ไปอาบน้ำแป๊บนะ เดี๋ยวกลับมา!",
+        "id": "Aku mandi dulu bentar ya!",
+        "en": "Gonna take a quick shower, be back soon!"
+      },
+      "aliases": [
+        "洗澡"
+      ]
+    },
+    {
+      "id": "rag_by_16",
+      "category": "Treo máy & Tạm biệt",
+      "featured": false,
+      "has_slot": false,
+      "texts": {
+        "vi": "Tớ ngủ trước đây, mơ đẹp nhé bạn!",
+        "zh-CN": "我先睡啦，做个好梦哦~",
+        "zh-TW": "我先睡啦，做個好夢喔~",
+        "ja": "お先に寝ますね、いい夢見てね！",
+        "ko": "먼저 잘게요, 좋은 꿈 꾸세요!",
+        "th": "ขอนอนก่อนนะ ฝันดีจ้า!",
+        "id": "Aku tidur duluan ya, mimpi indah!",
+        "en": "Heading to bed first, sweet dreams!"
+      },
+      "aliases": [
+        "先睡了",
+        "好梦",
+        "sweet dreams"
+      ]
+    }
+  ]
+}

@@ -13,10 +13,12 @@ from .window import (
     GuidePalette,
     IconLoader,
     bind_canvas_mousewheel,
+    cancel_debounced,
     color_badge_hex,
     rarity_color,
     readable_fg,
     safe_int_var,
+    schedule_debounced,
     style_option_menu,
 )
 
@@ -57,6 +59,10 @@ class FlowerGuideView(tk.Frame):
         self._search_var = tk.StringVar(value="")
         self._selected_flower_id: int | None = None
         self._current_plan: FlowerLayoutPlan | None = None
+        self._detail_open = False
+        self._show_all_flowers = False
+        self._show_advanced = False
+        self._search_job: str | None = None
 
         # Hair dye mixer state
         dye_colors = engine.list_hair_dye_colors()
@@ -74,6 +80,7 @@ class FlowerGuideView(tk.Frame):
         self._last_scan_notes: tuple[str, ...] = ()
 
         self._build_shell()
+        self.bind("<Destroy>", lambda e: cancel_debounced(self, "_search_job") if e.widget is self else None, add="+")
         self._select_default_target()
         self._render_mode()
 
@@ -85,12 +92,12 @@ class FlowerGuideView(tk.Frame):
 
         self._btn_rev = tk.Button(
             self._top_bar,
-            text="🎯 Tìm cách trồng",
+            text="🎯 Cách trồng",
             command=lambda: self._switch_mode("reverse"),
             bd=0,
-            padx=10,
+            padx=9,
             pady=4,
-            font=(p.font_family, 8, "bold"),
+            font=(p.font_family, 9, "bold"),
             cursor="hand2",
         )
         self._btn_rev.pack(side="left", padx=(0, 4))
@@ -102,7 +109,7 @@ class FlowerGuideView(tk.Frame):
             bd=0,
             padx=9,
             pady=4,
-            font=(p.font_family, 8, "bold"),
+            font=(p.font_family, 9, "bold"),
             cursor="hand2",
         )
         self._btn_sbx.pack(side="left", padx=(0, 4))
@@ -114,29 +121,29 @@ class FlowerGuideView(tk.Frame):
             bd=0,
             padx=9,
             pady=4,
-            font=(p.font_family, 8, "bold"),
+            font=(p.font_family, 9, "bold"),
             cursor="hand2",
         )
         self._btn_dye.pack(side="left")
 
         self._btn_ocr = tk.Button(
             self._top_bar,
-            text="📷 Quét hoa",
+            text="📷 Quét",
             command=self._on_ocr_scan,
             bg=p.surface_alt,
             fg=p.fg,
             activebackground=p.accent,
             activeforeground=p.accent_fg,
             bd=0,
-            padx=7,
+            padx=8,
             pady=4,
-            font=(p.font_family, 8),
+            font=(p.font_family, 9, "bold"),
             cursor="hand2",
         )
         self._btn_ocr.pack(side="right")
 
         # Species & quick search bar
-        self._filter_row = tk.Frame(self, bg=p.window_bg, padx=8, pady=2)
+        self._filter_row = tk.Frame(self, bg=p.window_bg, padx=8, pady=3)
         self._filter_row.pack(fill="x")
         self._sp_opt: tk.OptionMenu | None = None
         if self._species_list:
@@ -146,7 +153,7 @@ class FlowerGuideView(tk.Frame):
                 *(name for _k, name in self._species_list),
                 command=self._on_species_change,
             )
-            style_option_menu(self._sp_opt, p, font_size=8, bold=True, width=16)
+            style_option_menu(self._sp_opt, p, font_size=9, bold=True, width=14)
             self._sp_opt.pack(side="left", padx=(0, 6))
 
         self._search_entry = tk.Entry(
@@ -159,10 +166,10 @@ class FlowerGuideView(tk.Frame):
             highlightbackground=p.border,
             highlightcolor=p.accent,
             highlightthickness=1,
-            font=(p.font_family, 8),
+            font=(p.font_family, 10),
         )
-        self._search_entry.pack(side="left", fill="x", expand=True, ipady=2)
-        self._search_var.trace_add("write", lambda *_: self._render_mode())
+        self._search_entry.pack(side="left", fill="x", expand=True, ipady=4)
+        self._search_var.trace_add("write", self._on_search_changed)
 
         # Scrollable content area
         self._wrap = tk.Frame(self, bg=p.window_bg)
@@ -184,14 +191,21 @@ class FlowerGuideView(tk.Frame):
         sb.pack(side="right", fill="y")
         bind_canvas_mousewheel(self._canvas)
 
+    def _on_search_changed(self, *_args: Any) -> None:
+        self._detail_open = False
+        self._show_all_flowers = False
+        schedule_debounced(self, "_search_job", 150, self._render_mode)
+
     def _select_default_target(self) -> None:
         flowers = self.engine.list_species_flowers(self._species_key)
         if not flowers:
             self._selected_flower_id = None
+            self._current_plan = None
             return
-        # Prefer a bred flower so the user immediately sees a layout plan.
+        # Prefer a bred flower so Pin works immediately even before opening detail.
         bred = [f for f in flowers if f.rarity_code != "base"]
         self._selected_flower_id = (bred[0] if bred else flowers[0]).entity_id
+        self._current_plan = self.engine.build_breeding_plan(self._selected_flower_id)
         self._brush_flower_id = flowers[0].entity_id
 
     def _on_species_change(self, display_name: str) -> None:
@@ -202,6 +216,9 @@ class FlowerGuideView(tk.Frame):
         self._grid_state = [[None] * self._grid_size for _ in range(self._grid_size)]
         self._uncertain_cells.clear()
         self._last_scan_notes = ()
+        self._detail_open = False
+        self._show_all_flowers = False
+        self._show_advanced = False
         self._select_default_target()
         self._render_mode()
 
@@ -217,6 +234,9 @@ class FlowerGuideView(tk.Frame):
         self._species_var.set(fl.species_name_vi)
         self._selected_flower_id = fl.entity_id
         self._brush_flower_id = fl.entity_id
+        self._current_plan = self.engine.build_breeding_plan(fl.entity_id)
+        self._detail_open = True
+        self._show_advanced = False
         self._mode = "reverse"
         self._render_mode()
 
@@ -388,7 +408,7 @@ class FlowerGuideView(tk.Frame):
                 fg=readable_fg(dhex, btn_bg, p.fg),
                 highlightbackground=p.accent if active else p.border,
                 highlightthickness=2 if active else 1,
-                bd=0, padx=5, pady=2, font=(p.font_family, 7, "bold" if active else "normal"), cursor="hand2",
+                bd=0, padx=6, pady=3, font=(p.font_family, 9, "bold" if active else "normal"), cursor="hand2",
             ).grid(row=idx // 4, column=idx % 4, sticky="ew", padx=2, pady=2)
             cgrid.grid_columnconfigure(idx % 4, weight=1)
 
@@ -416,69 +436,99 @@ class FlowerGuideView(tk.Frame):
 
     def _render_reverse_mode(self) -> None:
         p = self.palette
-        flowers = self.engine.list_species_flowers(self._species_key, self._search_var.get())
+        query = self._search_var.get().strip()
+        flowers = self.engine.list_species_flowers(self._species_key, query)
         if not flowers:
             tk.Label(
                 self._body,
                 text="Không tìm thấy hoa khớp từ khóa.",
                 bg=p.window_bg,
                 fg=p.muted,
-                font=(p.font_family, 9),
+                font=(p.font_family, 10),
                 pady=12,
             ).pack(anchor="w")
             return
         if self._selected_flower_id not in {f.entity_id for f in flowers}:
             self._selected_flower_id = flowers[0].entity_id
+            self._current_plan = self.engine.build_breeding_plan(self._selected_flower_id)
 
-        # Color selector chips grid (3 columns)
-        chip_frame = tk.Frame(self._body, bg=p.surface, padx=6, pady=6)
-        chip_frame.pack(fill="x", pady=(0, 6))
-        cols = 2
-        for idx, fl in enumerate(flowers):
-            selected = fl.entity_id == self._selected_flower_id
-            btn_frame = tk.Frame(
-                chip_frame,
-                bg=p.surface_alt if selected else p.surface,
-                highlightbackground=p.accent if selected else rarity_color(fl.rarity_code, is_dark=p.is_dark),
-                highlightthickness=2 if selected else 1,
-                padx=5,
-                pady=3,
-                cursor="hand2",
+        # Progressive Disclosure: compact top 5 cards when search is empty & no detail open
+        if not self._detail_open:
+            ranked = list(flowers)
+            if not query:
+                ranked.sort(key=lambda f: (0 if f.rarity_code != "base" else 1, f.name_vi))
+            cap = len(ranked) if self._show_all_flowers else (10 if query else 5)
+            shown = ranked[:cap]
+            hint = (
+                f"Tìm thấy {len(ranked)} màu hoa:"
+                if query
+                else f"Màu tiêu biểu ({len(shown)}/{len(ranked)}) · bấm chọn hoặc gõ tìm để xem sơ đồ"
             )
-            btn_frame.grid(row=idx // cols, column=idx % cols, sticky="ew", padx=2, pady=2)
-            chip_frame.grid_columnconfigure(idx % cols, weight=1)
-            photo = self.icons.get(fl.icon_path, 22)
-            if photo is not None:
-                ic_lbl = tk.Label(btn_frame, image=photo, bg=btn_frame["bg"], bd=0)
-                ic_lbl.pack(side="left", padx=(0, 4))
-                ic_lbl.bind("<Button-1>", lambda _e, fid=fl.entity_id: self._pick_flower(fid))
-            short_name = fl.color_label_vi or fl.name_vi
-            lbl = tk.Label(
-                btn_frame,
-                text=short_name[:18],
-                bg=btn_frame["bg"],
-                fg=p.fg,
-                font=(p.font_family, 8, "bold" if selected else "normal"),
-                anchor="w",
-            )
-            lbl.pack(side="left", fill="x", expand=True)
-            for w in (btn_frame, lbl):
-                w.bind("<Button-1>", lambda _e, fid=fl.entity_id: self._pick_flower(fid))
+            tk.Label(
+                self._body, text=hint, bg=p.window_bg, fg=p.muted,
+                font=(p.font_family, 9), anchor="w", wraplength=410,
+            ).pack(fill="x", pady=(0, 5))
+
+            for fl in shown:
+                rar_c = rarity_color(fl.rarity_code, is_dark=p.is_dark)
+                row = tk.Frame(
+                    self._body, bg=p.surface, padx=10, pady=7,
+                    highlightbackground=rar_c if fl.rarity_code != "base" else p.border,
+                    highlightthickness=1, cursor="hand2",
+                )
+                row.pack(fill="x", pady=(0, 5))
+                photo = self.icons.get(fl.icon_path, 34)
+                if photo is not None:
+                    ic = tk.Label(row, image=photo, bg=p.surface, bd=0, cursor="hand2")
+                    ic.pack(side="left", padx=(0, 10))
+                    ic.bind("<Button-1>", lambda _e, fid=fl.entity_id: self._pick_flower(fid))
+                info = tk.Frame(row, bg=p.surface, cursor="hand2")
+                info.pack(side="left", fill="x", expand=True)
+                nm = tk.Label(
+                    info, text=fl.name_vi, bg=p.surface, fg=p.fg,
+                    font=(p.font_family, 10, "bold"), anchor="w", cursor="hand2",
+                )
+                nm.pack(fill="x")
+                sub = tk.Label(
+                    info, text=f"{fl.color_label_vi or 'Hoa'} · {fl.quality_label}",
+                    bg=p.surface, fg=rar_c, font=(p.font_family, 9), anchor="w", cursor="hand2",
+                )
+                sub.pack(fill="x")
+                arr = tk.Label(row, text="Sơ đồ →", bg=p.surface, fg=p.accent, font=(p.font_family, 9, "bold"), cursor="hand2")
+                arr.pack(side="right", padx=(4, 0))
+                for w in (row, info, nm, sub, arr):
+                    w.bind("<Button-1>", lambda _e, fid=fl.entity_id: self._pick_flower(fid))
+
+            if len(ranked) > len(shown):
+                tk.Button(
+                    self._body,
+                    text=f"▾ Xem tất cả ({len(ranked)} màu hoa)",
+                    command=self._expand_all_flowers,
+                    bg=p.surface_alt, fg=p.fg, bd=0, padx=10, pady=6,
+                    font=(p.font_family, 9, "bold"), cursor="hand2",
+                ).pack(fill="x", pady=(2, 4))
+            return
 
         plan = self.engine.build_breeding_plan(self._selected_flower_id)
         self._current_plan = plan
         if plan is None:
             return
 
-        # Recipe & ancestry card
-        card = tk.Frame(self._body, bg=p.surface, padx=10, pady=8, highlightbackground=p.border, highlightthickness=1)
+        tk.Button(
+            self._body, text="← Danh sách gọn", command=self._back_to_flower_list,
+            bg=p.surface_alt, fg=p.fg, bd=0, padx=10, pady=5,
+            font=(p.font_family, 9, "bold"), anchor="w", cursor="hand2",
+        ).pack(fill="x", pady=(0, 6))
+
+        # Recipe & breeding layout card
+        card = tk.Frame(self._body, bg=p.surface, padx=12, pady=10, highlightbackground=p.border, highlightthickness=1)
         card.pack(fill="x", pady=(0, 6))
 
         hdr = tk.Frame(card, bg=p.surface)
         hdr.pack(fill="x")
-        big_icon = self.icons.get(plan.target.icon_path, 40)
+        big_icon = self.icons.get(plan.target.icon_path, 44)
         if big_icon is not None:
-            tk.Label(hdr, image=big_icon, bg=p.surface, bd=0).pack(side="left", padx=(0, 8))
+            tk.Label(hdr, image=big_icon, bg=p.surface, bd=0).pack(side="left", padx=(0, 10))
         hinfo = tk.Frame(hdr, bg=p.surface)
         hinfo.pack(side="left", fill="x", expand=True)
         tk.Label(
@@ -486,46 +536,42 @@ class FlowerGuideView(tk.Frame):
             text=plan.target.name_vi,
             bg=p.surface,
             fg=p.fg,
-            font=(p.font_family, 10, "bold"),
+            font=(p.font_family, 11, "bold"),
             anchor="w",
         ).pack(fill="x")
         tk.Label(
             hinfo,
-            text=f"Phẩm chất: {plan.target.quality_label}  ·  {plan.layout_title_vi}",
+            text=f"{plan.target.quality_label}  ·  {plan.layout_title_vi}",
             bg=p.surface,
             fg=rarity_color(plan.target.rarity_code, is_dark=p.is_dark),
-            font=(p.font_family, 8),
+            font=(p.font_family, 9),
             anchor="w",
             wraplength=310,
             justify="left",
         ).pack(fill="x")
 
-        # Ancestry lines
-        tk.Frame(card, bg=p.border, height=1).pack(fill="x", pady=6)
-        lines: list[str] = []
-        self._flatten_tree(plan.ancestry_tree, 0, lines)
-        for line in lines[:7]:
-            tk.Label(
-                card,
-                text=line,
-                bg=p.surface,
-                fg=p.fg,
-                font=(p.font_family, 8),
-                anchor="w",
-                wraplength=365,
-                justify="left",
-            ).pack(fill="x", pady=1)
+        # Direct recipe headline (concise)
+        tk.Frame(card, bg=p.border, height=1).pack(fill="x", pady=8)
+        if plan.primary_rule is not None:
+            r_txt = (
+                f"Công thức: {plan.primary_rule.parent_a_name_vi} + {plan.primary_rule.parent_b_name_vi}"
+            )
+        else:
+            r_txt = "Hoa cơ bản — trồng trực tiếp hoặc mua hạt giống."
+        tk.Label(
+            card, text=r_txt, bg=p.surface, fg=p.fg,
+            font=(p.font_family, 10, "bold"), anchor="w", wraplength=390, justify="left",
+        ).pack(fill="x", pady=(0, 6))
 
         # Visual 4×4 planting diagram
-        tk.Frame(card, bg=p.border, height=1).pack(fill="x", pady=6)
         grid_row = tk.Frame(card, bg=p.surface)
         grid_row.pack(fill="x")
 
-        cell = 34
+        cell = 36
         cv = tk.Canvas(
             grid_row, width=4 * cell + 4, height=4 * cell + 4, bg=p.surface, highlightthickness=0, bd=0
         )
-        cv.pack(side="left", padx=(0, 10))
+        cv.pack(side="left", padx=(0, 12))
         for r in range(4):
             for c in range(4):
                 tok = plan.grid[r][c]
@@ -555,89 +601,86 @@ class FlowerGuideView(tk.Frame):
                 text=f"[{tok}] {fl.name_vi}",
                 bg=p.surface,
                 fg=p.fg,
-                font=(p.font_family, 8, "bold"),
+                font=(p.font_family, 9, "bold"),
                 anchor="w",
                 wraplength=200,
                 justify="left",
-            ).pack(fill="x", pady=1)
+            ).pack(fill="x", pady=2)
         tk.Label(
             leg_box,
-            text="[·] Ô trống chờ mọc hoa con\n💧 Tưới mỗi ngày (+bạn tưới)",
+            text="[·] Ô trống chờ hoa con\n💧 Tưới mỗi ngày lúc 06:00",
             bg=p.surface,
             fg=p.muted,
-            font=(p.font_family, 8),
+            font=(p.font_family, 9),
             anchor="w",
             justify="left",
-        ).pack(fill="x", pady=(4, 0))
+        ).pack(fill="x", pady=(6, 0))
 
-        # Warnings / alternatives / downstream
-        for warn in plan.warnings:
-            tk.Label(
-                card,
-                text=warn,
-                bg=p.warn_bg,
-                fg=p.warn_fg,
-                font=(p.font_family, 8),
-                padx=6,
-                pady=3,
-                anchor="w",
-                wraplength=365,
-                justify="left",
-            ).pack(fill="x", pady=(6, 0))
+        # Collapsible advanced details (ancestry tree, warnings, downstream, hair dyes)
+        adv_label = "▾ Ẩn chi tiết nâng cao" if self._show_advanced else "▸ Xem chi tiết nâng cao (gia phả / lai tiếp / nhuộm tóc)"
+        tk.Button(
+            card, text=adv_label, command=self._toggle_advanced,
+            bg=p.surface_alt, fg=p.accent, bd=0, padx=8, pady=5,
+            font=(p.font_family, 9, "bold"), anchor="w", cursor="hand2",
+        ).pack(fill="x", pady=(10, 0))
 
-        if plan.downstream_rules:
-            ds_text = "Lai tiếp ra: " + ", ".join(r.child_name_vi for r in plan.downstream_rules[:4])
-            tk.Label(
-                card,
-                text=ds_text,
-                bg=p.ok_bg,
-                fg=p.ok_fg,
-                font=(p.font_family, 8),
-                padx=6,
-                pady=3,
-                anchor="w",
-                wraplength=365,
-                justify="left",
-            ).pack(fill="x", pady=(6, 0))
-
-        if plan.hair_dyes:
-            tk.Label(
-                card,
-                text="Thuốc nhuộm tóc liên quan: " + ", ".join(plan.hair_dyes),
-                bg=p.surface,
-                fg=p.muted,
-                font=(p.font_family, 8),
-                anchor="w",
-                wraplength=365,
-            ).pack(fill="x", pady=(4, 0))
+        if self._show_advanced:
+            lines: list[str] = []
+            self._flatten_tree(plan.ancestry_tree, 0, lines)
+            for line in lines[:7]:
+                tk.Label(
+                    card, text=line, bg=p.surface, fg=p.fg,
+                    font=(p.font_family, 9), anchor="w", wraplength=390, justify="left",
+                ).pack(fill="x", pady=1)
+            for warn in plan.warnings:
+                tk.Label(
+                    card, text=warn, bg=p.warn_bg, fg=p.warn_fg,
+                    font=(p.font_family, 9), padx=6, pady=4,
+                    anchor="w", wraplength=385, justify="left",
+                ).pack(fill="x", pady=(5, 0))
+            if plan.downstream_rules:
+                ds_text = "Lai tiếp ra: " + ", ".join(r.child_name_vi for r in plan.downstream_rules[:4])
+                tk.Label(
+                    card, text=ds_text, bg=p.ok_bg, fg=p.ok_fg,
+                    font=(p.font_family, 9), padx=6, pady=4,
+                    anchor="w", wraplength=385, justify="left",
+                ).pack(fill="x", pady=(5, 0))
+            if plan.hair_dyes:
+                tk.Label(
+                    card, text="Thuốc nhuộm tóc: " + ", ".join(plan.hair_dyes),
+                    bg=p.surface, fg=p.muted, font=(p.font_family, 9),
+                    anchor="w", wraplength=385,
+                ).pack(fill="x", pady=(4, 0))
 
         # Action bar
         act = tk.Frame(self._body, bg=p.window_bg, pady=2)
         act.pack(fill="x")
         tk.Button(
             act,
-            text="📌 Ghim sơ đồ lên game (F9)",
+            text="📌 Ghim sơ đồ (F9)",
             command=lambda: self._on_pin(self.get_pin_payload()),
-            bg=p.accent,
-            fg=p.accent_fg,
-            bd=0,
-            padx=10,
-            pady=5,
-            font=(p.font_family, 8, "bold"),
-            cursor="hand2",
+            bg=p.accent, fg=p.accent_fg, bd=0, padx=12, pady=7,
+            font=(p.font_family, 10, "bold"), cursor="hand2",
         ).pack(side="left", padx=(0, 6))
         tk.Button(
             act,
             text="📷 Quét luống hoa",
             command=lambda: self._on_grid_scan(self._species_key, self._grid_size, self._grid_size),
-            bg=p.surface_alt,
-            fg=p.fg,
-            bd=0,
-            padx=8,
-            pady=5,
-            font=(p.font_family, 8),
-            cursor="hand2",
+            bg=p.surface_alt, fg=p.fg, bd=0, padx=10, pady=7,
+            font=(p.font_family, 9, "bold"), cursor="hand2",
         ).pack(side="left")
+
+    def _expand_all_flowers(self) -> None:
+        self._show_all_flowers = True
+        self._render_mode()
+
+    def _back_to_flower_list(self) -> None:
+        self._detail_open = False
+        self._render_mode()
+
+    def _toggle_advanced(self) -> None:
+        self._show_advanced = not self._show_advanced
+        self._render_mode()
 
     def _flatten_tree(self, node: BreedingPathNode, depth: int, out: list[str]) -> None:
         indent = "  " * depth
@@ -654,6 +697,8 @@ class FlowerGuideView(tk.Frame):
 
     def _pick_flower(self, flower_id: int) -> None:
         self._selected_flower_id = flower_id
+        self._detail_open = True
+        self._show_advanced = False
         self._render_mode()
 
     def _render_sandbox_mode(self) -> None:
@@ -898,7 +943,7 @@ class FlowerGuideView(tk.Frame):
         )
         self._filter_row.configure(bg=palette.window_bg)
         if self._sp_opt is not None:
-            style_option_menu(self._sp_opt, palette, font_size=8, bold=True, width=16)
+            style_option_menu(self._sp_opt, palette, font_size=9, bold=True, width=14)
         self._search_entry.configure(
             bg=palette.surface,
             fg=palette.fg,

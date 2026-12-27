@@ -5164,9 +5164,17 @@ class PepHudManagerWindow:
     def _start_topmost_guard(self) -> None:
         if self._closed or not self._always_on_top or self._topmost_job is not None:
             return
+        from .guide_overlay.views.window import get_zorder_coordinator
+
+        coord = get_zorder_coordinator()
+        coord.register("manager", self.window, 50)
+        coord.sync_now(force=True)
         self._pulse_topmost()
 
     def _stop_topmost_guard(self) -> None:
+        from .guide_overlay.views.window import get_zorder_coordinator
+
+        get_zorder_coordinator().unregister("manager")
         if self._topmost_job is not None:
             try:
                 self.root.after_cancel(self._topmost_job)
@@ -5178,11 +5186,12 @@ class PepHudManagerWindow:
         self._topmost_job = None
         if self._closed or not self._always_on_top or self._hidden_to_tray:
             return
-        from .guide_overlay.views.window import raise_window_topmost
+        from .guide_overlay.views.window import get_zorder_coordinator
 
-        raise_window_topmost(self.window)
+        # Only re-raise when an external window takes focus; never fight the Guide Overlay.
+        get_zorder_coordinator().check_foreground_change()
         try:
-            self._topmost_job = self.root.after(600, self._pulse_topmost)
+            self._topmost_job = self.root.after(750, self._pulse_topmost)
         except Exception:
             self._topmost_job = None
 

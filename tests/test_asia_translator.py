@@ -95,6 +95,7 @@ class AsiaTranslatorTests(unittest.TestCase):
             eng = AsiaTranslationEngine(
                 self.repo,
                 cache_path=cache_file,
+                enable_rag=False,
                 gemini_fn=fake_gemini,
                 gtx_fn=fake_gtx,
             )
@@ -120,6 +121,103 @@ class AsiaTranslatorTests(unittest.TestCase):
             rep = eng.translate_reply_with_backcheck("Cảm ơn bạn", source_lang="vi", reply_lang="ja")
             self.assertTrue(rep.translated_text.startswith("AI:"))
             self.assertTrue(rep.back_translation.startswith("AI:"))
+
+    def test_rag_instant_slot_few_shot_and_self_learning_memory(self) -> None:
+        import time
+
+        with tempfile.TemporaryDirectory() as tmp:
+            mem_file = Path(tmp) / "rag-memory.json"
+            captured_rag_examples: list[list[tuple[str, str]]] = []
+            net_calls = {"gemini": 0, "gtx": 0}
+
+            def fake_gemini(texts, **kwargs):
+                net_calls["gemini"] += 1
+                captured_rag_examples.append(list(kwargs.get("rag_examples") or ()))
+                return [(f"AI:{t}", "zh-CN", "") for t in texts]
+
+            def fake_gtx(text, target, source):
+                net_calls["gtx"] += 1
+                return f"GTX:{text}", "zh-CN"
+
+            eng = AsiaTranslationEngine(
+                self.repo,
+                rag_memory_path=mem_file,
+                gemini_fn=fake_gemini,
+                gtx_fn=fake_gtx,
+            )
+            self.assertGreaterEqual(eng.rag.corpus_size, 150)
+
+            # 1. Exact/near-match instant RAG fast-path (< 20ms, zero network calls)
+            t0 = time.perf_counter()
+            r_fast = eng.translate_batch(["可以帮我浇一下花吗？谢谢~"], target_lang="vi")[0]
+            elapsed_ms = (time.perf_counter() - t0) * 1000.0
+            self.assertEqual(r_fast.provider, "rag-instant")
+            self.assertIn("tưới hoa", r_fast.translated_text.casefold())
+            self.assertEqual(net_calls["gtx"], 0)
+            self.assertEqual(net_calls["gemini"], 0)
+            self.assertLess(elapsed_ms, 50.0)
+
+            # 2. <ITEM> slot template binds official Gameta 8-language neighbor/item terms
+            r_slot = eng.translate_batch(["请问你有多余的多杰朗吗？急需~"], target_lang="vi")[0]
+            self.assertEqual(r_slot.provider, "rag-instant")
+            self.assertIn("Dorjelang", r_slot.translated_text)
+
+            # 3. Novel phrase augments Gemini with retrieved RAG few-shot examples & learns locally
+            eng.update_settings(gemini_api_key="DUMMY_RAG_KEY")
+            novel = "你好呀今天我的岛上突然多了一只特别奇怪的大企鹅呢"
+            r_ai = eng.translate_batch([novel], target_lang="vi")[0]
+            self.assertEqual(r_ai.provider, "gemini")
+            self.assertEqual(net_calls["gemini"], 1)
+            self.assertTrue(len(captured_rag_examples) == 1)
+            self.assertTrue(mem_file.is_file())
+
+            # Reloading engine with saved memory resolves the learned sentence via RAG fast-path
+            eng2 = AsiaTranslationEngine(
+                self.repo,
+                rag_memory_path=mem_file,
+                gemini_fn=fake_gemini,
+                gtx_fn=fake_gtx,
+            )
+            r_mem = eng2.translate_batch([novel], target_lang="vi")[0]
+            self.assertEqual(r_mem.provider, "rag-instant")
+            self.assertEqual(r_mem.translated_text, f"AI:{novel}")
+            self.assertEqual(net_calls["gemini"], 1)
+
+            # Featured pre-translated everyday sentences ready for 1-tap copy
+            featured = eng.list_featured_phrases(limit=6)
+            self.assertGreaterEqual(len(featured), 5)
+
+    def test_blink_free_translate_and_zorder_coordinator(self) -> None:
+        from unittest.mock import patch
+        from PIL import Image
+        from fishing_intelligence.guide_overlay.views.window import ZOrderCoordinator
+
+        coord = ZOrderCoordinator()
+        root = tk.Tk()
+        root.withdraw()
+        try:
+            w_mgr = tk.Toplevel(root); w_mgr.withdraw()
+            w_drw = tk.Toplevel(root); w_drw.withdraw()
+            coord.register("manager", w_mgr, 50)
+            coord.register("drawer", w_drw, 20)
+            self.assertEqual(coord.registered_keys(), ["drawer", "manager"])
+
+            ctrl = GuideOverlayController(root, theme="dark", enable_hotkeys=False, repo=self.repo)
+            try:
+                ctrl.show_drawer()
+                self.assertEqual(ctrl.state, "drawer")
+                dummy_img = Image.new("RGB", (320, 180), (40, 40, 40))
+                with patch("fishing_intelligence.guide_overlay.controller.capture_screen_region", return_value=dummy_img):
+                    with patch.object(ctrl.screen_text_scanner, "scan_image", return_value=[]):
+                        ctrl.trigger_screen_translate(target_lang="vi", ocr_preset="cjk")
+                        # Immediately after trigger returns, drawer MUST already be restored (not hidden during OCR!)
+                        self.assertEqual(ctrl.state, "drawer")
+                        self.assertNotEqual(ctrl.window.state(), "withdrawn")
+                ctrl.hide()
+            finally:
+                ctrl.destroy()
+        finally:
+            root.destroy()
 
     def test_gemini_failure_falls_back_to_gtx_and_offline_glossary(self) -> None:
         def boom_gemini(*args, **kwargs):

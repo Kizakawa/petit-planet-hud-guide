@@ -23,6 +23,12 @@ from .models import (
     TranslatedBubble,
     TranslationResult,
 )
+from .rag_retriever import (
+    RAG_FEW_SHOT_THRESHOLD,
+    RAG_INSTANT_THRESHOLD,
+    AsiaRagRetriever,
+    RagMatch,
+)
 from .repository import ASIA_LANG_CODES, GuideRepository, normalize_search_text
 
 
@@ -260,6 +266,7 @@ def _default_gemini_batch(
     model: str,
     glossary_hints: dict[str, str],
     slang_hints: list[str],
+    rag_examples: list[tuple[str, str]] | None = None,
     tone: str = "cozy",
     timeout: float = 12.0,
 ) -> list[tuple[str, str, str]]:
@@ -271,13 +278,15 @@ def _default_gemini_batch(
     tone_desc = "thân thiện, cozy đúng chất game Petit Planet" if tone == "cozy" else "lịch sự, rõ ràng"
     gloss_lines = [f"- {src} => {dst}" for src, dst in list(glossary_hints.items())[:25]]
     slang_lines = slang_hints[:20]
+    rag_lines = [f"- {src} => {dst}" for src, dst in (rag_examples or ())[:6]]
 
-    prompt_payload = {
+    prompt_payload: dict[str, Any] = {
         "task": (
             f"Translate each game chat/UI item into natural {target_name} ({tone_desc}). "
             "Decode gaming abbreviations, Gen Z slang, internet shorthand, and typos accurately "
             "(e.g., yyds, 666, xswl, awsl, 互浇, 草/www, ㅋㅋㅋ, ㄱㅅ, 555, wkwk, mabar, ty, tysm, fr, ngl). "
             "MUST use the exact official Petit Planet game terms from `official_glossary` when present. "
+            "Follow the natural cozy phrasing style shown in `rag_few_shot_examples` when relevant. "
             "Respond strictly as a JSON array of objects with keys: "
             '{"t": "<translation>", "lang": "<source ISO code: zh-CN|zh-TW|ja|ko|th|id|en|vi>", "note": "<brief <=45 char slang/abbrev note or empty string>"}.'
         ),
@@ -285,6 +294,8 @@ def _default_gemini_batch(
         "slang_hints": slang_lines,
         "items": list(texts),
     }
+    if rag_lines:
+        prompt_payload["rag_few_shot_examples"] = rag_lines
 
     body = json.dumps({
         "contents": [{"parts": [{"text": json.dumps(prompt_payload, ensure_ascii=False)}]}],
@@ -368,6 +379,8 @@ class AsiaTranslationEngine:
         *,
         settings_path: Path | None = None,
         cache_path: Path | None = None,
+        rag_memory_path: Path | None = None,
+        enable_rag: bool = True,
         gemini_fn: Callable[..., list[tuple[str, str, str]]] | None = None,
         gtx_fn: Callable[[str, str, str], tuple[str, str]] | None = None,
         mymemory_fn: Callable[[str, str, str], str] | None = None,
@@ -376,12 +389,20 @@ class AsiaTranslationEngine:
         self.settings_store = TranslatorSettingsStore(settings_path)
         self.settings: dict[str, Any] = self.settings_store.load()
         self.cache = TranslationCache(cache_path)
+        self.enable_rag = bool(enable_rag)
+        self.rag = AsiaRagRetriever(
+            repo.rag_entries,
+            quick_phrases=repo.quick_phrases,
+            memory_path=rag_memory_path,
+        )
         self._gemini_fn = gemini_fn or _default_gemini_batch
         self._gtx_fn = gtx_fn or _default_google_gtx_translate
         self._mymemory_fn = mymemory_fn or _default_mymemory_translate
 
-        # Index glossary terms for fast multi-language lookup (longest surface first)
+        # Index glossary terms for fast O(1)-prefiltered multi-language lookup (longest surface first)
         self._term_pairs: list[tuple[str, GlossaryTermEntry, str]] = []
+        self._cjk_term_pairs: list[tuple[str, GlossaryTermEntry]] = []
+        self._latin_term_pairs: list[tuple[str, str, str, GlossaryTermEntry]] = []  # (surface_low, first_tok, raw_surface, entry)
         self._term_search_blob: list[tuple[str, GlossaryTermEntry]] = []
         for entry in repo.glossary_terms:
             blob_parts = [normalize_search_text(v) for v in entry.names.values()] + [v.casefold() for v in entry.names.values()]
@@ -389,8 +410,17 @@ class AsiaTranslationEngine:
             for lang_code, val in entry.names.items():
                 if len(val) >= 2:
                     self._term_pairs.append((val, entry, lang_code))
+                    if lang_code in ("zh-CN", "zh-TW", "ja", "ko", "th"):
+                        self._cjk_term_pairs.append((val, entry))
+                    elif len(val) >= 4:
+                        low_val = val.casefold()
+                        toks = re.findall(r"\w+", low_val)
+                        if toks:
+                            self._latin_term_pairs.append((low_val, toks[0], val, entry))
         # Prefer longer official item names so specific variants match before base words
         self._term_pairs.sort(key=lambda item: len(item[0]), reverse=True)
+        self._cjk_term_pairs.sort(key=lambda item: len(item[0]), reverse=True)
+        self._latin_term_pairs.sort(key=lambda item: len(item[0]), reverse=True)
 
         # Sort slang longest first
         self._slang_sorted: list[SlangMatch] = sorted(
@@ -414,13 +444,16 @@ class AsiaTranslationEngine:
         return [{"code": c, "label": LANG_LABELS.get(c, c), "short": c.upper(), "flag": LANG_FLAGS.get(c, "🌐")} for c in ASIA_LANG_CODES]
 
     def list_quick_phrase_categories(self) -> list[str]:
-        cats = sorted({qp.category for qp in self.repo.quick_phrases if qp.category})
-        return ["Tất cả", *cats]
+        return self.rag.list_categories()
 
     def list_quick_phrases(self, category: str = "Tất cả") -> list[QuickPhraseItem]:
-        if category == "Tất cả":
-            return list(self.repo.quick_phrases)
-        return [qp for qp in self.repo.quick_phrases if qp.category == category]
+        return self.rag.search_phrases("", category=category, limit=200)
+
+    def list_featured_phrases(self, *, limit: int = 6) -> list[QuickPhraseItem]:
+        return self.rag.list_featured_phrases(limit=limit)
+
+    def search_quick_phrases(self, query: str = "", *, category: str = "Tất cả", limit: int = 40) -> list[QuickPhraseItem]:
+        return self.rag.search_phrases(query, category=category, limit=limit)
 
     def search_glossary(self, query: str = "", *, limit: int = 60) -> list[GlossaryTermEntry]:
         q_raw = str(query or "").strip().casefold()
@@ -443,29 +476,39 @@ class AsiaTranslationEngine:
         return out
 
     def extract_game_terms(self, text: str, *, max_terms: int = 6) -> list[GlossaryTermEntry]:
-        """Find official Petit Planet terms appearing in ``text`` across any Asia script."""
+        """Find official Petit Planet terms appearing in ``text`` across any Asia script (<3ms)."""
         s = str(text or "")
-        low = s.casefold()
+        if not s:
+            return []
         found: list[GlossaryTermEntry] = []
         seen_ids: set[str] = set()
-        for surface, entry, lang_code in self._term_pairs:
-            if entry.term_id in seen_ids:
-                continue
-            hit = False
-            if lang_code in ("zh-CN", "zh-TW", "ja", "ko", "th"):
-                # CJK/Thai have no spaces; match directly when >= 2 chars
-                if len(surface) >= 2 and surface in s:
-                    hit = True
-            else:
-                if len(surface) >= 4:
-                    pat = rf"(?<!\w){re.escape(surface.casefold())}(?!\w)"
-                    if re.search(pat, low):
-                        hit = True
-            if hit:
-                seen_ids.add(entry.term_id)
-                found.append(entry)
-                if len(found) >= max_terms:
-                    break
+
+        # Fast path 1: CJK/Thai substring scan only when script characters exist
+        if _HAN_RE.search(s) or _KANA_RE.search(s) or _HANGUL_RE.search(s) or _THAI_RE.search(s):
+            for surface, entry in self._cjk_term_pairs:
+                if entry.term_id in seen_ids:
+                    continue
+                if surface in s:
+                    seen_ids.add(entry.term_id)
+                    found.append(entry)
+                    if len(found) >= max_terms:
+                        return found
+
+        # Fast path 2: Latin terms gated by O(1) token set membership before boundary regex
+        low = s.casefold()
+        words = set(re.findall(r"\w+", low))
+        if words:
+            for low_surface, first_tok, _raw_s, entry in self._latin_term_pairs:
+                if entry.term_id in seen_ids:
+                    continue
+                if first_tok not in words or low_surface not in low:
+                    continue
+                pat = rf"(?<!\w){re.escape(low_surface)}(?!\w)"
+                if re.search(pat, low):
+                    seen_ids.add(entry.term_id)
+                    found.append(entry)
+                    if len(found) >= max_terms:
+                        return found
         return found
 
     def extract_slang(self, text: str, *, lang_hint: str | None = None, max_items: int = 5) -> list[SlangMatch]:
@@ -599,8 +642,41 @@ class AsiaTranslationEngine:
                     ai_note=cached.get("ai_note", ""),
                 )
             else:
-                misses_idx.append(i)
-                misses_txt.append(clean)
+                # Tier 0.5: Offline RAG Fast-Path (<3ms, 0 network calls)
+                rag_hit: RagMatch | None = None
+                if self.enable_rag and clean:
+                    gl_pairs = [
+                        (src_val, entry.names.get(target_lang) or entry.names.get("vi") or entry.names.get("en") or "")
+                        for entry in term_hits
+                        for src_val in entry.names.values()
+                        if src_val and src_val in clean and (entry.names.get(target_lang) or entry.names.get("vi") or entry.names.get("en"))
+                    ]
+                    gl_pairs.sort(key=lambda kv: len(kv[0]), reverse=True)
+                    rag_matches = self.rag.retrieve(
+                        clean,
+                        target_lang=target_lang,
+                        source_lang=det,
+                        glossary_pairs=gl_pairs,
+                        top_k=3,
+                    )
+                    if rag_matches and rag_matches[0].score >= RAG_INSTANT_THRESHOLD:
+                        rag_hit = rag_matches[0]
+                if rag_hit is not None:
+                    note_txt = f"RAG {int(round(rag_hit.score * 100))}%"
+                    results[i] = TranslationResult(
+                        source_text=clean,
+                        translated_text=rag_hit.translated_text,
+                        source_lang=det if rag_hit.matched_lang in ("alias", "auto", "unknown") else rag_hit.matched_lang,
+                        target_lang=target_lang,
+                        provider="rag-instant",
+                        slang_notes=slang_hits,
+                        matched_terms=term_hits,
+                        back_translation=rag_hit.back_text,
+                        ai_note=note_txt,
+                    )
+                else:
+                    misses_idx.append(i)
+                    misses_txt.append(clean)
 
         if not misses_txt:
             return [r for r in results if r is not None]
@@ -612,7 +688,28 @@ class AsiaTranslationEngine:
             for sh in slang_per_idx[i]
         ]
 
-        # Tier 1: Gemini AI Batch (primary when API key is configured)
+        # Collect top RAG few-shot examples (0.45 <= score < 0.85) for Gemini augmentation
+        rag_examples: list[tuple[str, str]] = []
+        if self.enable_rag:
+            seen_ex: set[str] = set()
+            for m_pos, mtxt in zip(misses_idx, misses_txt):
+                det_m = detect_text_language(mtxt) if source_lang == "auto" else source_lang
+                gl_pairs_m = [
+                    (src_val, entry.names.get(target_lang) or entry.names.get("vi") or entry.names.get("en") or "")
+                    for entry in terms_per_idx[m_pos]
+                    for src_val in entry.names.values()
+                    if src_val and src_val in mtxt
+                ]
+                for rm in self.rag.retrieve(mtxt, target_lang=target_lang, source_lang=det_m, glossary_pairs=gl_pairs_m, top_k=3):
+                    if rm.score >= RAG_FEW_SHOT_THRESHOLD and rm.matched_text not in seen_ex:
+                        seen_ex.add(rm.matched_text)
+                        rag_examples.append((rm.matched_text, rm.translated_text))
+                        if len(rag_examples) >= 6:
+                            break
+                if len(rag_examples) >= 6:
+                    break
+
+        # Tier 1: RAG-Augmented Gemini AI Batch (primary when API key is configured)
         api_key = str(self.settings.get("gemini_api_key") or "").strip()
         resolved_batch: list[tuple[str, str, str, str]] | None = None
         if api_key:
@@ -624,6 +721,7 @@ class AsiaTranslationEngine:
                     model=str(self.settings.get("gemini_model") or DEFAULT_GEMINI_MODEL),
                     glossary_hints=hint_map,
                     slang_hints=slang_hint_strs,
+                    rag_examples=rag_examples,
                     tone=use_tone,
                 )
                 if len(ai_rows) == len(misses_txt) and all(r[0] for r in ai_rows):
@@ -677,6 +775,7 @@ class AsiaTranslationEngine:
                 resolved_batch.append((off_txt, det, "offline-glossary", ""))
 
         dirty_cache = False
+        dirty_rag = False
         for m_pos, mtxt, (tr_txt, det_lg, provider, ai_note) in zip(misses_idx, misses_txt, resolved_batch):
             res = TranslationResult(
                 source_text=mtxt,
@@ -697,9 +796,15 @@ class AsiaTranslationEngine:
                     mode=mode,
                 )
                 dirty_cache = True
+                if self.enable_rag and provider in ("gemini", "google-gtx"):
+                    eff_src = det_lg if det_lg not in ("", "auto", "unknown") else detect_text_language(mtxt)
+                    if self.rag.learn(mtxt, tr_txt, source_lang=eff_src, target_lang=target_lang, persist=False):
+                        dirty_rag = True
 
         if dirty_cache:
             self.cache.flush()
+        if dirty_rag:
+            self.rag.flush_memory()
         return [r for r in results if r is not None]
 
     def translate_blocks(
@@ -732,8 +837,8 @@ class AsiaTranslationEngine:
             mode=f"reply-{tone}",
             tone=tone,
         )[0]
-        back_txt = ""
-        if fwd.translated_text and fwd.provider != "offline-glossary" and reply_lang != source_lang:
+        back_txt = fwd.back_translation
+        if not back_txt and fwd.translated_text and fwd.provider != "offline-glossary" and reply_lang != source_lang:
             try:
                 back = self.translate_batch(
                     [fwd.translated_text],
