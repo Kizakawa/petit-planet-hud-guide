@@ -2663,6 +2663,22 @@ class PepHudManagerWindow:
         )
         self._footer_status_lbl.pack(side="left", fill="x", expand=True)
 
+        self.exit_app_btn = self._ui["CozyCapsuleButton"](
+            footer_inner,
+            text=f"⏻ {self._t('tray.exit_app')}",
+            command=self.exit_application,
+            palette=p,
+            variant="danger",
+            parent_bg=p.header_bg,
+            height=34,
+            min_width=112,
+            padx=12,
+            font_size=9,
+            bold=True,
+        )
+        self.exit_app_btn.pack(side="right", padx=(10, 0))
+        self._themed_controls.append(self.exit_app_btn)
+
         self._footer_watermark_lbl = tk.Label(
             footer_inner,
             text="© 2026 LongLeo",
@@ -5123,6 +5139,9 @@ class PepHudManagerWindow:
             return self.stop_overlay()
         return self.start_overlay() is not None
 
+    def _on_guide_overlay_closed(self) -> None:
+        self._guide_overlay = None
+
     def toggle_guide_overlay(self) -> bool:
         """Lazily create and toggle the read-only floating Guide Overlay."""
         if self._guide_overlay is None:
@@ -5132,6 +5151,7 @@ class PepHudManagerWindow:
                 self.root,
                 theme=self.theme,
                 enable_hotkeys=True,
+                on_exit=self._on_guide_overlay_closed,
             )
             self._guide_overlay.show_drawer()
             return True

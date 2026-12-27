@@ -470,6 +470,33 @@ class GuideOverlayTests(unittest.TestCase):
         self.assertTrue(go.get("rules_available"), report)
         self.assertTrue(go.get("wiki_data_available"), report)
 
+    def test_quit_app_destroys_overlay_and_invokes_on_exit(self) -> None:
+        exits: list[int] = []
+        root = tk.Tk()
+        root.withdraw()
+        try:
+            ctrl = GuideOverlayController(
+                root,
+                theme="dark",
+                enable_hotkeys=False,
+                repo=self.repo,
+                on_exit=lambda: exits.append(1),
+            )
+            ctrl.show_drawer()
+            ctrl.hide()
+            self.assertFalse(ctrl._destroyed)
+            self.assertEqual(ctrl.state, "hidden")
+            self.assertEqual(exits, [])
+
+            ctrl.quit_app()
+            self.assertTrue(ctrl._destroyed)
+            self.assertEqual(exits, [1])
+            # Calling quit_app a second time is a safe no-op
+            ctrl.quit_app()
+            self.assertEqual(exits, [1])
+        finally:
+            root.destroy()
+
 
 if __name__ == "__main__":
     unittest.main()

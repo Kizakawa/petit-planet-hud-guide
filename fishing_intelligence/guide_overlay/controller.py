@@ -8,7 +8,7 @@ import argparse
 import queue
 import sys
 import tkinter as tk
-from typing import Any, Sequence
+from typing import Any, Callable, Sequence
 
 from .community_engine import CommunityGuideEngine
 from .creature_engine import CreatureGuideEngine
@@ -46,11 +46,13 @@ class GuideOverlayController:
         theme: str = "dark",
         enable_hotkeys: bool = True,
         repo: GuideRepository | None = None,
+        on_exit: Callable[[], None] | None = None,
     ) -> None:
         self.master = master
         self.theme = str(theme or "dark")
         self.palette: GuidePalette = resolve_guide_palette(self.theme)
         self.repo = repo or get_default_repository()
+        self._on_exit = on_exit
 
         self.flower_engine = FlowerBreedingEngine(self.repo)
         self.recipe_engine = RecipeLookupEngine(self.repo)
@@ -127,12 +129,18 @@ class GuideOverlayController:
         self._title_lbl.pack(side="left")
         make_draggable(self._title_lbl, self.window)
 
-        self._btn_close = tk.Button(
-            self._titlebar, text="✕", command=self.hide, bg=p.header_bg, fg=p.muted,
+        self._btn_quit = tk.Button(
+            self._titlebar, text="✕", command=self.quit_app, bg=p.header_bg, fg=p.danger,
+            activebackground=p.danger, activeforeground="#ffffff",
+            bd=0, padx=6, font=(p.font_family, 9, "bold"), cursor="hand2",
+        )
+        self._btn_quit.pack(side="right")
+        self._btn_hide = tk.Button(
+            self._titlebar, text="—", command=self.hide, bg=p.header_bg, fg=p.muted,
             activebackground=p.surface_alt, activeforeground=p.fg,
             bd=0, padx=5, font=(p.font_family, 9, "bold"), cursor="hand2",
         )
-        self._btn_close.pack(side="right")
+        self._btn_hide.pack(side="right")
         self._btn_pin = tk.Button(
             self._titlebar, text="📌", command=self.toggle_pin, bg=p.header_bg, fg=p.fg,
             activebackground=p.surface_alt, activeforeground=p.fg,
@@ -220,7 +228,7 @@ class GuideOverlayController:
             "community": self.community_view,
         }
 
-        self._status_var = tk.StringVar(value="100% chỉ đọc · Alt+G ẩn/hiện · Alt+P ghim · Alt+S quét")
+        self._status_var = tk.StringVar(value="100% chỉ đọc · Alt+G ẩn/hiện · Alt+P ghim · Alt+S quét · ✕ tắt hẳn")
         self._status_lbl = tk.Label(
             self._outer,
             textvariable=self._status_var,
@@ -234,6 +242,8 @@ class GuideOverlayController:
         self._status_lbl.pack(fill="x", side="bottom")
 
         self.window.bind("<Escape>", lambda _e: self.hide())
+        self.window.bind("<Control-q>", lambda _e: self.quit_app())
+        self.window.bind("<Control-Q>", lambda _e: self.quit_app())
         self.switch_tab("flowers")
 
     def _schedule_pump(self) -> None:
@@ -380,6 +390,17 @@ class GuideOverlayController:
         else:
             self.run_ocr_scan()
 
+    def quit_app(self) -> None:
+        """Fully shut down the Guide Overlay (and exit standalone process if bound)."""
+        if self._destroyed:
+            return
+        self.destroy()
+        if self._on_exit is not None:
+            try:
+                self._on_exit()
+            except tk.TclError:
+                pass
+
     def set_theme(self, theme: str) -> None:
         if self._destroyed:
             return
@@ -389,7 +410,8 @@ class GuideOverlayController:
         self._outer.configure(bg=p.window_bg, highlightbackground=p.accent)
         self._titlebar.configure(bg=p.header_bg)
         self._title_lbl.configure(bg=p.header_bg, fg=p.accent)
-        self._btn_close.configure(bg=p.header_bg, fg=p.muted, activebackground=p.surface_alt, activeforeground=p.fg)
+        self._btn_quit.configure(bg=p.header_bg, fg=p.danger, activebackground=p.danger, activeforeground="#ffffff")
+        self._btn_hide.configure(bg=p.header_bg, fg=p.muted, activebackground=p.surface_alt, activeforeground=p.fg)
         self._btn_pin.configure(bg=p.header_bg, fg=p.fg, activebackground=p.surface_alt, activeforeground=p.fg)
         self._btn_scan.configure(bg=p.header_bg, fg=p.fg, activebackground=p.surface_alt, activeforeground=p.fg)
         self._tab_bar.configure(bg=p.header_bg)
@@ -447,7 +469,12 @@ def main(argv: Sequence[str] | None = None) -> int:
     args = build_parser().parse_args(list(sys.argv[1:] if argv is None else argv))
     root = tk.Tk()
     root.withdraw()
-    ctrl = GuideOverlayController(root, theme=args.theme, enable_hotkeys=not args.no_hotkeys)
+    ctrl = GuideOverlayController(
+        root,
+        theme=args.theme,
+        enable_hotkeys=not args.no_hotkeys,
+        on_exit=root.quit,
+    )
     ctrl.switch_tab(args.tab)
     ctrl.show_drawer()
 
