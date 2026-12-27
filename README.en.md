@@ -12,7 +12,7 @@ Ultra-lightweight **100% read-only** native HUD overlay, **Floating Guide & Sand
 
 [![Origin](https://img.shields.io/badge/Fork%20of-LongLeo287%2FPEP--HUD-2f7d57)](https://github.com/LongLeo287/PEP-HUD)
 [![Platform](https://img.shields.io/badge/Platform-Windows%2010%2F11%20x64-237483)](https://github.com/Kizakawa/petit-planet-hud-guide)
-[![Tests](https://img.shields.io/badge/Unit%20Tests-40%20Passed-4a9f76)](tests/)
+[![Tests](https://img.shields.io/badge/Unit%20Tests-47%20Passed-4a9f76)](tests/)
 [![License](https://img.shields.io/badge/License-AGPL--3.0--or--later-54665e)](LICENSE)
 
 Pure-native Windows companion (zero Electron, zero WebView2) using read-only Windows Graphics Capture (WGC) and offline CPU OCR — automatically tracking catches, insects, shore creatures, gathering, stamina, coins, and per-UID session history across 15 languages, **with a built-in floating Guide & Sandbox Overlay**.
@@ -25,10 +25,11 @@ Pure-native Windows companion (zero Electron, zero WebView2) using read-only Win
   - **🍳 Smart Recipe Lookup:** 162 recipes (VI/EN diacritic-insensitive search), cookware & buff filters, **ingredient reverse-filter** (*Ready Now* / *Missing 1*), and OCR dish matching.
   - **🌱 Special Crops, King Fruits & N-P-K Compost:** 17 crop families × 9 variants (`153` total), 5 preset formations (`2×3`, `3×3`, `2×2`) for **Lush → Odd → Dream King (Lv.6) → Chromatic King (Lv.12)**, `4→5` pity rule, speed-fertilizer warnings, **112 trees**, **23 Luca fruits**, and 5 **N-P-K compost** recipes (`50/50`).
   - **🐟 Creatures Encyclopedia (`317` species):** Fish (`139`), Insects (`96`), and Shore Creatures (`82`) synced from [gameta.gg/petit-planet/vi/](https://gameta.gg/petit-planet/vi/) with live Day/Night **"Active Now"** filter, Weather, Starsea Zone (`H83`/`H84`/`T31`), shadow size, and sell-value sorting.
-  - **🤝 Community (16 Neighbors · Gift Codes · Starsea & Star Drops):** Neighbor birthdays, signature dishes, favorite gifts (reverse-searchable), **16 active gift codes** (incl. **`PEPXMAS1225`**) with 1-click Copy & explicit on-demand Gameta refresh, **3 Starsea zones × 12 islands = 36 islands**, and Shooting/Drifting Star drop tables.
-  - **Global Hotkeys & Click-Through Pin Card:** **`F8`** toggle drawer · **`F9`** compact click-through pin card (`WS_EX_TRANSPARENT | WS_EX_NOACTIVATE`) · **`Ctrl+F8`** 1-shot screen scan (CIE-Lab/HSV day/night-compensated flower grid or tooltip OCR).
+  - **🤝 Community (16 Neighbors · Gift Codes · Starsea & Star Drops):** Neighbor birthdays, signature dishes, favorite gifts (reverse-searchable), **17 active gift codes** (incl. **`QB6TGE3Q4R4V`** & **`PEPXMAS1225`**) with 1-click Copy & explicit on-demand Gameta refresh, **3 Starsea zones × 12 islands = 36 islands**, and Shooting/Drifting Star drop tables.
+  - **🌐 Asia Spatial AI Translator (`Ctrl+F9`):** 1-shot local PP-OCRv5 screen text scan across 7 foreign Asia languages (Simplified/Traditional Chinese, Japanese, Korean, Thai, Indonesian, English) rendering **click-through side-by-side translation bubbles** next to each foreign text block; Gen Z/gaming slang decoding (`yyds`, `666`, `xswl`, `互浇`, `草/www`, `ㅋㅋㅋ`, `ㄱㅅ`, `555`, `wkwk`, `mabar`, `tysm`...) powered by **Gemini AI Batch (optional API key)** + **free Google Translate GTX fallback** + **2,400+ official Gameta 8-language terms**; includes **2-way reply composer with back-translation**, **28 offline Co-op quick phrases**, and **8-language term lookup**.
+  - **Global Hotkeys & Click-Through Pin Card:** **`F8`** toggle drawer · **`F9`** compact click-through pin card · **`Ctrl+F8`** flower grid / OCR item scan · **`Ctrl+F9`** side-by-side screen translation bubbles toggle.
 - **⚡ `Eco` Hardware Profile (`hardware_profile.py`) & Universal ROI (`roi_layout.py`):** Auto-tuned for modest laptops (Intel Core i5-7200U / HD 620 / `1366×768` 16:9 / 16:10 / 21:9), **0% background CPU** when hidden.
-- **🚀 1-Click Launchers & 40 Unit Tests:** `Start-PEP-HUD.bat`, `Start-Guide-Overlay.bat`, `PEP-HUD-SelfCheck.bat`, and **40/40 automated tests** in `tests/`.
+- **🚀 1-Click Launchers & 47 Unit Tests:** `Start-PEP-HUD.bat`, `Start-Guide-Overlay.bat`, `PEP-HUD-SelfCheck.bat`, and **47/47 automated tests** in `tests/`.
 
 [Original PEP-HUD Website](https://pep-hud.vercel.app) · [Preview](#preview) · [Features](#features) · [Quick Start](#quick-start) · [Changelog](CHANGELOG.md) · [Support](#support) · [License & DMCA](#license)
 

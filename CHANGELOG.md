@@ -6,6 +6,12 @@ Versioning follows [Semantic Versioning 2.0.0](https://semver.org/).
 ## [1.0.0] - 2026-12-24
 
 ### Added
+- **Asia Spatial AI Translator (`translator_engine.py`, `screen_text_scanner.py`, `views/spatial_bubbles.py`, `views/translator_view.py`)**:
+  - Harvested **429 curated UI/game terms + 16 official neighbor names + 3 Starsea zone labels** across all 8 Asia locales (`vi`, `zh-CN`, `zh-TW`, `ja`, `ko`, `th`, `id`, `en`) from `gameta.gg/petit-planet/` into `guide_data/asia_gameta_terms.json` (merged with 1,979 catalog entities → **2,400+ verified terms**).
+  - Created `guide_data/asia_slang_glossary.json` with **150+ Asia gaming/Gen Z abbreviations & slang** and **28 offline Co-op quick phrases × 8 Asia languages**.
+  - Added hybrid **Gemini AI Batch + free Google Translate GTX + MyMemory + Offline Glossary** engine with local LRU cache, official term protection, and 2-way **reply composer with automatic back-translation**.
+  - Added **`Ctrl+F9`** 1-shot PP-OCRv5 screen text scanner & click-through **side-by-side spatial translation bubbles** (`SpatialBubbleOverlay`) with anti-overlap layout.
+  - Added new active gift code `QB6TGE3Q4R4V` (`Mầm Luca ×40`) to `guide_data/gameta_wiki_data.json`.
 - **Gameta.gg VI Deep Integration (`guide_overlay/` & `guide_data/gameta_wiki_data.json`)**:
   - **Hair Dye Mixer** (45 combinations × 6 hex shades) inside Flowers tab.
   - **Creatures Tab (`317` species)**: Fish (`139`), Insects (`96`), Shore Creatures (`82`) with live Day/Night `"Đang xuất hiện"` filter, Weather, Starsea Zone, shadow size, sell-value sort, and OCR lookup.

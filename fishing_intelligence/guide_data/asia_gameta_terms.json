@@ -1,0 +1,6273 @@
+{
+  "source_url": "https://gameta.gg/petit-planet/",
+  "i18n_hash": "4ffd782d",
+  "updated_at": "2026-12-27",
+  "languages": [
+    "vi",
+    "en",
+    "zh-CN",
+    "zh-TW",
+    "ja",
+    "ko",
+    "th",
+    "id"
+  ],
+  "neighbors": [
+    {
+      "slug": "dorjelang",
+      "names": {
+        "vi": "Dorjelang",
+        "en": "Dorjelang",
+        "zh-CN": "多杰朗",
+        "zh-TW": "多傑朗",
+        "ja": "ドジェロ",
+        "ko": "도제랑",
+        "th": "ดอร์เจลาง",
+        "id": "Dorjelang"
+      }
+    },
+    {
+      "slug": "elsasani",
+      "names": {
+        "vi": "Elsasani",
+        "en": "Elsasani",
+        "zh-CN": "艾莎莎尼",
+        "zh-TW": "艾莎莎尼",
+        "ja": "エササーニ",
+        "ko": "엘샤샤니",
+        "th": "เอลซาซานี",
+        "id": "Elsasani"
+      }
+    },
+    {
+      "slug": "glenn",
+      "names": {
+        "vi": "Glenn",
+        "en": "Glenn",
+        "zh-CN": "格连",
+        "zh-TW": "格連",
+        "ja": "グレン",
+        "ko": "글렌",
+        "th": "เกล็น",
+        "id": "Glenn"
+      }
+    },
+    {
+      "slug": "harpeno",
+      "names": {
+        "vi": "Harpeno",
+        "en": "Harpeno",
+        "zh-CN": "哈佩诺",
+        "zh-TW": "哈佩諾",
+        "ja": "ハーペノ",
+        "ko": "하페노",
+        "th": "ฮาร์เปโน",
+        "id": "Harpeno"
+      }
+    },
+    {
+      "slug": "heyu",
+      "names": {
+        "vi": "Heyu",
+        "en": "Heyu",
+        "zh-CN": "鹤玉",
+        "zh-TW": "鶴玉",
+        "ja": "ホーユイ",
+        "ko": "하옥",
+        "th": "เฮ่ออวี้",
+        "id": "Heyu"
+      }
+    },
+    {
+      "slug": "isaki",
+      "names": {
+        "vi": "Isaki",
+        "en": "Isaki",
+        "zh-CN": "伊佐奇",
+        "zh-TW": "伊佐奇",
+        "ja": "イサキ",
+        "ko": "이사키",
+        "th": "อิซากิ",
+        "id": "Isaki"
+      }
+    },
+    {
+      "slug": "manna",
+      "names": {
+        "vi": "Manna",
+        "en": "Manna",
+        "zh-CN": "蛮蛮",
+        "zh-TW": "蠻蠻",
+        "ja": "マーナ",
+        "ko": "만만",
+        "th": "แมนนา",
+        "id": "Manna"
+      }
+    },
+    {
+      "slug": "medowlyn",
+      "names": {
+        "vi": "Medowlyn",
+        "en": "Medowlyn",
+        "zh-CN": "绵朵莉",
+        "zh-TW": "綿朵莉",
+        "ja": "メードリン",
+        "ko": "메돌린",
+        "th": "เมโดว์ลิน",
+        "id": "Medowlyn"
+      }
+    },
+    {
+      "slug": "mobai",
+      "names": {
+        "vi": "Mobai",
+        "en": "Mobai",
+        "zh-CN": "莫白",
+        "zh-TW": "莫白",
+        "ja": "モーバ",
+        "ko": "모바이",
+        "th": "โม่ป๋าย",
+        "id": "Mobai"
+      }
+    },
+    {
+      "slug": "mors",
+      "names": {
+        "vi": "Mors",
+        "en": "Mors",
+        "zh-CN": "墨尔斯",
+        "zh-TW": "墨爾斯",
+        "ja": "モルス",
+        "ko": "모르스",
+        "th": "มอร์ส",
+        "id": "Mors"
+      }
+    },
+    {
+      "slug": "msafiri",
+      "names": {
+        "vi": "Msafiri",
+        "en": "Msafiri",
+        "zh-CN": "萨飞里",
+        "zh-TW": "薩飛里",
+        "ja": "サフィール",
+        "ko": "사피르",
+        "th": "มาซาฟิริ",
+        "id": "Msafiri"
+      }
+    },
+    {
+      "slug": "nerina",
+      "names": {
+        "vi": "Nerina",
+        "en": "Nerina",
+        "zh-CN": "纳蕾娜",
+        "zh-TW": "納蕾娜",
+        "ja": "ネレイナ",
+        "ko": "네리나",
+        "th": "เนริน่า",
+        "id": "Nerina"
+      }
+    },
+    {
+      "slug": "rebella",
+      "names": {
+        "vi": "Rebella",
+        "en": "Rebella",
+        "zh-CN": "热贝尔",
+        "zh-TW": "熱貝爾",
+        "ja": "リベーラ",
+        "ko": "리벨라",
+        "th": "เรเบลล่า",
+        "id": "Rebella"
+      }
+    },
+    {
+      "slug": "tika",
+      "names": {
+        "vi": "Tika",
+        "en": "Tika",
+        "zh-CN": "缇卡",
+        "zh-TW": "緹卡",
+        "ja": "ティカ",
+        "ko": "티카",
+        "th": "ทิก้า",
+        "id": "Tika"
+      }
+    },
+    {
+      "slug": "trixie",
+      "names": {
+        "vi": "Trixie",
+        "en": "Trixie",
+        "zh-CN": "鹊可",
+        "zh-TW": "鵲可",
+        "ja": "トリクシー",
+        "ko": "트릭시",
+        "th": "ทริกซี่",
+        "id": "Trixie"
+      }
+    },
+    {
+      "slug": "yunguo",
+      "names": {
+        "vi": "Yunguo",
+        "en": "Yunguo",
+        "zh-CN": "云果",
+        "zh-TW": "雲果",
+        "ja": "ユンカ",
+        "ko": "윈키",
+        "th": "อวิ๋นกั่ว",
+        "id": "Yunguo"
+      }
+    }
+  ],
+  "starsea_zones": [
+    {
+      "zone_code": "H83",
+      "names": {
+        "vi": "Khu H83 Hexia",
+        "en": "H83 Hexia",
+        "zh-CN": "H83 禾夏星域",
+        "zh-TW": "H83 禾夏星域",
+        "ja": "H83 禾夏エリア",
+        "ko": "H83 헥시아 구역",
+        "th": "โซน H83 Hexia",
+        "id": "Zona H83 Hexia"
+      }
+    },
+    {
+      "zone_code": "T31",
+      "names": {
+        "vi": "Khu T31 Taffeh",
+        "en": "T31 Taffeh",
+        "zh-CN": "T31 塔菲星域",
+        "zh-TW": "T31 塔菲星域",
+        "ja": "T31 タフィーエリア",
+        "ko": "T31 타페 구역",
+        "th": "โซน T31 Taffeh",
+        "id": "Zona T31 Taffeh"
+      }
+    },
+    {
+      "zone_code": "H84",
+      "names": {
+        "vi": "Mùa Tuyết Phủ · Hexia H84",
+        "en": "Snowy H84 Hexia",
+        "zh-CN": "H84 冰雪禾夏星域",
+        "zh-TW": "H84 冰雪禾夏星域",
+        "ja": "雪景色 H84 禾夏エリア",
+        "ko": "설경 H84 헥시아 구역",
+        "th": "H84 Hexia ฤดูหิมะ",
+        "id": "H84 Hexia Bersalju"
+      }
+    }
+  ],
+  "game_terms": [
+    {
+      "key": "cl.all",
+      "category": "ui_cl",
+      "names": {
+        "vi": "Tất cả Trang Phục",
+        "en": "All clothes",
+        "zh-CN": "全部服装",
+        "zh-TW": "全部服裝",
+        "ja": "すべての服",
+        "ko": "모든 의상",
+        "th": "เสื้อผ้าทั้งหมด",
+        "id": "Semua pakaian"
+      }
+    },
+    {
+      "key": "cl.buy",
+      "category": "ui_cl",
+      "names": {
+        "vi": "Giá mua",
+        "en": "Buy for",
+        "zh-CN": "售价",
+        "zh-TW": "售價",
+        "ja": "価格",
+        "ko": "구매 가격",
+        "th": "ราคา",
+        "id": "Beli seharga"
+      }
+    },
+    {
+      "key": "cl.colour",
+      "category": "ui_cl",
+      "names": {
+        "vi": "Màu",
+        "en": "Colour",
+        "zh-CN": "颜色",
+        "zh-TW": "顏色",
+        "ja": "色",
+        "ko": "색상",
+        "th": "สี",
+        "id": "Warna"
+      }
+    },
+    {
+      "key": "cl.kind",
+      "category": "ui_cl",
+      "names": {
+        "vi": "Loại",
+        "en": "Kind",
+        "zh-CN": "类型",
+        "zh-TW": "類型",
+        "ja": "種類",
+        "ko": "종류",
+        "th": "ประเภท",
+        "id": "Jenis"
+      }
+    },
+    {
+      "key": "cl.lovedBy",
+      "category": "ui_cl",
+      "names": {
+        "vi": "Được yêu thích bởi",
+        "en": "Loved by",
+        "zh-CN": "最爱它的友邻",
+        "zh-TW": "最愛它的友鄰",
+        "ja": "お気に入りにしている人",
+        "ko": "좋아하는 이웃",
+        "th": "เป็นที่ชื่นชอบของ",
+        "id": "Disukai oleh"
+      }
+    },
+    {
+      "key": "cl.material",
+      "category": "ui_cl",
+      "names": {
+        "vi": "Chất Liệu",
+        "en": "Material",
+        "zh-CN": "材质",
+        "zh-TW": "材質",
+        "ja": "素材",
+        "ko": "재질",
+        "th": "วัสดุ",
+        "id": "Material"
+      }
+    },
+    {
+      "key": "cl.nbWear",
+      "category": "ui_cl",
+      "names": {
+        "vi": "Hàng Xóm có thể mặc",
+        "en": "Neighbors can wear",
+        "zh-CN": "友邻也能穿",
+        "zh-TW": "友鄰也能穿",
+        "ja": "ご近所さんも着られる",
+        "ko": "이웃도 입을 수 있음",
+        "th": "เพื่อนบ้านใส่ได้",
+        "id": "Bisa dipakai Tetangga"
+      }
+    },
+    {
+      "key": "cl.none",
+      "category": "ui_cl",
+      "names": {
+        "vi": "Không có món nào phù hợp.",
+        "en": "No piece matches.",
+        "zh-CN": "没有符合条件的单品。",
+        "zh-TW": "沒有符合條件的單品。",
+        "ja": "該当する服はありません。",
+        "ko": "맞는 아이템이 없어요.",
+        "th": "ไม่พบชิ้นที่ตรงกัน",
+        "id": "Tidak ada item yang cocok."
+      }
+    },
+    {
+      "key": "cl.quality",
+      "category": "ui_cl",
+      "names": {
+        "vi": "Phẩm Chất",
+        "en": "Quality",
+        "zh-CN": "品质",
+        "zh-TW": "品質",
+        "ja": "品質",
+        "ko": "품질",
+        "th": "คุณภาพ",
+        "id": "Kualitas"
+      }
+    },
+    {
+      "key": "cl.set",
+      "category": "ui_cl",
+      "names": {
+        "vi": "Bộ",
+        "en": "Outfit set",
+        "zh-CN": "套装",
+        "zh-TW": "套裝",
+        "ja": "コーデセット",
+        "ko": "세트",
+        "th": "ชุด",
+        "id": "Set"
+      }
+    },
+    {
+      "key": "cl.sortAZ",
+      "category": "ui_cl",
+      "names": {
+        "vi": "A đến Z",
+        "en": "A to Z",
+        "zh-CN": "按名称",
+        "zh-TW": "依名稱",
+        "ja": "名前順",
+        "ko": "가나다순",
+        "th": "A ถึง Z",
+        "id": "A sampai Z"
+      }
+    },
+    {
+      "key": "cl.sortHigh",
+      "category": "ui_cl",
+      "names": {
+        "vi": "Giá, cao đến thấp",
+        "en": "Price, high to low",
+        "zh-CN": "价格从高到低",
+        "zh-TW": "價格由高到低",
+        "ja": "価格の高い順",
+        "ko": "가격 높은 순",
+        "th": "ราคา สูงไปต่ำ",
+        "id": "Harga, termahal dulu"
+      }
+    },
+    {
+      "key": "cl.sortLow",
+      "category": "ui_cl",
+      "names": {
+        "vi": "Giá, thấp đến cao",
+        "en": "Price, low to high",
+        "zh-CN": "价格从低到高",
+        "zh-TW": "價格由低到高",
+        "ja": "価格の安い順",
+        "ko": "가격 낮은 순",
+        "th": "ราคา ต่ำไปสูง",
+        "id": "Harga, termurah dulu"
+      }
+    },
+    {
+      "key": "cl.sortQ",
+      "category": "ui_cl",
+      "names": {
+        "vi": "Phẩm chất, cao trước",
+        "en": "Quality, best first",
+        "zh-CN": "品质从高到低",
+        "zh-TW": "品質由高到低",
+        "ja": "品質の高い順",
+        "ko": "품질 높은 순",
+        "th": "ระดับ สูงสุดก่อน",
+        "id": "Kualitas, terbaik dulu"
+      }
+    },
+    {
+      "key": "cl.style",
+      "category": "ui_cl",
+      "names": {
+        "vi": "Phong Cách",
+        "en": "Style",
+        "zh-CN": "风格",
+        "zh-TW": "風格",
+        "ja": "スタイル",
+        "ko": "스타일",
+        "th": "สไตล์",
+        "id": "Gaya"
+      }
+    },
+    {
+      "key": "cl.tab",
+      "category": "ui_cl",
+      "names": {
+        "vi": "Mục tủ đồ",
+        "en": "Wardrobe tab",
+        "zh-CN": "衣橱分类",
+        "zh-TW": "衣櫥分類",
+        "ja": "クローゼットのタブ",
+        "ko": "옷장 탭",
+        "th": "แท็บตู้เสื้อผ้า",
+        "id": "Tab lemari"
+      }
+    },
+    {
+      "key": "cl.tabs",
+      "category": "ui_cl",
+      "names": {
+        "vi": "Các mục tủ đồ",
+        "en": "Wardrobe tabs",
+        "zh-CN": "衣橱分类",
+        "zh-TW": "衣櫥分類",
+        "ja": "クローゼットのタブ",
+        "ko": "옷장 탭",
+        "th": "แท็บตู้เสื้อผ้า",
+        "id": "Tab lemari"
+      }
+    },
+    {
+      "key": "cl.whoWear",
+      "category": "ui_cl",
+      "names": {
+        "vi": "Ai có thể mặc",
+        "en": "Who can wear it",
+        "zh-CN": "谁能穿",
+        "zh-TW": "誰能穿",
+        "ja": "着られる人",
+        "ko": "입을 수 있는 대상",
+        "th": "ใครใส่ได้",
+        "id": "Siapa yang bisa memakai"
+      }
+    },
+    {
+      "key": "cl.youAndNb",
+      "category": "ui_cl",
+      "names": {
+        "vi": "Bạn và Hàng Xóm",
+        "en": "You and your neighbors",
+        "zh-CN": "你和友邻",
+        "zh-TW": "你和友鄰",
+        "ja": "あなたとご近所さん",
+        "ko": "나와 이웃",
+        "th": "คุณและเพื่อนบ้าน",
+        "id": "Kamu dan Tetangga"
+      }
+    },
+    {
+      "key": "common.birthday",
+      "category": "ui_common",
+      "names": {
+        "vi": "Sinh Nhật",
+        "en": "Birthday",
+        "zh-CN": "生日",
+        "zh-TW": "生日",
+        "ja": "誕生日",
+        "ko": "생일",
+        "th": "วันเกิด",
+        "id": "Ulang Tahun"
+      }
+    },
+    {
+      "key": "common.brand",
+      "category": "ui_common",
+      "names": {
+        "vi": "Petit Planet",
+        "en": "Petit Planet",
+        "zh-CN": "星布谷地",
+        "zh-TW": "星布谷地",
+        "ja": "プチプラネット",
+        "ko": "쁘띠플래닛",
+        "th": "Petit Planet",
+        "id": "Petit Planet"
+      }
+    },
+    {
+      "key": "common.close",
+      "category": "ui_common",
+      "names": {
+        "vi": "Đóng",
+        "zh-CN": "关闭",
+        "zh-TW": "關閉",
+        "ja": "閉じる",
+        "ko": "닫기",
+        "th": "ปิด",
+        "id": "Tutup"
+      }
+    },
+    {
+      "key": "common.level",
+      "category": "ui_common",
+      "names": {
+        "vi": "Cấp",
+        "en": "Level",
+        "zh-CN": "等级",
+        "zh-TW": "等級",
+        "ja": "レベル",
+        "ko": "레벨",
+        "th": "ระดับ",
+        "id": "Level"
+      }
+    },
+    {
+      "key": "common.next",
+      "category": "ui_common",
+      "names": {
+        "vi": "Trang sau",
+        "en": "Next page",
+        "zh-CN": "下一页",
+        "zh-TW": "下一頁",
+        "ja": "次のページ",
+        "ko": "다음 페이지",
+        "th": "หน้าถัดไป",
+        "id": "Halaman berikutnya"
+      }
+    },
+    {
+      "key": "common.pages",
+      "category": "ui_common",
+      "names": {
+        "vi": "Trang",
+        "en": "Pages",
+        "zh-CN": "页码",
+        "zh-TW": "頁碼",
+        "ja": "ページ",
+        "ko": "페이지",
+        "th": "หน้า",
+        "id": "Halaman"
+      }
+    },
+    {
+      "key": "common.prev",
+      "category": "ui_common",
+      "names": {
+        "vi": "Trang trước",
+        "en": "Previous page",
+        "zh-CN": "上一页",
+        "zh-TW": "上一頁",
+        "ja": "前のページ",
+        "ko": "이전 페이지",
+        "th": "หน้าก่อน",
+        "id": "Halaman sebelumnya"
+      }
+    },
+    {
+      "key": "common.reward",
+      "category": "ui_common",
+      "names": {
+        "vi": "Phần Thưởng",
+        "en": "Reward",
+        "zh-CN": "奖励",
+        "zh-TW": "獎勵",
+        "ja": "報酬",
+        "ko": "보상",
+        "th": "รางวัล",
+        "id": "Hadiah"
+      }
+    },
+    {
+      "key": "dc.all",
+      "category": "ui_dc",
+      "names": {
+        "vi": "Xong hết",
+        "en": "All done",
+        "zh-CN": "全部完成",
+        "zh-TW": "全部完成",
+        "ja": "すべて完了",
+        "ko": "모두 완료",
+        "th": "เสร็จหมดแล้ว",
+        "id": "Semua selesai"
+      }
+    },
+    {
+      "key": "dc.crumb",
+      "category": "ui_dc",
+      "names": {
+        "vi": "Checklist Hằng Ngày",
+        "en": "Daily Checklist",
+        "zh-CN": "每日清单",
+        "zh-TW": "每日清單",
+        "ja": "デイリーチェックリスト",
+        "ko": "일일 체크리스트",
+        "th": "เช็กลิสต์ประจำวัน",
+        "id": "Checklist Harian"
+      }
+    },
+    {
+      "key": "dc.edit",
+      "category": "ui_dc",
+      "names": {
+        "vi": "Sửa danh sách",
+        "en": "Edit list",
+        "zh-CN": "编辑清单",
+        "zh-TW": "編輯清單",
+        "ja": "リストを編集",
+        "ko": "목록 편집",
+        "th": "แก้ไขรายการ",
+        "id": "Edit daftar"
+      }
+    },
+    {
+      "key": "dc.f.anchor",
+      "category": "ui_dc",
+      "names": {
+        "vi": "Tại Mua Sắm Loomix",
+        "en": "At Loomix Mart",
+        "zh-CN": "络米购有售",
+        "zh-TW": "絡米購有售",
+        "ja": "ルミーショップで購入",
+        "ko": "루미 쇼핑에서 구매",
+        "th": "ที่ลูมิกซ์มาร์ท",
+        "id": "Di Loomi Mart"
+      }
+    },
+    {
+      "key": "dc.f.buy",
+      "category": "ui_dc",
+      "names": {
+        "vi": "Mỗi ngày 5 món ở tiệm của Glenn",
+        "en": "5 a day at Glenn’s",
+        "zh-CN": "格连商店每天5件",
+        "zh-TW": "格連商店每天5件",
+        "ja": "グレンマートで1日5個",
+        "ko": "글렌 상점에서 하루 5개",
+        "th": "วันละ 5 ชิ้นที่ร้านของเกล็น",
+        "id": "5 per hari di toko Glenn"
+      }
+    },
+    {
+      "key": "dc.f.cook",
+      "category": "ui_dc",
+      "names": {
+        "vi": "Mỗi món có giới hạn hằng ngày",
+        "en": "Each dish has a daily limit",
+        "zh-CN": "每道菜都有每日上限",
+        "zh-TW": "每道料理都有每日上限",
+        "ja": "料理ごとに1日の上限あり",
+        "ko": "요리마다 하루 한도가 있음",
+        "th": "แต่ละเมนูจำกัดจำนวนต่อวัน",
+        "id": "Tiap hidangan punya batas harian"
+      }
+    },
+    {
+      "key": "dc.f.dash",
+      "category": "ui_dc",
+      "names": {
+        "vi": "Số lượng mỗi ngày có giới hạn",
+        "en": "A limited number each day",
+        "zh-CN": "每日接取数量有限",
+        "zh-TW": "每日能接取的數量有限",
+        "ja": "1日に受けられる数に上限あり",
+        "ko": "하루 수락 횟수 제한",
+        "th": "จำกัดจำนวนในแต่ละวัน",
+        "id": "Jumlahnya terbatas setiap hari"
+      }
+    },
+    {
+      "key": "dc.f.event0",
+      "category": "ui_dc",
+      "names": {
+        "vi": "Xem sự kiện đang diễn ra",
+        "en": "See what is on now",
+        "zh-CN": "看看现在有什么活动",
+        "zh-TW": "看看現在有什麼活動",
+        "ja": "開催中のものをチェック",
+        "ko": "지금 진행 중인 이벤트 확인",
+        "th": "ดูกิจกรรมที่จัดอยู่ตอนนี้",
+        "id": "Lihat yang sedang berlangsung"
+      }
+    },
+    {
+      "key": "dc.f.foot",
+      "category": "ui_dc",
+      "names": {
+        "vi": "Những vòng đầu thưởng nhiều nhất",
+        "en": "The first laps pay the most",
+        "zh-CN": "前几圈奖励最多",
+        "zh-TW": "前幾圈獎勵最多",
+        "ja": "最初の数周が一番お得",
+        "ko": "처음 몇 바퀴의 보상이 가장 커요",
+        "th": "รอบแรกๆ ได้รางวัลมากที่สุด",
+        "id": "Putaran awal memberi paling banyak"
+      }
+    },
+    {
+      "key": "dc.f.jelly",
+      "category": "ui_dc",
+      "names": {
+        "vi": "Từ Giao Lưu Hằng Ngày ở Chợ Phiên",
+        "en": "From Daily Mingle at the Bazaar",
+        "zh-CN": "来自星空街的每日交游",
+        "zh-TW": "來自星空街的每日交流",
+        "ja": "マーケットのデイリー交流で獲得",
+        "ko": "별하늘 바자의 일일 교류에서 획득",
+        "th": "จากการพบปะประจำวันที่ตลาดห้วงดารา",
+        "id": "Dari Interaksi Sehari-hari di Bazaar"
+      }
+    },
+    {
+      "key": "dc.f.meals",
+      "category": "ui_dc",
+      "names": {
+        "vi": "Tuần này. Làm mới vào thứ hai",
+        "en": "This week. New on Monday",
+        "zh-CN": "本周内，周一刷新",
+        "zh-TW": "本週內，週一重置",
+        "ja": "今週分。月曜日にリセット",
+        "ko": "이번 주. 월요일에 초기화",
+        "th": "สัปดาห์นี้ เริ่มใหม่วันจันทร์",
+        "id": "Minggu ini. Baru lagi hari Senin"
+      }
+    },
+    {
+      "key": "dc.f.quiz",
+      "category": "ui_dc",
+      "names": {
+        "vi": "Mỗi ngày một câu hỏi về sinh vật",
+        "en": "One creature question a day",
+        "zh-CN": "每天一道生物题",
+        "zh-TW": "每天一道生物題",
+        "ja": "生物の問題が1日1問",
+        "ko": "하루에 생물 문제 1개",
+        "th": "คำถามเรื่องสิ่งมีชีวิตวันละข้อ",
+        "id": "Satu pertanyaan makhluk per hari"
+      }
+    },
+    {
+      "key": "dc.f.sail",
+      "category": "ui_dc",
+      "names": {
+        "vi": "Mỗi đảo cần một Mỏ Neo Sao",
+        "en": "One Star Anchor for each islet",
+        "zh-CN": "每座星屿消耗1个星锚",
+        "zh-TW": "每座星嶼消耗1個星錨",
+        "ja": "スターランド1か所につきアンカー1個",
+        "ko": "아일랜드마다 스타 앵커 1개",
+        "th": "ใช้สมอดาว 1 อันต่อเกาะ",
+        "id": "Satu Star Anchor untuk tiap pulau"
+      }
+    },
+    {
+      "key": "dc.f.snow",
+      "category": "ui_dc",
+      "names": {
+        "vi": "Chỉ vào ngày có tuyết",
+        "en": "Only on snow days",
+        "zh-CN": "仅限雪天",
+        "zh-TW": "僅限下雪天",
+        "ja": "雪の日だけ",
+        "ko": "눈 오는 날만",
+        "th": "เฉพาะวันที่หิมะตก",
+        "id": "Hanya saat hari bersalju"
+      }
+    },
+    {
+      "key": "dc.f.star",
+      "category": "ui_dc",
+      "names": {
+        "vi": "Nhìn lên trời và ra bãi biển",
+        "en": "Look at the sky and the beach",
+        "zh-CN": "看看天空和海滩",
+        "zh-TW": "看看天空和海灘",
+        "ja": "空と浜辺を探そう",
+        "ko": "하늘과 해변을 살펴보세요",
+        "th": "มองหาบนท้องฟ้าและชายหาด",
+        "id": "Lihat ke langit dan pantai"
+      }
+    },
+    {
+      "key": "dc.f.water",
+      "category": "ui_dc",
+      "names": {
+        "vi": "Không cần khi trời mưa hoặc tuyết",
+        "en": "Not needed when it rains or snows",
+        "zh-CN": "下雨或下雪时不用浇",
+        "zh-TW": "下雨或下雪時不用澆",
+        "ja": "雨や雪の日は不要",
+        "ko": "비나 눈이 오면 필요 없음",
+        "th": "ไม่ต้องรดเมื่อฝนหรือหิมะตก",
+        "id": "Tidak perlu saat hujan atau salju"
+      }
+    },
+    {
+      "key": "dc.f.wheel",
+      "category": "ui_dc",
+      "names": {
+        "vi": "Phiếu đổi bằng Thạch Chợ Phiên",
+        "en": "Tickets cost Bazaar Jellies",
+        "zh-CN": "用街乐果冻换礼帽魔术券",
+        "zh-TW": "用街樂果凍換禮帽魔術券",
+        "ja": "チケットはマーケットゼリーと交換",
+        "ko": "티켓은 바자 젤리로 교환",
+        "th": "ใช้เจลลี่บาร์ซ่าซื้อตั๋ว",
+        "id": "Tiketnya dibeli dengan Bazaar Jelly"
+      }
+    },
+    {
+      "key": "dc.f.wood",
+      "category": "ui_dc",
+      "names": {
+        "vi": "Ngày nào cũng có lại",
+        "en": "Back again every day",
+        "zh-CN": "每天都会重新出现",
+        "zh-TW": "每天都會重新出現",
+        "ja": "毎日また出てくる",
+        "ko": "매일 다시 생겨요",
+        "th": "กลับมาใหม่ทุกวัน",
+        "id": "Muncul lagi setiap hari"
+      }
+    },
+    {
+      "key": "dc.fin",
+      "category": "ui_dc",
+      "names": {
+        "vi": "Hôm nay đã xong hết",
+        "en": "All done for today",
+        "zh-CN": "今天全部完成",
+        "zh-TW": "今天全部完成",
+        "ja": "今日の分はすべて完了",
+        "ko": "오늘 할 일 모두 완료",
+        "th": "วันนี้เสร็จหมดแล้ว",
+        "id": "Semua selesai untuk hari ini"
+      }
+    },
+    {
+      "key": "dc.g.beetle",
+      "category": "ui_dc",
+      "names": {
+        "vi": "Trận Đấu Bọ",
+        "en": "Beetle Battle",
+        "zh-CN": "斗虫对战",
+        "zh-TW": "鬥蟲對戰",
+        "ja": "虫相撲対決",
+        "ko": "곤충 배틀",
+        "th": "ศึกประลองแมลง",
+        "id": "Pertarungan Kumbang"
+      }
+    },
+    {
+      "key": "dc.g.exped",
+      "category": "ui_dc",
+      "names": {
+        "vi": "Thám hiểm",
+        "en": "Expedition",
+        "zh-CN": "探险",
+        "zh-TW": "探險",
+        "ja": "探検",
+        "ko": "탐험",
+        "th": "การสำรวจ",
+        "id": "Ekspedisi"
+      }
+    },
+    {
+      "key": "dc.g.hat",
+      "category": "ui_dc",
+      "names": {
+        "vi": "Hộp Quà Mũ",
+        "en": "Hat Box",
+        "zh-CN": "帽子礼盒",
+        "zh-TW": "帽子禮盒",
+        "ja": "帽子ギフトボックス",
+        "ko": "모자 선물 상자",
+        "th": "กล่องของขวัญหมวก",
+        "id": "Kotak Topi"
+      }
+    },
+    {
+      "key": "dc.g.plush",
+      "category": "ui_dc",
+      "names": {
+        "vi": "Đổi Gấu Bông",
+        "en": "Plushie Exchange",
+        "zh-CN": "兑换玩偶",
+        "zh-TW": "兌換玩偶",
+        "ja": "ぬいぐるみ交換",
+        "ko": "인형 교환",
+        "th": "แลกตุ๊กตา",
+        "id": "Tukar Plushie"
+      }
+    },
+    {
+      "key": "dc.g.stones",
+      "category": "ui_dc",
+      "names": {
+        "vi": "Bổ 3 viên đá",
+        "en": "Crack 3 stones",
+        "zh-CN": "敲开3块石头",
+        "zh-TW": "敲開3塊石頭",
+        "ja": "石を3個割る",
+        "ko": "돌 3개 깨기",
+        "th": "เปิดหิน 3 ก้อน",
+        "id": "Pecahkan 3 batu"
+      }
+    },
+    {
+      "key": "dc.g.traffic",
+      "category": "ui_dc",
+      "names": {
+        "vi": "Đố Vui Giao Thông Thú Vị",
+        "en": "Starsea Traffic Quiz",
+        "zh-CN": "趣味交通问答",
+        "zh-TW": "趣味交通問答",
+        "ja": "楽しい交通クイズ",
+        "ko": "재미있는 교통 퀴즈",
+        "th": "ตอบคำถามเรื่องจราจรแสนสนุก",
+        "id": "Kuis Lalu Lintas Starsea"
+      }
+    },
+    {
+      "key": "dc.g.wing",
+      "category": "ui_dc",
+      "names": {
+        "vi": "So Tài Vịnh Xuân",
+        "en": "Wing Chun Sparring",
+        "zh-CN": "咏春切磋",
+        "zh-TW": "詠春切磋",
+        "ja": "詠春拳の手合わせ",
+        "ko": "영춘권 대련",
+        "th": "การประลองหย่งชุน",
+        "id": "Latihan Tanding Wing Chun"
+      }
+    },
+    {
+      "key": "dc.game",
+      "category": "ui_dc",
+      "names": {
+        "vi": "Trò chơi mỗi ngày",
+        "en": "Daily game",
+        "zh-CN": "每日互动",
+        "zh-TW": "每日互動",
+        "ja": "毎日の遊び",
+        "ko": "일일 게임",
+        "th": "เกมประจำวัน",
+        "id": "Game harian"
+      }
+    },
+    {
+      "key": "dc.given",
+      "category": "ui_dc",
+      "names": {
+        "vi": "Đã Tặng",
+        "en": "Gift given",
+        "zh-CN": "已赠送",
+        "zh-TW": "已贈送",
+        "ja": "贈呈済み",
+        "ko": "선물 완료",
+        "th": "มอบแล้ว",
+        "id": "Hadiah terkirim"
+      }
+    },
+    {
+      "key": "dc.hide",
+      "category": "ui_dc",
+      "names": {
+        "vi": "Chưa mở khóa? Ẩn đi",
+        "en": "Not there yet? Hide it",
+        "zh-CN": "还没解锁？先隐藏",
+        "zh-TW": "還沒解鎖？先隱藏",
+        "ja": "まだ解放していない？非表示にする",
+        "ko": "아직 안 열렸나요? 숨기기",
+        "th": "ยังไม่ปลดล็อก? ซ่อนไว้",
+        "id": "Belum terbuka? Sembunyikan"
+      }
+    },
+    {
+      "key": "dc.met",
+      "category": "ui_dc",
+      "names": {
+        "vi": "Chạm vào Hàng Xóm bạn chưa gặp",
+        "en": "Tap neighbors you haven’t met",
+        "zh-CN": "点按你还没见过的友邻",
+        "zh-TW": "點按你還沒見過的友鄰",
+        "ja": "まだ会っていないご近所さんをタップ",
+        "ko": "아직 만나지 않은 이웃을 탭하세요",
+        "th": "แตะเพื่อนบ้านที่คุณยังไม่เคยพบ",
+        "id": "Ketuk Tetangga yang belum kamu temui"
+      }
+    },
+    {
+      "key": "dc.nx.nb",
+      "category": "ui_dc",
+      "names": {
+        "vi": "Chặng tiếp: Hàng Xóm của bạn",
+        "en": "Next stop: your neighbors",
+        "zh-CN": "下一站：你的友邻",
+        "zh-TW": "下一站：你的友鄰",
+        "ja": "次へ：ご近所さん",
+        "ko": "다음: 이웃",
+        "th": "ช่วงต่อไป: เพื่อนบ้านของคุณ",
+        "id": "Berikutnya: tetanggamu"
+      }
+    },
+    {
+      "key": "dc.nx.phone",
+      "category": "ui_dc",
+      "names": {
+        "vi": "Chặng tiếp: điện thoại",
+        "en": "Next stop: your phone",
+        "zh-CN": "下一站：手机",
+        "zh-TW": "下一站：手機",
+        "ja": "次へ：スマホで",
+        "ko": "다음: 휴대폰에서",
+        "th": "ช่วงต่อไป: โทรศัพท์",
+        "id": "Berikutnya: ponselmu"
+      }
+    },
+    {
+      "key": "dc.nx.planet",
+      "category": "ui_dc",
+      "names": {
+        "vi": "Chặng tiếp: hành tinh của bạn",
+        "en": "Next stop: your planet",
+        "zh-CN": "下一站：你的星球",
+        "zh-TW": "下一站：你的星球",
+        "ja": "次へ：自分の星で",
+        "ko": "다음: 내 플래닛에서",
+        "th": "ช่วงต่อไป: ดาวของคุณ",
+        "id": "Berikutnya: planetmu"
+      }
+    },
+    {
+      "key": "dc.nx.time",
+      "category": "ui_dc",
+      "names": {
+        "vi": "Chặng cuối: nếu còn thời gian",
+        "en": "Last stop: if you have time",
+        "zh-CN": "最后一站：有空的话",
+        "zh-TW": "最後一站：有空的話",
+        "ja": "最後：時間があれば",
+        "ko": "마지막: 시간이 있다면",
+        "th": "ช่วงสุดท้าย: ถ้ามีเวลา",
+        "id": "Tahap terakhir: kalau ada waktu"
+      }
+    },
+    {
+      "key": "dc.open",
+      "category": "ui_dc",
+      "names": {
+        "vi": "Mở",
+        "en": "Open",
+        "zh-CN": "打开",
+        "zh-TW": "開啟",
+        "ja": "開く",
+        "ko": "열기",
+        "th": "เปิด",
+        "id": "Buka"
+      }
+    },
+    {
+      "key": "dc.ownPh",
+      "category": "ui_dc",
+      "names": {
+        "vi": "Thêm việc của bạn",
+        "en": "Add your own",
+        "zh-CN": "添加自己的任务",
+        "zh-TW": "新增自己的任務",
+        "ja": "自分の項目を追加",
+        "ko": "직접 추가하기",
+        "th": "เพิ่มรายการของคุณเอง",
+        "id": "Tambahkan sendiri"
+      }
+    },
+    {
+      "key": "dc.show",
+      "category": "ui_dc",
+      "names": {
+        "vi": "Hiện lại",
+        "en": "Show it again",
+        "zh-CN": "重新显示",
+        "zh-TW": "重新顯示",
+        "ja": "もう一度表示",
+        "ko": "다시 표시",
+        "th": "แสดงอีกครั้ง",
+        "id": "Tampilkan lagi"
+      }
+    },
+    {
+      "key": "dc.st.nb",
+      "category": "ui_dc",
+      "names": {
+        "vi": "Hàng Xóm của bạn",
+        "en": "Your neighbors",
+        "zh-CN": "你的友邻",
+        "zh-TW": "你的友鄰",
+        "ja": "ご近所さん",
+        "ko": "이웃",
+        "th": "เพื่อนบ้านของคุณ",
+        "id": "Tetanggamu"
+      }
+    },
+    {
+      "key": "dc.st.phone",
+      "category": "ui_dc",
+      "names": {
+        "vi": "Trên điện thoại",
+        "en": "On your phone",
+        "zh-CN": "在手机上",
+        "zh-TW": "在手機上",
+        "ja": "スマホで",
+        "ko": "휴대폰에서",
+        "th": "บนโทรศัพท์",
+        "id": "Di ponselmu"
+      }
+    },
+    {
+      "key": "dc.st.planet",
+      "category": "ui_dc",
+      "names": {
+        "vi": "Trên hành tinh của bạn",
+        "en": "On your planet",
+        "zh-CN": "在你的星球上",
+        "zh-TW": "在你的星球上",
+        "ja": "自分の星で",
+        "ko": "내 플래닛에서",
+        "th": "บนดาวของคุณ",
+        "id": "Di planetmu"
+      }
+    },
+    {
+      "key": "dc.st.time",
+      "category": "ui_dc",
+      "names": {
+        "vi": "Nếu còn thời gian",
+        "en": "If you have time",
+        "zh-CN": "有空的话",
+        "zh-TW": "有空的話",
+        "ja": "時間があれば",
+        "ko": "시간이 있다면",
+        "th": "ถ้ามีเวลา",
+        "id": "Kalau ada waktu"
+      }
+    },
+    {
+      "key": "dc.t.anchor",
+      "category": "ui_dc",
+      "names": {
+        "vi": "Mua 3 Mỏ Neo Sao",
+        "en": "Buy 3 Star Anchors",
+        "zh-CN": "购买3个星锚",
+        "zh-TW": "購買3個星錨",
+        "ja": "スターアンカーを3個買う",
+        "ko": "스타 앵커 3개 구매",
+        "th": "ซื้อสมอดาว 3 อัน",
+        "id": "Beli 3 Star Anchor"
+      }
+    },
+    {
+      "key": "dc.t.buy",
+      "category": "ui_dc",
+      "names": {
+        "vi": "Mua ở hành tinh khác",
+        "en": "Buy on other planets",
+        "zh-CN": "在其他星球购物",
+        "zh-TW": "在其他星球購物",
+        "ja": "他の星で買い物",
+        "ko": "다른 플래닛에서 구매",
+        "th": "ซื้อของบนดาวดวงอื่น",
+        "id": "Beli di planet lain"
+      }
+    },
+    {
+      "key": "dc.t.checkin",
+      "category": "ui_dc",
+      "names": {
+        "vi": "Điểm danh HoYoLAB",
+        "en": "HoYoLAB check-in",
+        "zh-CN": "HoYoLAB签到",
+        "zh-TW": "HoYoLAB簽到",
+        "ja": "HoYoLABのログインボーナス",
+        "ko": "HoYoLAB 출석체크",
+        "th": "เช็กอิน HoYoLAB",
+        "id": "Check-in HoYoLAB"
+      }
+    },
+    {
+      "key": "dc.t.cook",
+      "category": "ui_dc",
+      "names": {
+        "vi": "Nấu ăn tăng Độ Thuần Thục",
+        "en": "Cook for Proficiency",
+        "zh-CN": "烹饪提升熟练度",
+        "zh-TW": "烹飪提升熟練度",
+        "ja": "料理で上達度を上げる",
+        "ko": "요리로 숙련도 올리기",
+        "th": "ทำอาหารเพิ่มความชำนาญ",
+        "id": "Masak untuk Keahlian"
+      }
+    },
+    {
+      "key": "dc.t.dash",
+      "category": "ui_dc",
+      "names": {
+        "vi": "Giao Đơn Hàng Sao",
+        "en": "StarDash orders",
+        "zh-CN": "配送星订单",
+        "zh-TW": "配送星訂單",
+        "ja": "スターオーダー",
+        "ko": "스타 오더 배달",
+        "th": "ออเดอร์ดาวชวนชิม",
+        "id": "Pesanan StarDash"
+      }
+    },
+    {
+      "key": "dc.t.event",
+      "category": "ui_dc",
+      "names": {
+        "vi": "Phần Thưởng Sự Kiện",
+        "en": "Event rewards",
+        "zh-CN": "活动奖励",
+        "zh-TW": "活動獎勵",
+        "ja": "キャンペーン報酬",
+        "ko": "이벤트 보상",
+        "th": "รางวัลกิจกรรม",
+        "id": "Hadiah Event"
+      }
+    },
+    {
+      "key": "dc.t.foot",
+      "category": "ui_dc",
+      "names": {
+        "vi": "Dấu Chân\\nHàng Ngày",
+        "en": "Daily Footprints",
+        "zh-CN": "每日足迹",
+        "zh-TW": "每日足跡",
+        "ja": "デイリートレイル",
+        "ko": "일일 발자취",
+        "th": "รอยเท้าประจำวัน",
+        "id": "Footprint Harian"
+      }
+    },
+    {
+      "key": "dc.t.jelly",
+      "category": "ui_dc",
+      "names": {
+        "vi": "Thạch Chợ Phiên",
+        "en": "Bazaar Jellies",
+        "zh-CN": "街乐果冻",
+        "zh-TW": "街樂果凍",
+        "ja": "マーケットゼリー",
+        "ko": "바자 젤리",
+        "th": "เจลลี่บาร์ซ่า",
+        "id": "Bazaar Jelly"
+      }
+    },
+    {
+      "key": "dc.t.light",
+      "category": "ui_dc",
+      "names": {
+        "vi": "Tặng 3 Ánh Sao",
+        "en": "Gift 3 Starlights",
+        "zh-CN": "赠送3个星光",
+        "zh-TW": "贈送3個星光",
+        "ja": "星の光を3つ贈る",
+        "ko": "별빛 3개 선물하기",
+        "th": "มอบแสงดาว 3 ครั้ง",
+        "id": "Beri 3 Starlight"
+      }
+    },
+    {
+      "key": "dc.t.meals",
+      "category": "ui_dc",
+      "names": {
+        "vi": "Tổ chức 2 lần tụ họp",
+        "en": "Host 2 meals",
+        "zh-CN": "发起2次聚餐",
+        "zh-TW": "舉辦2次聚餐",
+        "ja": "食事会を2回開く",
+        "ko": "파티 2회 열기",
+        "th": "จัดสังสรรค์ 2 ครั้ง",
+        "id": "Gelar 2 jamuan"
+      }
+    },
+    {
+      "key": "dc.t.quiz",
+      "category": "ui_dc",
+      "names": {
+        "vi": "Hỏi đáp Vạn Tượng Hội Quán",
+        "en": "Omni-Gallery quiz",
+        "zh-CN": "万象馆答题",
+        "zh-TW": "萬象館答題",
+        "ja": "万象館のクイズ",
+        "ko": "만물 박물관 퀴즈",
+        "th": "ตอบคำถามแกลลอรีโอมนิ",
+        "id": "Kuis Omni-Gallery"
+      }
+    },
+    {
+      "key": "dc.t.sail",
+      "category": "ui_dc",
+      "names": {
+        "vi": "Du Hành Biển Sao",
+        "en": "Starsea Voyage",
+        "zh-CN": "星海旅行",
+        "zh-TW": "星海旅行",
+        "ja": "星の海の旅",
+        "ko": "별바다 여행",
+        "th": "ท่องทะเลดาว",
+        "id": "Starsea Voyage"
+      }
+    },
+    {
+      "key": "dc.t.snow",
+      "category": "ui_dc",
+      "names": {
+        "vi": "Đắp 3 người tuyết",
+        "en": "Build 3 snowmen",
+        "zh-CN": "堆3个雪人",
+        "zh-TW": "堆3個雪人",
+        "ja": "雪だるまを3つ作る",
+        "ko": "눈사람 3개 만들기",
+        "th": "ปั้นตุ๊กตาหิมะ 3 ตัว",
+        "id": "Buat 3 Boneka Salju"
+      }
+    },
+    {
+      "key": "dc.t.star",
+      "category": "ui_dc",
+      "names": {
+        "vi": "Sao Băng, Ngôi Sao Trôi Dạt",
+        "en": "Shooting and Drifting Stars",
+        "zh-CN": "飞流星和漂流星",
+        "zh-TW": "飛流星和漂流星",
+        "ja": "飛流星と漂流星",
+        "ko": "슈팅스타와 표류별",
+        "th": "ดาวพุ่งทะยานและดาวลอยล่อง",
+        "id": "Shooting Star dan Drifting Star"
+      }
+    },
+    {
+      "key": "dc.t.water",
+      "category": "ui_dc",
+      "names": {
+        "vi": "Tưới cây trồng và hoa",
+        "en": "Water crops and flowers",
+        "zh-CN": "给作物和鲜花浇水",
+        "zh-TW": "幫作物和鮮花澆水",
+        "ja": "作物と花に水やり",
+        "ko": "작물과 꽃에 물 주기",
+        "th": "รดน้ำพืชผลและดอกไม้",
+        "id": "Siram hasil panen dan bunga"
+      }
+    },
+    {
+      "key": "dc.t.wheel",
+      "category": "ui_dc",
+      "names": {
+        "vi": "Vòng Quay Ma Thuật Mũ",
+        "en": "Hat-Trick Magic Wheel",
+        "zh-CN": "礼帽魔术大转盘",
+        "zh-TW": "禮帽魔術大轉盤",
+        "ja": "マジカルハット・ルーレット",
+        "ko": "마술모자 룰렛",
+        "th": "วงล้อหมวกมายากล",
+        "id": "Hat-Trick Magic Wheel"
+      }
+    },
+    {
+      "key": "dc.t.wood",
+      "category": "ui_dc",
+      "names": {
+        "vi": "Gỗ, đá, gò đất",
+        "en": "Wood, rocks, dirt mounds",
+        "zh-CN": "原木、碎石、土包",
+        "zh-TW": "原木、碎石、土丘",
+        "ja": "原木・砕石・盛り上がった土",
+        "ko": "원목, 자갈, 흙더미",
+        "th": "ไม้ หิน กองดิน",
+        "id": "Kayu, batu, gundukan tanah"
+      }
+    },
+    {
+      "key": "dc.talked",
+      "category": "ui_dc",
+      "names": {
+        "vi": "Đã trò chuyện",
+        "en": "Talked",
+        "zh-CN": "已聊天",
+        "zh-TW": "已聊天",
+        "ja": "会話済",
+        "ko": "대화 완료",
+        "th": "แชทแล้ว",
+        "id": "Sudah Chat"
+      }
+    },
+    {
+      "key": "dc.tasks",
+      "category": "ui_dc",
+      "names": {
+        "vi": "Nhiệm vụ",
+        "en": "Tasks",
+        "zh-CN": "任务",
+        "zh-TW": "任務",
+        "ja": "やること",
+        "ko": "할 일",
+        "th": "ภารกิจ",
+        "id": "Misi"
+      }
+    },
+    {
+      "key": "dc.unknown",
+      "category": "ui_dc",
+      "names": {
+        "vi": "Chưa rõ",
+        "en": "Not known yet",
+        "zh-CN": "暂时未知",
+        "zh-TW": "目前未知",
+        "ja": "まだ不明",
+        "ko": "아직 알 수 없음",
+        "th": "ยังไม่ทราบ",
+        "id": "Belum diketahui"
+      }
+    },
+    {
+      "key": "dc.usual",
+      "category": "ui_dc",
+      "names": {
+        "vi": "Về thứ tự ban đầu",
+        "en": "Back to the usual order",
+        "zh-CN": "恢复默认顺序",
+        "zh-TW": "恢復預設順序",
+        "ja": "いつもの順番に戻す",
+        "ko": "기본 순서로 되돌리기",
+        "th": "กลับไปใช้ลำดับเดิม",
+        "id": "Kembali ke urutan biasa"
+      }
+    },
+    {
+      "key": "dye.blue",
+      "category": "ui_dye",
+      "names": {
+        "vi": "Xanh Lam",
+        "en": "Blue",
+        "zh-CN": "蓝色",
+        "zh-TW": "藍色",
+        "ja": "青色",
+        "ko": "파란색",
+        "th": "สีฟ้า",
+        "id": "Biru"
+      }
+    },
+    {
+      "key": "dye.brick",
+      "category": "ui_dye",
+      "names": {
+        "vi": "Đỏ Gạch",
+        "en": "Brick red",
+        "zh-CN": "砖红色",
+        "zh-TW": "磚紅色",
+        "ja": "レンガ色",
+        "ko": "벽돌색",
+        "th": "สีแดงอิฐ",
+        "id": "Merah Bata"
+      }
+    },
+    {
+      "key": "dye.brown",
+      "category": "ui_dye",
+      "names": {
+        "vi": "Nâu",
+        "en": "Brown",
+        "zh-CN": "棕色",
+        "zh-TW": "棕色",
+        "ja": "茶色",
+        "ko": "갈색",
+        "th": "สีน้ำตาล",
+        "id": "Coklat"
+      }
+    },
+    {
+      "key": "dye.cream",
+      "category": "ui_dye",
+      "names": {
+        "vi": "Kem",
+        "en": "Cream",
+        "zh-CN": "奶白色",
+        "zh-TW": "奶白色",
+        "ja": "クリーム色",
+        "ko": "크림색",
+        "th": "สีครีม",
+        "id": "Krem"
+      }
+    },
+    {
+      "key": "dye.darkBrown",
+      "category": "ui_dye",
+      "names": {
+        "vi": "Nâu Đậm",
+        "en": "Dark brown",
+        "zh-CN": "深棕色",
+        "zh-TW": "深棕色",
+        "ja": "焦げ茶色",
+        "ko": "진갈색",
+        "th": "สีน้ำตาลเข้ม",
+        "id": "Coklat Tua"
+      }
+    },
+    {
+      "key": "dye.darkGray",
+      "category": "ui_dye",
+      "names": {
+        "vi": "Xám Đậm",
+        "en": "Dark gray",
+        "zh-CN": "深灰色",
+        "zh-TW": "深灰色",
+        "ja": "ダークグレー",
+        "ko": "진회색",
+        "th": "สีเทาเข้ม",
+        "id": "Abu-Abu Tua"
+      }
+    },
+    {
+      "key": "dye.gray",
+      "category": "ui_dye",
+      "names": {
+        "vi": "Xám",
+        "en": "Gray",
+        "zh-CN": "灰色",
+        "zh-TW": "灰色",
+        "ja": "グレー",
+        "ko": "회색",
+        "th": "สีเทา",
+        "id": "Abu-Abu"
+      }
+    },
+    {
+      "key": "dye.green",
+      "category": "ui_dye",
+      "names": {
+        "vi": "Xanh Lá",
+        "en": "Green",
+        "zh-CN": "绿色",
+        "zh-TW": "綠色",
+        "ja": "緑色",
+        "ko": "초록색",
+        "th": "สีเขียว",
+        "id": "Hijau"
+      }
+    },
+    {
+      "key": "dye.lightBrown",
+      "category": "ui_dye",
+      "names": {
+        "vi": "Nâu Nhạt",
+        "en": "Light brown",
+        "zh-CN": "浅棕色",
+        "zh-TW": "淺棕色",
+        "ja": "薄茶色",
+        "ko": "연갈색",
+        "th": "สีน้ำตาลอ่อน",
+        "id": "Coklat Muda"
+      }
+    },
+    {
+      "key": "dye.lightGray",
+      "category": "ui_dye",
+      "names": {
+        "vi": "Xám Nhạt",
+        "en": "Light gray",
+        "zh-CN": "浅灰色",
+        "zh-TW": "淺灰色",
+        "ja": "ライトグレー",
+        "ko": "연회색",
+        "th": "สีเทาอ่อน",
+        "id": "Abu-Abu Muda"
+      }
+    },
+    {
+      "key": "dye.lime",
+      "category": "ui_dye",
+      "names": {
+        "vi": "Xanh Nõn Chuối",
+        "en": "Lime",
+        "zh-CN": "黄绿色",
+        "zh-TW": "黃綠色",
+        "ja": "黄緑色",
+        "ko": "연두색",
+        "th": "สีเขียวมะนาว",
+        "id": "Hijau Limau"
+      }
+    },
+    {
+      "key": "dye.orange",
+      "category": "ui_dye",
+      "names": {
+        "vi": "Cam",
+        "en": "Orange",
+        "zh-CN": "橙色",
+        "zh-TW": "橘色",
+        "ja": "オレンジ色",
+        "ko": "주황색",
+        "th": "สีส้ม",
+        "id": "Oranye"
+      }
+    },
+    {
+      "key": "dye.red",
+      "category": "ui_dye",
+      "names": {
+        "vi": "Đỏ",
+        "en": "Red",
+        "zh-CN": "红色",
+        "zh-TW": "紅色",
+        "ja": "赤色",
+        "ko": "빨간색",
+        "th": "สีแดง",
+        "id": "Merah"
+      }
+    },
+    {
+      "key": "dye.seaGreen",
+      "category": "ui_dye",
+      "names": {
+        "vi": "Xanh Ngọc",
+        "en": "Sea green",
+        "zh-CN": "冷绿色",
+        "zh-TW": "冷綠色",
+        "ja": "シーグリーン",
+        "ko": "청록색",
+        "th": "สีเขียวทะเล",
+        "id": "Hijau Laut"
+      }
+    },
+    {
+      "key": "dye.teal",
+      "category": "ui_dye",
+      "names": {
+        "vi": "Xanh Cổ Vịt",
+        "en": "Teal",
+        "zh-CN": "青色",
+        "zh-TW": "青色",
+        "ja": "水色",
+        "ko": "청색",
+        "th": "สีเขียวอมฟ้า",
+        "id": "Biru Kehijauan"
+      }
+    },
+    {
+      "key": "dye.yellow",
+      "category": "ui_dye",
+      "names": {
+        "vi": "Vàng",
+        "en": "Yellow",
+        "zh-CN": "黄色",
+        "zh-TW": "黃色",
+        "ja": "黄色",
+        "ko": "노란색",
+        "th": "สีเหลือง",
+        "id": "Kuning"
+      }
+    },
+    {
+      "key": "fa.bug.crumb",
+      "category": "ui_fa",
+      "names": {
+        "vi": "Côn trùng",
+        "en": "Bugs",
+        "zh-CN": "虫类",
+        "zh-TW": "蟲類",
+        "ja": "虫",
+        "ko": "곤충",
+        "th": "แมลง",
+        "id": "Serangga"
+      }
+    },
+    {
+      "key": "fa.fish.crumb",
+      "category": "ui_fa",
+      "names": {
+        "vi": "Cá",
+        "en": "Fish",
+        "zh-CN": "鱼类",
+        "zh-TW": "魚類",
+        "ja": "魚",
+        "ko": "물고기",
+        "th": "ปลา",
+        "id": "Ikan"
+      }
+    },
+    {
+      "key": "fa.kinds",
+      "category": "ui_fa",
+      "names": {
+        "vi": "Loại sinh vật",
+        "en": "Creature kinds",
+        "zh-CN": "生物种类",
+        "zh-TW": "生物種類",
+        "ja": "生物の種類",
+        "ko": "생물 종류",
+        "th": "ประเภทสิ่งมีชีวิต",
+        "id": "Jenis makhluk"
+      }
+    },
+    {
+      "key": "fa.o.day",
+      "category": "ui_fa",
+      "names": {
+        "vi": "Chỉ ban ngày",
+        "en": "Only daytime",
+        "zh-CN": "仅白天",
+        "zh-TW": "僅白天",
+        "ja": "昼のみ",
+        "ko": "낮에만",
+        "th": "เฉพาะกลางวัน",
+        "id": "Hanya siang hari"
+      }
+    },
+    {
+      "key": "fa.o.dry",
+      "category": "ui_fa",
+      "names": {
+        "vi": "Trời khô ráo",
+        "en": "Dry weather",
+        "zh-CN": "无雨雪",
+        "zh-TW": "無雨雪",
+        "ja": "雨・雪以外",
+        "ko": "비나 눈이 없는 날",
+        "th": "ไม่มีฝนหรือหิมะ",
+        "id": "Cuaca kering"
+      }
+    },
+    {
+      "key": "fa.o.hexia",
+      "category": "ui_fa",
+      "names": {
+        "vi": "Chỉ ở Hexia",
+        "en": "Only Hexia",
+        "zh-CN": "仅禾夏",
+        "zh-TW": "僅禾夏",
+        "ja": "ヘシャのみ",
+        "ko": "헤샤에서만",
+        "th": "เฉพาะเหอเซี่ย",
+        "id": "Hanya di Hexia"
+      }
+    },
+    {
+      "key": "fa.o.night",
+      "category": "ui_fa",
+      "names": {
+        "vi": "Chỉ ban đêm",
+        "en": "Only nighttime",
+        "zh-CN": "仅夜晚",
+        "zh-TW": "僅夜晚",
+        "ja": "夜のみ",
+        "ko": "밤에만",
+        "th": "เฉพาะกลางคืน",
+        "id": "Hanya larut malam"
+      }
+    },
+    {
+      "key": "fa.o.rain",
+      "category": "ui_fa",
+      "names": {
+        "vi": "Chỉ khi trời mưa",
+        "en": "Only in rain",
+        "zh-CN": "仅雨天",
+        "zh-TW": "僅雨天",
+        "ja": "雨天のみ",
+        "ko": "비 오는 날만",
+        "th": "เฉพาะวันฝนตก",
+        "id": "Hanya saat hujan"
+      }
+    },
+    {
+      "key": "fa.o.snow",
+      "category": "ui_fa",
+      "names": {
+        "vi": "Chỉ khi trời tuyết",
+        "en": "Only in snow",
+        "zh-CN": "仅雪天",
+        "zh-TW": "僅下雪天",
+        "ja": "雪のみ",
+        "ko": "눈 오는 날만",
+        "th": "เฉพาะวันหิมะตก",
+        "id": "Hanya saat bersalju"
+      }
+    },
+    {
+      "key": "fa.o.taffeh",
+      "category": "ui_fa",
+      "names": {
+        "vi": "Chỉ ở Taffeh",
+        "en": "Only Taffeh",
+        "zh-CN": "仅塔法",
+        "zh-TW": "僅塔法",
+        "ja": "タファのみ",
+        "ko": "타파에서만",
+        "th": "เฉพาะทัฟเฟ่",
+        "id": "Hanya di Taffeh"
+      }
+    },
+    {
+      "key": "fa.rg.hexia",
+      "category": "ui_fa",
+      "names": {
+        "vi": "Ở Hexia",
+        "en": "In Hexia",
+        "zh-CN": "禾夏",
+        "zh-TW": "禾夏",
+        "ja": "ヘシャ",
+        "ko": "헤샤",
+        "th": "ในเหอเซี่ย",
+        "id": "Di Hexia"
+      }
+    },
+    {
+      "key": "fa.rg.islet",
+      "category": "ui_fa",
+      "names": {
+        "vi": "Đặc Sản Đảo Sao",
+        "en": "Islets",
+        "zh-CN": "星屿特产",
+        "zh-TW": "星嶼特產",
+        "ja": "スターランド特産",
+        "ko": "아일랜드 특산물",
+        "th": "ของขึ้นชื่อเกาะดวงดาว",
+        "id": "Islet"
+      }
+    },
+    {
+      "key": "fa.rg.taffeh",
+      "category": "ui_fa",
+      "names": {
+        "vi": "Ở Taffeh",
+        "en": "In Taffeh",
+        "zh-CN": "塔法",
+        "zh-TW": "塔法",
+        "ja": "タファ",
+        "ko": "타파",
+        "th": "ในทัฟเฟ่",
+        "id": "Di Taffeh"
+      }
+    },
+    {
+      "key": "fa.sea0",
+      "category": "ui_fa",
+      "names": {
+        "vi": "Xuân",
+        "en": "Spr",
+        "zh-CN": "春",
+        "zh-TW": "春",
+        "ja": "春",
+        "ko": "봄",
+        "th": "ใบไม้ผลิ",
+        "id": "Smi"
+      }
+    },
+    {
+      "key": "fa.sea1",
+      "category": "ui_fa",
+      "names": {
+        "vi": "Hè",
+        "en": "Sum",
+        "zh-CN": "夏",
+        "zh-TW": "夏",
+        "ja": "夏",
+        "ko": "여름",
+        "th": "ร้อน",
+        "id": "Pns"
+      }
+    },
+    {
+      "key": "fa.sea2",
+      "category": "ui_fa",
+      "names": {
+        "vi": "Thu",
+        "en": "Aut",
+        "zh-CN": "秋",
+        "zh-TW": "秋",
+        "ja": "秋",
+        "ko": "가을",
+        "th": "ใบไม้ร่วง",
+        "id": "Ggr"
+      }
+    },
+    {
+      "key": "fa.sea3",
+      "category": "ui_fa",
+      "names": {
+        "vi": "Đông",
+        "en": "Win",
+        "zh-CN": "冬",
+        "zh-TW": "冬",
+        "ja": "冬",
+        "ko": "겨울",
+        "th": "หนาว",
+        "id": "Dgn"
+      }
+    },
+    {
+      "key": "fa.season0",
+      "category": "ui_fa",
+      "names": {
+        "vi": "Mùa Xuân",
+        "en": "Spring",
+        "zh-CN": "春季",
+        "zh-TW": "春天",
+        "ja": "はる",
+        "ko": "봄",
+        "th": "ฤดูใบไม้ผลิ",
+        "id": "Musim Semi"
+      }
+    },
+    {
+      "key": "fa.season1",
+      "category": "ui_fa",
+      "names": {
+        "vi": "Mùa Hè",
+        "en": "Summer",
+        "zh-CN": "夏季",
+        "zh-TW": "夏天",
+        "ja": "なつ",
+        "ko": "여름",
+        "th": "ฤดูร้อน",
+        "id": "Musim Panas"
+      }
+    },
+    {
+      "key": "fa.season2",
+      "category": "ui_fa",
+      "names": {
+        "vi": "Mùa Thu",
+        "en": "Autumn",
+        "zh-CN": "秋季",
+        "zh-TW": "秋天",
+        "ja": "あき",
+        "ko": "가을",
+        "th": "ฤดูใบไม้ร่วง",
+        "id": "Musim Gugur"
+      }
+    },
+    {
+      "key": "fa.season3",
+      "category": "ui_fa",
+      "names": {
+        "vi": "Mùa Đông",
+        "en": "Winter",
+        "zh-CN": "冬季",
+        "zh-TW": "冬天",
+        "ja": "ふゆ",
+        "ko": "겨울",
+        "th": "ฤดูหนาว",
+        "id": "Musim Dingin"
+      }
+    },
+    {
+      "key": "fa.shadow",
+      "category": "ui_fa",
+      "names": {
+        "vi": "Bóng cá",
+        "en": "Fish shadow",
+        "zh-CN": "鱼影",
+        "zh-TW": "魚影",
+        "ja": "魚影",
+        "ko": "물고기 그림자",
+        "th": "เงาปลา",
+        "id": "Bayangan ikan"
+      }
+    },
+    {
+      "key": "fa.shadow0",
+      "category": "ui_fa",
+      "names": {
+        "vi": "Nhỏ",
+        "en": "Small",
+        "zh-CN": "小",
+        "zh-TW": "小",
+        "ja": "小",
+        "ko": "소",
+        "th": "เล็ก",
+        "id": "Kecil"
+      }
+    },
+    {
+      "key": "fa.shadow1",
+      "category": "ui_fa",
+      "names": {
+        "vi": "Vừa",
+        "en": "Medium",
+        "zh-CN": "中",
+        "zh-TW": "中",
+        "ja": "中",
+        "ko": "중",
+        "th": "กลาง",
+        "id": "Sedang"
+      }
+    },
+    {
+      "key": "fa.shadow2",
+      "category": "ui_fa",
+      "names": {
+        "vi": "Lớn",
+        "en": "Large",
+        "zh-CN": "大",
+        "zh-TW": "大",
+        "ja": "大",
+        "ko": "대",
+        "th": "ใหญ่",
+        "id": "Besar"
+      }
+    },
+    {
+      "key": "fa.shore.crumb",
+      "category": "ui_fa",
+      "names": {
+        "vi": "Sinh vật bờ biển",
+        "en": "Shore creatures",
+        "zh-CN": "海滨生物",
+        "zh-TW": "海濱生物",
+        "ja": "海辺の生き物",
+        "ko": "해안 생물",
+        "th": "สัตว์ชายฝั่ง",
+        "id": "Makhluk pantai"
+      }
+    },
+    {
+      "key": "fa.t.day",
+      "category": "ui_fa",
+      "names": {
+        "vi": "Ban Ngày",
+        "en": "Daytime",
+        "zh-CN": "白天",
+        "zh-TW": "白天",
+        "ja": "昼",
+        "ko": "낮",
+        "th": "กลางวัน",
+        "id": "Siang Hari"
+      }
+    },
+    {
+      "key": "fa.t.night",
+      "category": "ui_fa",
+      "names": {
+        "vi": "Ban Đêm",
+        "en": "Nighttime",
+        "zh-CN": "夜晚",
+        "zh-TW": "夜晚",
+        "ja": "夜",
+        "ko": "밤",
+        "th": "กลางคืน",
+        "id": "Larut Malam"
+      }
+    },
+    {
+      "key": "ff.adults",
+      "category": "ui_ff",
+      "names": {
+        "vi": "Chỉ từ 18 tuổi trở lên",
+        "en": "18+ only",
+        "zh-CN": "仅限 18 岁及以上",
+        "zh-TW": "限 18 歲以上",
+        "ja": "18歳以上のみ",
+        "ko": "18세 이상만",
+        "th": "อายุ 18 ปีขึ้นไปเท่านั้น",
+        "id": "Khusus 18 tahun ke atas"
+      }
+    },
+    {
+      "key": "ff.agesLb",
+      "category": "ui_ff",
+      "names": {
+        "vi": "Độ tuổi",
+        "en": "Ages",
+        "zh-CN": "年龄",
+        "zh-TW": "年齡",
+        "ja": "年齢",
+        "ko": "나이",
+        "th": "อายุ",
+        "id": "Usia"
+      }
+    },
+    {
+      "key": "ff.any",
+      "category": "ui_ff",
+      "names": {
+        "vi": "Tất cả",
+        "en": "Any",
+        "zh-CN": "不限",
+        "zh-TW": "不限",
+        "ja": "指定なし",
+        "ko": "전체",
+        "th": "ทั้งหมด",
+        "id": "Bebas"
+      }
+    },
+    {
+      "key": "ff.anyGalaxy",
+      "category": "ui_ff",
+      "names": {
+        "vi": "Mọi thiên hà",
+        "en": "Any galaxy",
+        "zh-CN": "所有星系",
+        "zh-TW": "所有星系",
+        "ja": "すべての星系",
+        "ko": "모든 은하계",
+        "th": "ทุกกาแล็กซี",
+        "id": "Semua galaksi"
+      }
+    },
+    {
+      "key": "ff.anyTime",
+      "category": "ui_ff",
+      "names": {
+        "vi": "Bất cứ lúc nào",
+        "en": "Any time",
+        "zh-CN": "不限时间",
+        "zh-TW": "不限時間",
+        "ja": "いつでも",
+        "ko": "언제든지",
+        "th": "เวลาไหนก็ได้",
+        "id": "Kapan saja"
+      }
+    },
+    {
+      "key": "ff.anywhere",
+      "category": "ui_ff",
+      "names": {
+        "vi": "Mọi nơi",
+        "en": "Anywhere",
+        "zh-CN": "不限",
+        "zh-TW": "不限",
+        "ja": "指定なし",
+        "ko": "전체",
+        "th": "ทุกที่",
+        "id": "Di mana saja"
+      }
+    },
+    {
+      "key": "ff.closestNeighbors",
+      "category": "ui_ff",
+      "names": {
+        "vi": "Hàng Xóm thân thiết nhất",
+        "en": "Closest neighbors",
+        "zh-CN": "最亲密的友邻",
+        "zh-TW": "最親密的友鄰",
+        "ja": "仲のいいご近所さん",
+        "ko": "가장 친한 이웃",
+        "th": "เพื่อนบ้านที่สนิทที่สุด",
+        "id": "Tetangga terdekat"
+      }
+    },
+    {
+      "key": "ff.copied",
+      "category": "ui_ff",
+      "names": {
+        "vi": "Đã sao chép",
+        "en": "Copied",
+        "zh-CN": "已复制",
+        "zh-TW": "已複製",
+        "ja": "コピー済み",
+        "ko": "복사됨",
+        "th": "คัดลอกแล้ว",
+        "id": "Disalin"
+      }
+    },
+    {
+      "key": "ff.copy",
+      "category": "ui_ff",
+      "names": {
+        "vi": "Sao chép",
+        "en": "Copy",
+        "zh-CN": "复制",
+        "zh-TW": "複製",
+        "ja": "コピー",
+        "ko": "복사",
+        "th": "คัดลอก",
+        "id": "Salin"
+      }
+    },
+    {
+      "key": "ff.crumb",
+      "category": "ui_ff",
+      "names": {
+        "vi": "Tìm bạn",
+        "en": "Find Friends",
+        "zh-CN": "找好友",
+        "zh-TW": "找好友",
+        "ja": "フレンド募集",
+        "ko": "친구 찾기",
+        "th": "หาเพื่อน",
+        "id": "Cari Teman"
+      }
+    },
+    {
+      "key": "ff.dontShow",
+      "category": "ui_ff",
+      "names": {
+        "vi": "Không hiển thị",
+        "en": "Don't show",
+        "zh-CN": "不显示",
+        "zh-TW": "不顯示",
+        "ja": "表示しない",
+        "ko": "표시 안 함",
+        "th": "ไม่แสดง",
+        "id": "Jangan tampilkan"
+      }
+    },
+    {
+      "key": "ff.err",
+      "category": "ui_ff",
+      "names": {
+        "vi": "Đã xảy ra lỗi. Vui lòng thử lại.",
+        "en": "Something went wrong. Please try again.",
+        "zh-CN": "出了点问题，请重试。",
+        "zh-TW": "出了點問題，請再試一次。",
+        "ja": "エラーが発生しました。もう一度お試しください。",
+        "ko": "문제가 발생했어요. 다시 시도해 주세요.",
+        "th": "เกิดข้อผิดพลาด โปรดลองอีกครั้ง",
+        "id": "Terjadi kesalahan. Silakan coba lagi."
+      }
+    },
+    {
+      "key": "ff.everyone",
+      "category": "ui_ff",
+      "names": {
+        "vi": "Mọi lứa tuổi",
+        "en": "Everyone",
+        "zh-CN": "不限年龄",
+        "zh-TW": "不限年齡",
+        "ja": "年齢不問",
+        "ko": "나이 무관",
+        "th": "ทุกวัย",
+        "id": "Semua usia"
+      }
+    },
+    {
+      "key": "ff.fromLb",
+      "category": "ui_ff",
+      "names": {
+        "vi": "Đến từ",
+        "en": "From",
+        "zh-CN": "国家/地区",
+        "zh-TW": "國家/地區",
+        "ja": "国・地域",
+        "ko": "국가/지역",
+        "th": "มาจาก",
+        "id": "Asal"
+      }
+    },
+    {
+      "key": "ff.fullProfile",
+      "category": "ui_ff",
+      "names": {
+        "vi": "Hồ sơ đầy đủ",
+        "en": "Full profile",
+        "zh-CN": "完整资料",
+        "zh-TW": "完整資料",
+        "ja": "プロフィール詳細",
+        "ko": "전체 프로필",
+        "th": "โปรไฟล์เต็ม",
+        "id": "Profil lengkap"
+      }
+    },
+    {
+      "key": "ff.galaxy.hexia",
+      "category": "ui_ff",
+      "names": {
+        "vi": "Hexia",
+        "en": "Hexia",
+        "zh-CN": "禾夏",
+        "zh-TW": "禾夏",
+        "ja": "ヘシャ",
+        "ko": "헤샤",
+        "th": "เหอเซี่ย",
+        "id": "Hexia"
+      }
+    },
+    {
+      "key": "ff.galaxy.taffeh",
+      "category": "ui_ff",
+      "names": {
+        "vi": "Taffeh",
+        "en": "Taffeh",
+        "zh-CN": "塔法",
+        "zh-TW": "塔法",
+        "ja": "タファ",
+        "ko": "타파",
+        "th": "ทัฟเฟ่",
+        "id": "Taffeh"
+      }
+    },
+    {
+      "key": "ff.galaxyLb",
+      "category": "ui_ff",
+      "names": {
+        "vi": "Thiên hà:",
+        "en": "Galaxy:",
+        "zh-CN": "星系：",
+        "zh-TW": "星系：",
+        "ja": "星系：",
+        "ko": "은하계:",
+        "th": "กาแล็กซี:",
+        "id": "Galaksi:"
+      }
+    },
+    {
+      "key": "ff.home",
+      "category": "ui_ff",
+      "names": {
+        "vi": "Nhà",
+        "en": "Home",
+        "zh-CN": "房屋",
+        "zh-TW": "房屋",
+        "ja": "家",
+        "ko": "집",
+        "th": "บ้าน",
+        "id": "Rumah"
+      }
+    },
+    {
+      "key": "ff.hours.afternoons",
+      "category": "ui_ff",
+      "names": {
+        "vi": "Buổi chiều",
+        "en": "Afternoons",
+        "zh-CN": "下午",
+        "zh-TW": "下午",
+        "ja": "午後",
+        "ko": "오후",
+        "th": "ช่วงบ่าย",
+        "id": "Siang"
+      }
+    },
+    {
+      "key": "ff.hours.evenings",
+      "category": "ui_ff",
+      "names": {
+        "vi": "Buổi tối",
+        "en": "Evenings",
+        "zh-CN": "傍晚",
+        "zh-TW": "傍晚",
+        "ja": "夕方",
+        "ko": "저녁",
+        "th": "ช่วงเย็น",
+        "id": "Sore"
+      }
+    },
+    {
+      "key": "ff.hours.mornings",
+      "category": "ui_ff",
+      "names": {
+        "vi": "Buổi sáng",
+        "en": "Mornings",
+        "zh-CN": "早上",
+        "zh-TW": "早上",
+        "ja": "朝",
+        "ko": "아침",
+        "th": "ช่วงเช้า",
+        "id": "Pagi"
+      }
+    },
+    {
+      "key": "ff.hours.nights",
+      "category": "ui_ff",
+      "names": {
+        "vi": "Đêm khuya",
+        "en": "Nights",
+        "zh-CN": "晚上",
+        "zh-TW": "晚上",
+        "ja": "夜",
+        "ko": "밤",
+        "th": "ช่วงดึก",
+        "id": "Malam"
+      }
+    },
+    {
+      "key": "ff.hours.pick",
+      "category": "ui_ff",
+      "names": {
+        "vi": "Chọn giờ",
+        "en": "Pick the hours",
+        "zh-CN": "选择时段",
+        "zh-TW": "選擇時段",
+        "ja": "時間帯を選ぶ",
+        "ko": "시간대 선택",
+        "th": "เลือกเวลา",
+        "id": "Pilih jam"
+      }
+    },
+    {
+      "key": "ff.hours.varies",
+      "category": "ui_ff",
+      "names": {
+        "vi": "Tùy lúc",
+        "en": "Varies",
+        "zh-CN": "不固定",
+        "zh-TW": "不固定",
+        "ja": "不定期",
+        "ko": "매번 달라요",
+        "th": "ไม่แน่นอน",
+        "id": "Tidak tentu"
+      }
+    },
+    {
+      "key": "ff.hours.weekends",
+      "category": "ui_ff",
+      "names": {
+        "vi": "Cuối tuần",
+        "en": "Weekends",
+        "zh-CN": "周末",
+        "zh-TW": "週末",
+        "ja": "週末",
+        "ko": "주말",
+        "th": "วันเสาร์และอาทิตย์",
+        "id": "Akhir pekan"
+      }
+    },
+    {
+      "key": "ff.lang.de",
+      "category": "ui_ff",
+      "names": {
+        "vi": "Deutsch",
+        "en": "Deutsch",
+        "zh-CN": "Deutsch",
+        "zh-TW": "Deutsch",
+        "ja": "Deutsch",
+        "ko": "Deutsch",
+        "th": "Deutsch",
+        "id": "Deutsch"
+      }
+    },
+    {
+      "key": "ff.lang.en",
+      "category": "ui_ff",
+      "names": {
+        "vi": "English",
+        "en": "English",
+        "zh-CN": "English",
+        "zh-TW": "English",
+        "ja": "English",
+        "ko": "English",
+        "th": "English",
+        "id": "English"
+      }
+    },
+    {
+      "key": "ff.lang.es",
+      "category": "ui_ff",
+      "names": {
+        "vi": "Español",
+        "en": "Español",
+        "zh-CN": "Español",
+        "zh-TW": "Español",
+        "ja": "Español",
+        "ko": "Español",
+        "th": "Español",
+        "id": "Español"
+      }
+    },
+    {
+      "key": "ff.lang.fr",
+      "category": "ui_ff",
+      "names": {
+        "vi": "Français",
+        "en": "Français",
+        "zh-CN": "Français",
+        "zh-TW": "Français",
+        "ja": "Français",
+        "ko": "Français",
+        "th": "Français",
+        "id": "Français"
+      }
+    },
+    {
+      "key": "ff.lang.id",
+      "category": "ui_ff",
+      "names": {
+        "vi": "Bahasa Indonesia",
+        "en": "Bahasa Indonesia",
+        "zh-CN": "Bahasa Indonesia",
+        "zh-TW": "Bahasa Indonesia",
+        "ja": "Bahasa Indonesia",
+        "ko": "Bahasa Indonesia",
+        "th": "Bahasa Indonesia",
+        "id": "Bahasa Indonesia"
+      }
+    },
+    {
+      "key": "ff.lang.it",
+      "category": "ui_ff",
+      "names": {
+        "vi": "Italiano",
+        "en": "Italiano",
+        "zh-CN": "Italiano",
+        "zh-TW": "Italiano",
+        "ja": "Italiano",
+        "ko": "Italiano",
+        "th": "Italiano",
+        "id": "Italiano"
+      }
+    },
+    {
+      "key": "ff.lang.ja",
+      "category": "ui_ff",
+      "names": {
+        "vi": "日本語",
+        "en": "日本語",
+        "zh-CN": "日本語",
+        "zh-TW": "日本語",
+        "ja": "日本語",
+        "ko": "日本語",
+        "th": "日本語",
+        "id": "日本語"
+      }
+    },
+    {
+      "key": "ff.lang.ko",
+      "category": "ui_ff",
+      "names": {
+        "vi": "한국어",
+        "en": "한국어",
+        "zh-CN": "한국어",
+        "zh-TW": "한국어",
+        "ja": "한국어",
+        "ko": "한국어",
+        "th": "한국어",
+        "id": "한국어"
+      }
+    },
+    {
+      "key": "ff.lang.pt",
+      "category": "ui_ff",
+      "names": {
+        "vi": "Português",
+        "en": "Português",
+        "zh-CN": "Português",
+        "zh-TW": "Português",
+        "ja": "Português",
+        "ko": "Português",
+        "th": "Português",
+        "id": "Português"
+      }
+    },
+    {
+      "key": "ff.lang.ru",
+      "category": "ui_ff",
+      "names": {
+        "vi": "Русский",
+        "en": "Русский",
+        "zh-CN": "Русский",
+        "zh-TW": "Русский",
+        "ja": "Русский",
+        "ko": "Русский",
+        "th": "Русский",
+        "id": "Русский"
+      }
+    },
+    {
+      "key": "ff.lang.th",
+      "category": "ui_ff",
+      "names": {
+        "vi": "ไทย",
+        "en": "ไทย",
+        "zh-CN": "ไทย",
+        "zh-TW": "ไทย",
+        "ja": "ไทย",
+        "ko": "ไทย",
+        "th": "ไทย",
+        "id": "ไทย"
+      }
+    },
+    {
+      "key": "ff.lang.tr",
+      "category": "ui_ff",
+      "names": {
+        "vi": "Türkçe",
+        "en": "Türkçe",
+        "zh-CN": "Türkçe",
+        "zh-TW": "Türkçe",
+        "ja": "Türkçe",
+        "ko": "Türkçe",
+        "th": "Türkçe",
+        "id": "Türkçe"
+      }
+    },
+    {
+      "key": "ff.lang.vi",
+      "category": "ui_ff",
+      "names": {
+        "vi": "Tiếng Việt",
+        "en": "Tiếng Việt",
+        "zh-CN": "Tiếng Việt",
+        "zh-TW": "Tiếng Việt",
+        "ja": "Tiếng Việt",
+        "ko": "Tiếng Việt",
+        "th": "Tiếng Việt",
+        "id": "Tiếng Việt"
+      }
+    },
+    {
+      "key": "ff.lang.zh-hans",
+      "category": "ui_ff",
+      "names": {
+        "vi": "简体中文",
+        "en": "简体中文",
+        "zh-CN": "简体中文",
+        "zh-TW": "简体中文",
+        "ja": "简体中文",
+        "ko": "简体中文",
+        "th": "简体中文",
+        "id": "简体中文"
+      }
+    },
+    {
+      "key": "ff.lang.zh-hant",
+      "category": "ui_ff",
+      "names": {
+        "vi": "繁體中文",
+        "en": "繁體中文",
+        "zh-CN": "繁體中文",
+        "zh-TW": "繁體中文",
+        "ja": "繁體中文",
+        "ko": "繁體中文",
+        "th": "繁體中文",
+        "id": "繁體中文"
+      }
+    },
+    {
+      "key": "ff.languageLb",
+      "category": "ui_ff",
+      "names": {
+        "vi": "Ngôn ngữ",
+        "en": "Language",
+        "zh-CN": "语言",
+        "zh-TW": "語言",
+        "ja": "言語",
+        "ko": "언어",
+        "th": "ภาษา",
+        "id": "Bahasa"
+      }
+    },
+    {
+      "key": "ff.lookingFor",
+      "category": "ui_ff",
+      "names": {
+        "vi": "Muốn làm gì",
+        "en": "Looking for",
+        "zh-CN": "想做的事",
+        "zh-TW": "想做的事",
+        "ja": "やりたいこと",
+        "ko": "원하는 활동",
+        "th": "กิจกรรมที่อยากทำ",
+        "id": "Aktivitas"
+      }
+    },
+    {
+      "key": "ff.noCard",
+      "category": "ui_ff",
+      "names": {
+        "vi": "Bạn chưa có thẻ kết bạn.",
+        "en": "You have no friend card yet.",
+        "zh-CN": "你还没有好友卡片。",
+        "zh-TW": "你還沒有好友卡片。",
+        "ja": "まだフレンド募集カードがありません。",
+        "ko": "아직 친구 카드가 없습니다.",
+        "th": "คุณยังไม่มีการ์ดหาเพื่อน",
+        "id": "Kamu belum punya kartu teman."
+      }
+    },
+    {
+      "key": "ff.notAdults",
+      "category": "ui_ff",
+      "names": {
+        "vi": "Chào đón cả người dưới 18 tuổi",
+        "en": "Under 18 welcome",
+        "zh-CN": "也欢迎未满 18 岁的玩家",
+        "zh-TW": "也歡迎未滿 18 歲的玩家",
+        "ja": "18歳未満も歓迎",
+        "ko": "18세 미만도 환영",
+        "th": "อายุต่ำกว่า 18 ปีก็ได้",
+        "id": "Di bawah 18 tahun juga boleh"
+      }
+    },
+    {
+      "key": "ff.onlineLb",
+      "category": "ui_ff",
+      "names": {
+        "vi": "Online",
+        "en": "Online",
+        "zh-CN": "在线状态",
+        "zh-TW": "上線狀態",
+        "ja": "オンライン状況",
+        "ko": "접속 상태",
+        "th": "ออนไลน์",
+        "id": "Online"
+      }
+    },
+    {
+      "key": "ff.onlineNow",
+      "category": "ui_ff",
+      "names": {
+        "vi": "Đang online",
+        "en": "Online now",
+        "zh-CN": "当前在线",
+        "zh-TW": "目前在線上",
+        "ja": "現在オンライン",
+        "ko": "현재 접속 중",
+        "th": "ออนไลน์อยู่ตอนนี้",
+        "id": "Sedang online"
+      }
+    },
+    {
+      "key": "ff.optional",
+      "category": "ui_ff",
+      "names": {
+        "vi": "không bắt buộc",
+        "en": "optional",
+        "zh-CN": "选填",
+        "zh-TW": "選填",
+        "ja": "任意",
+        "ko": "선택 사항",
+        "th": "ไม่บังคับ",
+        "id": "opsional"
+      }
+    },
+    {
+      "key": "ff.pickSome",
+      "category": "ui_ff",
+      "names": {
+        "vi": "Chọn",
+        "en": "Choose",
+        "zh-CN": "选择",
+        "zh-TW": "選擇",
+        "ja": "選択",
+        "ko": "선택",
+        "th": "เลือก",
+        "id": "Pilih"
+      }
+    },
+    {
+      "key": "ff.planet",
+      "category": "ui_ff",
+      "names": {
+        "vi": "Hành tinh",
+        "en": "Planet",
+        "zh-CN": "星球",
+        "zh-TW": "星球",
+        "ja": "星",
+        "ko": "플래닛",
+        "th": "ดาว",
+        "id": "Planet"
+      }
+    },
+    {
+      "key": "ff.post",
+      "category": "ui_ff",
+      "names": {
+        "vi": "Đăng",
+        "en": "Post",
+        "zh-CN": "发布",
+        "zh-TW": "發布",
+        "ja": "投稿する",
+        "ko": "올리기",
+        "th": "โพสต์",
+        "id": "Pasang"
+      }
+    },
+    {
+      "key": "ff.postCard",
+      "category": "ui_ff",
+      "names": {
+        "vi": "Đăng thẻ tìm bạn",
+        "en": "Post your friend card",
+        "zh-CN": "发布交友卡",
+        "zh-TW": "發布交友卡",
+        "ja": "フレンド募集カードを投稿する",
+        "ko": "친구 찾기 카드 올리기",
+        "th": "โพสต์การ์ดหาเพื่อนของคุณ",
+        "id": "Pasang kartu pertemananmu"
+      }
+    },
+    {
+      "key": "ff.profileErr",
+      "category": "ui_ff",
+      "names": {
+        "vi": "Hiện không thể tải hồ sơ từ game.",
+        "en": "The game's profile couldn't be read right now.",
+        "zh-CN": "暂时无法读取游戏内的个人资料。",
+        "zh-TW": "暫時無法讀取遊戲內的個人資料。",
+        "ja": "現在、ゲーム内のプロフィールを読み込めません。",
+        "ko": "지금은 게임 프로필을 불러올 수 없어요.",
+        "th": "ตอนนี้ยังโหลดโปรไฟล์จากเกมไม่ได้",
+        "id": "Profil dari game belum bisa dimuat saat ini."
+      }
+    },
+    {
+      "key": "ff.remove",
+      "category": "ui_ff",
+      "names": {
+        "vi": "Gỡ",
+        "en": "Remove",
+        "zh-CN": "撤下",
+        "zh-TW": "撤下",
+        "ja": "取り下げる",
+        "ko": "내리기",
+        "th": "นำออก",
+        "id": "Hapus"
+      }
+    },
+    {
+      "key": "ff.removeSure",
+      "category": "ui_ff",
+      "names": {
+        "vi": "Chắc chưa? Gỡ",
+        "en": "Sure? Remove",
+        "zh-CN": "确定撤下？",
+        "zh-TW": "確定撤下？",
+        "ja": "本当に取り下げる？",
+        "ko": "정말 내릴까요?",
+        "th": "แน่ใจไหม? นำออก",
+        "id": "Yakin? Hapus"
+      }
+    },
+    {
+      "key": "ff.seeBoard",
+      "category": "ui_ff",
+      "names": {
+        "vi": "Xem bảng",
+        "en": "See the board",
+        "zh-CN": "查看列表",
+        "zh-TW": "查看列表",
+        "ja": "募集一覧へ",
+        "ko": "게시판 보기",
+        "th": "ดูบอร์ด",
+        "id": "Lihat papan"
+      }
+    },
+    {
+      "key": "ff.serverLb",
+      "category": "ui_ff",
+      "names": {
+        "vi": "Máy chủ",
+        "en": "Server",
+        "zh-CN": "服务器",
+        "zh-TW": "伺服器",
+        "ja": "サーバー",
+        "ko": "서버",
+        "th": "เซิร์ฟเวอร์",
+        "id": "Server"
+      }
+    },
+    {
+      "key": "ff.stDown",
+      "category": "ui_ff",
+      "names": {
+        "vi": "Đã gỡ",
+        "en": "Taken down",
+        "zh-CN": "已撤下",
+        "zh-TW": "已撤下",
+        "ja": "取り下げ済み",
+        "ko": "내려짐",
+        "th": "ถูกนำออก",
+        "id": "Diturunkan"
+      }
+    },
+    {
+      "key": "ff.stRejected",
+      "category": "ui_ff",
+      "names": {
+        "vi": "Không tìm thấy UID",
+        "en": "UID not found",
+        "zh-CN": "未找到 UID",
+        "zh-TW": "找不到 UID",
+        "ja": "UIDが見つかりません",
+        "ko": "UID를 찾을 수 없음",
+        "th": "ไม่พบ UID",
+        "id": "UID tidak ditemukan"
+      }
+    },
+    {
+      "key": "ff.theirCard",
+      "category": "ui_ff",
+      "names": {
+        "vi": "Thẻ tìm bạn của người chơi này",
+        "en": "Their friend card",
+        "zh-CN": "对方的交友卡",
+        "zh-TW": "對方的交友卡",
+        "ja": "このプレイヤーの募集カード",
+        "ko": "이 플레이어의 친구 찾기 카드",
+        "th": "การ์ดหาเพื่อนของผู้เล่นคนนี้",
+        "id": "Kartu pertemanannya"
+      }
+    },
+    {
+      "key": "ff.typeSearch",
+      "category": "ui_ff",
+      "names": {
+        "vi": "Tìm Kiếm",
+        "en": "Search",
+        "zh-CN": "搜索",
+        "zh-TW": "搜尋",
+        "ja": "検索",
+        "ko": "검색",
+        "th": "ค้นหา",
+        "id": "Cari"
+      }
+    },
+    {
+      "key": "ff.upTo4",
+      "category": "ui_ff",
+      "names": {
+        "vi": "tối đa 4",
+        "en": "up to 4",
+        "zh-CN": "最多选 4 项",
+        "zh-TW": "最多選 4 項",
+        "ja": "最大4つ",
+        "ko": "최대 4개",
+        "th": "สูงสุด 4 รายการ",
+        "id": "maksimal 4"
+      }
+    },
+    {
+      "key": "ff.usuallyOnline",
+      "category": "ui_ff",
+      "names": {
+        "vi": "Khung giờ hay online",
+        "en": "Usually online",
+        "zh-CN": "常在线时段",
+        "zh-TW": "常上線的時段",
+        "ja": "よく遊ぶ時間帯",
+        "ko": "주로 접속하는 시간",
+        "th": "เวลาออนไลน์ปกติ",
+        "id": "Biasanya online"
+      }
+    },
+    {
+      "key": "ff.wearing",
+      "category": "ui_ff",
+      "names": {
+        "vi": "Trang phục đang mặc",
+        "en": "Wearing",
+        "zh-CN": "当前穿搭",
+        "zh-TW": "目前穿搭",
+        "ja": "着用中のアイテム",
+        "ko": "착용 중인 아이템",
+        "th": "ชุดที่ใส่",
+        "id": "Yang dikenakan"
+      }
+    },
+    {
+      "key": "ff.whereFrom",
+      "category": "ui_ff",
+      "names": {
+        "vi": "Bạn đến từ đâu?",
+        "en": "Where are you from?",
+        "zh-CN": "你来自哪里？",
+        "zh-TW": "你來自哪裡？",
+        "ja": "あなたの国・地域",
+        "ko": "나의 국가/지역",
+        "th": "คุณมาจากที่ไหน",
+        "id": "Kamu dari mana?"
+      }
+    },
+    {
+      "key": "ff.wish.chat",
+      "category": "ui_ff",
+      "names": {
+        "vi": "Trò chuyện",
+        "en": "Chat",
+        "zh-CN": "聊天",
+        "zh-TW": "聊天",
+        "ja": "おしゃべり",
+        "ko": "채팅",
+        "th": "พูดคุย",
+        "id": "Mengobrol"
+      }
+    },
+    {
+      "key": "ff.wish.collect",
+      "category": "ui_ff",
+      "names": {
+        "vi": "Sưu tầm (Bộ Sưu Tập)",
+        "en": "Collect (Omnidex)",
+        "zh-CN": "收集（万象收藏）",
+        "zh-TW": "蒐集（萬象收藏）",
+        "ja": "収集（万象フォリオ）",
+        "ko": "수집(만물 아카이브)",
+        "th": "สะสมของ (บันทึกโอมนิ)",
+        "id": "Mengoleksi (Omnidex)"
+      }
+    },
+    {
+      "key": "ff.wish.explore",
+      "category": "ui_ff",
+      "names": {
+        "vi": "Khám phá",
+        "en": "Explore",
+        "zh-CN": "探索",
+        "zh-TW": "探索",
+        "ja": "探索",
+        "ko": "탐험",
+        "th": "สำรวจ",
+        "id": "Menjelajah"
+      }
+    },
+    {
+      "key": "ff.wish.play",
+      "category": "ui_ff",
+      "names": {
+        "vi": "Chơi cùng nhau",
+        "en": "Play together",
+        "zh-CN": "一起玩",
+        "zh-TW": "一起玩",
+        "ja": "一緒に遊ぶ",
+        "ko": "같이 놀기",
+        "th": "เล่นด้วยกัน",
+        "id": "Main bareng"
+      }
+    },
+    {
+      "key": "ff.wish.quest",
+      "category": "ui_ff",
+      "names": {
+        "vi": "Nhiệm vụ và sự kiện",
+        "en": "Quests and events",
+        "zh-CN": "任务和活动",
+        "zh-TW": "任務與活動",
+        "ja": "クエストとイベント",
+        "ko": "퀘스트와 이벤트",
+        "th": "ภารกิจและกิจกรรม",
+        "id": "Misi dan event"
+      }
+    },
+    {
+      "key": "ff.wish.quiet",
+      "category": "ui_ff",
+      "names": {
+        "vi": "Chơi không cần chat",
+        "en": "Quiet play",
+        "zh-CN": "不聊天也可以",
+        "zh-TW": "不聊天也可以",
+        "ja": "無言プレイ",
+        "ko": "말없이 함께 놀기",
+        "th": "เล่นแบบไม่เน้นคุย",
+        "id": "Main tanpa banyak bicara"
+      }
+    },
+    {
+      "key": "ff.wish.shop",
+      "category": "ui_ff",
+      "names": {
+        "vi": "Mua sắm",
+        "en": "Shop",
+        "zh-CN": "购物",
+        "zh-TW": "購物",
+        "ja": "買い物",
+        "ko": "쇼핑",
+        "th": "ช้อปปิ้ง",
+        "id": "Belanja"
+      }
+    },
+    {
+      "key": "ff.wish.trade",
+      "category": "ui_ff",
+      "names": {
+        "vi": "Trao đổi",
+        "en": "Trade",
+        "zh-CN": "交易",
+        "zh-TW": "交易",
+        "ja": "アイテム交換",
+        "ko": "거래",
+        "th": "แลกเปลี่ยนของ",
+        "id": "Berdagang"
+      }
+    },
+    {
+      "key": "ff.wish.visit",
+      "category": "ui_ff",
+      "names": {
+        "vi": "Ghé thăm",
+        "en": "Visit",
+        "zh-CN": "互相拜访",
+        "zh-TW": "互相拜訪",
+        "ja": "お互いの星を訪問",
+        "ko": "서로 방문하기",
+        "th": "ไปเยี่ยมกัน",
+        "id": "Saling berkunjung"
+      }
+    },
+    {
+      "key": "ff.wish.water",
+      "category": "ui_ff",
+      "names": {
+        "vi": "Tưới hoa",
+        "en": "Water flowers",
+        "zh-CN": "浇花",
+        "zh-TW": "澆花",
+        "ja": "花の水やり",
+        "ko": "꽃에 물 주기",
+        "th": "รดน้ำดอกไม้",
+        "id": "Menyiram bunga"
+      }
+    },
+    {
+      "key": "ff.yourCard",
+      "category": "ui_ff",
+      "names": {
+        "vi": "Thẻ của bạn",
+        "en": "Your card",
+        "zh-CN": "你的卡片",
+        "zh-TW": "你的卡片",
+        "ja": "あなたのカード",
+        "ko": "내 카드",
+        "th": "การ์ดของคุณ",
+        "id": "Kartumu"
+      }
+    },
+    {
+      "key": "fs.craftK",
+      "category": "ui_fs",
+      "names": {
+        "vi": "Để chế tạo",
+        "en": "To craft",
+        "zh-CN": "制作",
+        "zh-TW": "製作",
+        "ja": "制作",
+        "ko": "제작",
+        "th": "ประดิษฐ์",
+        "id": "Dibuat"
+      }
+    },
+    {
+      "key": "fs.how",
+      "category": "ui_fs",
+      "names": {
+        "vi": "Cách nhận",
+        "en": "How to get it",
+        "zh-CN": "获取方法",
+        "zh-TW": "取得方法",
+        "ja": "入手方法",
+        "ko": "얻는 방법",
+        "th": "วิธีได้รับ",
+        "id": "Cara mendapatkan"
+      }
+    },
+    {
+      "key": "fs.menu",
+      "category": "ui_fs",
+      "names": {
+        "vi": "Bộ Nội Thất",
+        "en": "Furniture Sets",
+        "zh-CN": "家具套组",
+        "zh-TW": "家具套組",
+        "ja": "家具シリーズ",
+        "ko": "가구 세트",
+        "th": "ชุดเฟอร์นิเจอร์",
+        "id": "Set Furnitur"
+      }
+    },
+    {
+      "key": "fs.none",
+      "category": "ui_fs",
+      "names": {
+        "vi": "Không có Bộ nào phù hợp.",
+        "en": "No set matches.",
+        "zh-CN": "没有符合的套组。",
+        "zh-TW": "沒有符合的套組。",
+        "ja": "該当するシリーズはありません。",
+        "ko": "맞는 세트가 없어요.",
+        "th": "ไม่พบชุดที่ตรงกัน",
+        "id": "Tidak ada set yang cocok."
+      }
+    },
+    {
+      "key": "fs.pic",
+      "category": "ui_fs",
+      "names": {
+        "vi": "Hình",
+        "en": "Picture",
+        "zh-CN": "图片",
+        "zh-TW": "圖片",
+        "ja": "画像",
+        "ko": "그림",
+        "th": "รูป",
+        "id": "Gambar"
+      }
+    },
+    {
+      "key": "fs.piece",
+      "category": "ui_fs",
+      "names": {
+        "vi": "Món",
+        "en": "Piece",
+        "zh-CN": "家具",
+        "zh-TW": "家具",
+        "ja": "家具",
+        "ko": "가구",
+        "th": "ชิ้น",
+        "id": "Item"
+      }
+    },
+    {
+      "key": "fu.all",
+      "category": "ui_fu",
+      "names": {
+        "vi": "Tất cả Nội Thất",
+        "en": "All furniture",
+        "zh-CN": "全部家具",
+        "zh-TW": "全部家具",
+        "ja": "すべての家具",
+        "ko": "모든 가구",
+        "th": "เฟอร์นิเจอร์ทั้งหมด",
+        "id": "Semua furnitur"
+      }
+    },
+    {
+      "key": "fu.buy",
+      "category": "ui_fu",
+      "names": {
+        "vi": "Mua",
+        "en": "Buy",
+        "zh-CN": "购买",
+        "zh-TW": "購買",
+        "ja": "購入",
+        "ko": "구매",
+        "th": "ซื้อ",
+        "id": "Beli"
+      }
+    },
+    {
+      "key": "fu.colorCan",
+      "category": "ui_fu",
+      "names": {
+        "vi": "Lon Màu Sắc",
+        "en": "Color Can",
+        "zh-CN": "色彩罐头",
+        "zh-TW": "色彩罐頭",
+        "ja": "カラー缶",
+        "ko": "컬러 캔",
+        "th": "กระป๋องสี",
+        "id": "Color Can"
+      }
+    },
+    {
+      "key": "fu.craft",
+      "category": "ui_fu",
+      "names": {
+        "vi": "Chế tạo",
+        "en": "Craft",
+        "zh-CN": "制作",
+        "zh-TW": "製作",
+        "ja": "制作",
+        "ko": "제작",
+        "th": "ประดิษฐ์",
+        "id": "Buat"
+      }
+    },
+    {
+      "key": "fu.dough",
+      "category": "ui_fu",
+      "names": {
+        "vi": "Xu",
+        "en": "Dough",
+        "zh-CN": "碎钱",
+        "zh-TW": "碎錢",
+        "ja": "コイン",
+        "ko": "코인",
+        "th": "เงินโด",
+        "id": "Dough"
+      }
+    },
+    {
+      "key": "fu.dyeReset",
+      "category": "ui_fu",
+      "names": {
+        "vi": "Cài Lại",
+        "en": "Reset",
+        "zh-CN": "重置",
+        "zh-TW": "重置",
+        "ja": "リセット",
+        "ko": "초기화",
+        "th": "รีเซ็ต",
+        "id": "Reset"
+      }
+    },
+    {
+      "key": "fu.dyeable",
+      "category": "ui_fu",
+      "names": {
+        "vi": "Có Thể Nhuộm",
+        "en": "Dyeable",
+        "zh-CN": "可染色",
+        "zh-TW": "可染色",
+        "ja": "染色可能",
+        "ko": "염색 가능",
+        "th": "ย้อมสีได้",
+        "id": "Dapat Diwarnai"
+      }
+    },
+    {
+      "key": "fu.kinds",
+      "category": "ui_fu",
+      "names": {
+        "vi": "Loại Nội Thất",
+        "en": "Furniture kinds",
+        "zh-CN": "家具种类",
+        "zh-TW": "家具種類",
+        "ja": "家具の分類",
+        "ko": "가구 분류",
+        "th": "ประเภทเฟอร์นิเจอร์",
+        "id": "Jenis furnitur"
+      }
+    },
+    {
+      "key": "fu.materials",
+      "category": "ui_fu",
+      "names": {
+        "vi": "Nguyên liệu",
+        "en": "Materials",
+        "zh-CN": "材料",
+        "zh-TW": "材料",
+        "ja": "素材",
+        "ko": "재질",
+        "th": "วัสดุ",
+        "id": "Bahan"
+      }
+    },
+    {
+      "key": "fu.notDyeable",
+      "category": "ui_fu",
+      "names": {
+        "vi": "Không nhuộm được",
+        "en": "Not dyeable",
+        "zh-CN": "不可染色",
+        "zh-TW": "不可染色",
+        "ja": "染色不可",
+        "ko": "염색 불가",
+        "th": "ย้อมสีไม่ได้",
+        "id": "Tidak bisa diwarnai"
+      }
+    },
+    {
+      "key": "fu.sells",
+      "category": "ui_fu",
+      "names": {
+        "vi": "Giá bán",
+        "en": "Sells for",
+        "zh-CN": "售价",
+        "zh-TW": "售價",
+        "ja": "売値",
+        "ko": "판매 가격",
+        "th": "ราคาขาย",
+        "id": "Harga jual"
+      }
+    },
+    {
+      "key": "fu.size",
+      "category": "ui_fu",
+      "names": {
+        "vi": "Kích Thước",
+        "en": "Size",
+        "zh-CN": "尺寸",
+        "zh-TW": "尺寸",
+        "ja": "サイズ",
+        "ko": "크기",
+        "th": "ขนาด",
+        "id": "Ukuran"
+      }
+    },
+    {
+      "key": "fu.way.buy",
+      "category": "ui_fu",
+      "names": {
+        "vi": "Tiệm Của Glenn",
+        "en": "Glenn's Goods",
+        "zh-CN": "格连商店",
+        "zh-TW": "格連商店",
+        "ja": "グレンマート",
+        "ko": "글렌 상점",
+        "th": "ร้านของเกล็น",
+        "id": "Glenn's Goods"
+      }
+    },
+    {
+      "key": "fu.way.craft",
+      "category": "ui_fu",
+      "names": {
+        "vi": "Chế Tạo Tại Bàn Thủ Công",
+        "en": "Crafting at the DIY Bench",
+        "zh-CN": "手工图桌制作",
+        "zh-TW": "手工圖桌製作",
+        "ja": "工作台で制作",
+        "ko": "DIY 작업대에서 제작",
+        "th": "สร้างที่โต๊ะทำงาน DIY",
+        "id": "Dibuat di DIY Bench"
+      }
+    },
+    {
+      "key": "fu.way.other",
+      "category": "ui_fu",
+      "names": {
+        "vi": "Cách khác",
+        "en": "Other ways",
+        "zh-CN": "其他途径",
+        "zh-TW": "其他途徑",
+        "ja": "その他の入手方法",
+        "ko": "기타 방법",
+        "th": "วิธีอื่น",
+        "id": "Cara lain"
+      }
+    },
+    {
+      "key": "fu.yes",
+      "category": "ui_fu",
+      "names": {
+        "vi": "Có",
+        "en": "Yes",
+        "zh-CN": "是",
+        "zh-TW": "是",
+        "ja": "はい",
+        "ko": "예",
+        "th": "ได้",
+        "id": "Ya"
+      }
+    },
+    {
+      "key": "hd.chart",
+      "category": "ui_hd",
+      "names": {
+        "vi": "Bảng nhuộm tóc bằng hoa",
+        "en": "Flower hair dye chart",
+        "zh-CN": "鲜花染发对照表",
+        "zh-TW": "鮮花染髮對照表",
+        "ja": "フラワーカラー早見表",
+        "ko": "꽃 염색 조합표",
+        "th": "ตารางย้อมผมด้วยดอกไม้",
+        "id": "Tabel pewarnaan rambut bunga"
+      }
+    },
+    {
+      "key": "hd.crumb",
+      "category": "ui_hd",
+      "names": {
+        "vi": "Nhuộm Tóc Bằng Hoa",
+        "en": "Flower Hair Dye",
+        "zh-CN": "鲜花染发",
+        "zh-TW": "鮮花染髮",
+        "ja": "フラワーカラー",
+        "ko": "꽃 염색",
+        "th": "ย้อมผมด้วยดอกไม้",
+        "id": "Pewarnaan Rambut Bunga"
+      }
+    },
+    {
+      "key": "hd.nimue",
+      "category": "ui_hd",
+      "names": {
+        "vi": "Nimue",
+        "en": "Nimue",
+        "zh-CN": "妮妙",
+        "zh-TW": "妮妙",
+        "ja": "ニミュエ",
+        "ko": "니뮤",
+        "th": "นิมูเวย์",
+        "id": "Nimue"
+      }
+    },
+    {
+      "key": "hd.shades",
+      "category": "ui_hd",
+      "names": {
+        "vi": "6 sắc độ của mỗi màu tóc",
+        "en": "The 6 shades of every hair color",
+        "zh-CN": "每种发色的6种色调",
+        "zh-TW": "每種髮色的6種色調",
+        "ja": "各髪色の6段階の色合い",
+        "ko": "머리 색별 6가지 색조",
+        "th": "6 เฉดของทุกสีผม",
+        "id": "6 nuansa tiap warna rambut"
+      }
+    },
+    {
+      "key": "lu.byKind",
+      "category": "ui_lu",
+      "names": {
+        "vi": "Mở khóa của Cây Luca theo loại",
+        "en": "Luca Arbor unlocks by kind",
+        "zh-CN": "按类别的露卡树解锁",
+        "zh-TW": "按類別的露卡樹解鎖",
+        "ja": "種類別のルカの樹の解放",
+        "ko": "종류별 루카 나무 해금",
+        "th": "สิ่งที่ต้นลูก้าปลดล็อกตามประเภท",
+        "id": "Yang dibuka Luca Arbor per jenis"
+      }
+    },
+    {
+      "key": "lu.crumb",
+      "category": "ui_lu",
+      "names": {
+        "vi": "Cây Luca",
+        "en": "Luca Arbor",
+        "zh-CN": "露卡树",
+        "zh-TW": "露卡樹",
+        "ja": "ルカの樹",
+        "ko": "루카 나무",
+        "th": "ต้นลูก้า",
+        "id": "Luca Arbor"
+      }
+    },
+    {
+      "key": "lu.every",
+      "category": "ui_lu",
+      "names": {
+        "vi": "Mọi cấp của Cây Luca",
+        "en": "Every Luca Arbor level",
+        "zh-CN": "露卡树全部等级",
+        "zh-TW": "露卡樹全部等級",
+        "ja": "ルカの樹の全レベル",
+        "ko": "루카 나무 전체 레벨",
+        "th": "ทุกระดับของต้นลูก้า",
+        "id": "Semua level Luca Arbor"
+      }
+    },
+    {
+      "key": "lu.fruits",
+      "category": "ui_lu",
+      "names": {
+        "vi": "Quả Luca",
+        "en": "Luca Fruits",
+        "zh-CN": "露卡果实",
+        "zh-TW": "露卡果實",
+        "ja": "ルカの実",
+        "ko": "루카 열매",
+        "th": "ผลลูก้า",
+        "id": "Luca Fruit"
+      }
+    },
+    {
+      "key": "lu.start",
+      "category": "ui_lu",
+      "names": {
+        "vi": "Bắt đầu",
+        "en": "Start",
+        "zh-CN": "起始",
+        "zh-TW": "起始",
+        "ja": "スタート",
+        "ko": "시작",
+        "th": "เริ่มต้น",
+        "id": "Awal"
+      }
+    },
+    {
+      "key": "lu.tLuca",
+      "category": "ui_lu",
+      "names": {
+        "vi": "Luca tổng cộng",
+        "en": "Luca in all",
+        "zh-CN": "露卡总计",
+        "zh-TW": "露卡總計",
+        "ja": "ルカ合計",
+        "ko": "루카 합계",
+        "th": "ลูก้าทั้งหมด",
+        "id": "Luca total"
+      }
+    },
+    {
+      "key": "lu.tNeighbors",
+      "category": "ui_lu",
+      "names": {
+        "vi": "Hàng Xóm",
+        "en": "Neighbors",
+        "zh-CN": "友邻",
+        "zh-TW": "友鄰",
+        "ja": "ご近所さん",
+        "ko": "이웃",
+        "th": "เพื่อนบ้าน",
+        "id": "Tetangga"
+      }
+    },
+    {
+      "key": "lu.tPlots",
+      "category": "ui_lu",
+      "names": {
+        "vi": "khu đất trồng trọt",
+        "en": "farm plots",
+        "zh-CN": "种植地块",
+        "zh-TW": "種植地塊",
+        "ja": "栽培用耕地",
+        "ko": "농사 구역",
+        "th": "แปลงปลูก",
+        "id": "lahan bertani"
+      }
+    },
+    {
+      "key": "lu.tSlots",
+      "category": "ui_lu",
+      "names": {
+        "vi": "ô trống Quả Luca",
+        "en": "Luca Fruit slots",
+        "zh-CN": "露卡果实空位",
+        "zh-TW": "露卡果實空位",
+        "ja": "ルカの実スロット",
+        "ko": "루카 열매 슬롯",
+        "th": "ช่องผลลูก้า",
+        "id": "slot Luca Fruit"
+      }
+    },
+    {
+      "key": "lu.tSprout",
+      "category": "ui_lu",
+      "names": {
+        "vi": "Mầm Luca nhận lại",
+        "en": "Lucasprouts back",
+        "zh-CN": "返还露芽",
+        "zh-TW": "返還露芽",
+        "ja": "戻るルカの芽",
+        "ko": "돌려받는 루아",
+        "th": "หน่ออ่อนลูก้าที่ได้คืน",
+        "id": "Lucasprout kembali"
+      }
+    },
+    {
+      "key": "lu.thLuca",
+      "category": "ui_lu",
+      "names": {
+        "vi": "Luca cần",
+        "en": "Luca needed",
+        "zh-CN": "所需露卡",
+        "zh-TW": "所需露卡",
+        "ja": "必要なルカ",
+        "ko": "필요한 루카",
+        "th": "ลูก้าที่ต้องใช้",
+        "id": "Luca dibutuhkan"
+      }
+    },
+    {
+      "key": "lu.thUnlocks",
+      "category": "ui_lu",
+      "names": {
+        "vi": "Mở khóa",
+        "en": "Unlocks",
+        "zh-CN": "解锁",
+        "zh-TW": "解鎖",
+        "ja": "解放",
+        "ko": "해금",
+        "th": "ปลดล็อก",
+        "id": "Membuka"
+      }
+    },
+    {
+      "key": "mat.boxes",
+      "category": "ui_mat",
+      "names": {
+        "vi": "Hộp Bất Ngờ Du Hành",
+        "en": "Travel Surprise Boxes",
+        "zh-CN": "旅行惊喜箱",
+        "zh-TW": "旅行驚喜箱",
+        "ja": "旅行サプライズボックス",
+        "ko": "여행 깜짝 상자",
+        "th": "กล่องเซอร์ไพรส์การเดินทาง",
+        "id": "Kotak Kejutan Perjalanan"
+      }
+    },
+    {
+      "key": "mat.less",
+      "category": "ui_mat",
+      "names": {
+        "vi": "Thu gọn",
+        "en": "Show fewer",
+        "zh-CN": "收起",
+        "zh-TW": "收起",
+        "ja": "閉じる",
+        "ko": "접기",
+        "th": "แสดงน้อยลง",
+        "id": "Tampilkan lebih sedikit"
+      }
+    },
+    {
+      "key": "mat.where",
+      "category": "ui_mat",
+      "names": {
+        "vi": "Nơi nhận",
+        "en": "Where",
+        "zh-CN": "获取",
+        "zh-TW": "取得",
+        "ja": "入手場所",
+        "ko": "획득처",
+        "th": "แหล่งที่ได้",
+        "id": "Lokasi"
+      }
+    },
+    {
+      "key": "n.asksHe",
+      "category": "ui_n",
+      "names": {
+        "vi": "Cậu ấy yêu cầu gì",
+        "en": "What he asks",
+        "zh-CN": "他的要求",
+        "zh-TW": "他的要求",
+        "ja": "彼のリクエスト",
+        "ko": "의뢰 내용",
+        "th": "สิ่งที่เขาขอ",
+        "id": "Permintaannya"
+      }
+    },
+    {
+      "key": "n.asksShe",
+      "category": "ui_n",
+      "names": {
+        "vi": "Cô ấy yêu cầu gì",
+        "en": "What she asks",
+        "zh-CN": "她的要求",
+        "zh-TW": "她的要求",
+        "ja": "彼女のリクエスト",
+        "ko": "의뢰 내용",
+        "th": "สิ่งที่เธอขอ",
+        "id": "Permintaannya"
+      }
+    },
+    {
+      "key": "n.bondTask",
+      "category": "ui_n",
+      "names": {
+        "vi": "Nhiệm vụ Độ Thân Thiết",
+        "en": "Bond task",
+        "zh-CN": "亲密度任务",
+        "zh-TW": "親密度任務",
+        "ja": "親密度タスク",
+        "ko": "친밀도 과제",
+        "th": "ภารกิจความสนิท",
+        "id": "Tugas persahabatan"
+      }
+    },
+    {
+      "key": "n.design",
+      "category": "ui_n",
+      "names": {
+        "vi": "Yêu cầu thiết kế",
+        "en": "Design request",
+        "zh-CN": "设计委托",
+        "zh-TW": "設計委託",
+        "ja": "デザインの依頼",
+        "ko": "인테리어 의뢰",
+        "th": "คำขอออกแบบ",
+        "id": "Permintaan desain"
+      }
+    },
+    {
+      "key": "n.dislikes",
+      "category": "ui_n",
+      "names": {
+        "vi": "Không Thích",
+        "en": "Dislikes",
+        "zh-CN": "反感",
+        "zh-TW": "反感",
+        "ja": "嫌い",
+        "ko": "선호하지 않는 것",
+        "th": "ไม่ชอบ",
+        "id": "Benci"
+      }
+    },
+    {
+      "key": "n.dreamHe",
+      "category": "ui_n",
+      "names": {
+        "vi": "Ngôi nhà mơ ước",
+        "en": "His dream home",
+        "zh-CN": "他的理想之家",
+        "zh-TW": "他的理想之家",
+        "ja": "彼のドリームホーム",
+        "ko": "드림하우스",
+        "th": "บ้านในฝันของเขา",
+        "id": "Rumah impiannya"
+      }
+    },
+    {
+      "key": "n.friends",
+      "category": "ui_n",
+      "names": {
+        "vi": "Bạn Bè",
+        "en": "Friends",
+        "zh-CN": "好友",
+        "zh-TW": "好友",
+        "ja": "フレンド",
+        "ko": "친구",
+        "th": "เพื่อน",
+        "id": "Teman"
+      }
+    },
+    {
+      "key": "n.goal",
+      "category": "ui_n",
+      "names": {
+        "vi": "Mục tiêu",
+        "en": "Goal",
+        "zh-CN": "目标",
+        "zh-TW": "目標",
+        "ja": "目標",
+        "ko": "목표",
+        "th": "เป้าหมาย",
+        "id": "Tujuan"
+      }
+    },
+    {
+      "key": "n.indoors",
+      "category": "ui_n",
+      "names": {
+        "vi": "Trong nhà",
+        "en": "Indoors",
+        "zh-CN": "室内",
+        "zh-TW": "室內",
+        "ja": "室内",
+        "ko": "실내",
+        "th": "ภายในบ้าน",
+        "id": "Dalam rumah"
+      }
+    },
+    {
+      "key": "n.keepsake",
+      "category": "ui_n",
+      "names": {
+        "vi": "Quà Kỷ Niệm",
+        "en": "Keepsake",
+        "zh-CN": "友邻纪念礼",
+        "zh-TW": "友鄰紀念禮",
+        "ja": "記念ギフト",
+        "ko": "기념 선물",
+        "th": "ของขวัญที่ระลึก",
+        "id": "Kenang-Kenangan"
+      }
+    },
+    {
+      "key": "n.likes",
+      "category": "ui_n",
+      "names": {
+        "vi": "Yêu Thích",
+        "en": "Likes",
+        "zh-CN": "好感",
+        "zh-TW": "好感",
+        "ja": "好き",
+        "ko": "선호하는 것",
+        "th": "ชอบ",
+        "id": "Senang"
+      }
+    },
+    {
+      "key": "n.pass",
+      "category": "ui_n",
+      "names": {
+        "vi": "Thẻ Du Hành",
+        "en": "Travel Pass",
+        "zh-CN": "旅行季卡",
+        "zh-TW": "旅行季卡",
+        "ja": "トラベルパス",
+        "ko": "트래블 시즌 패스",
+        "th": "บัตรฤดูกาลท่องเที่ยว",
+        "id": "Travel Pass"
+      }
+    },
+    {
+      "key": "n.schedule",
+      "category": "ui_n",
+      "names": {
+        "vi": "Lịch trong ngày",
+        "en": "Daily schedule",
+        "zh-CN": "日常作息",
+        "zh-TW": "日常作息",
+        "ja": "1日のスケジュール",
+        "ko": "하루 일정",
+        "th": "ตารางประจำวัน",
+        "id": "Jadwal harian"
+      }
+    },
+    {
+      "key": "n.specialties",
+      "category": "ui_n",
+      "names": {
+        "vi": "Sở Trường",
+        "en": "Specialties",
+        "zh-CN": "擅长能力",
+        "zh-TW": "擅長能力",
+        "ja": "得意なこと",
+        "ko": "특기",
+        "th": "ความถนัด",
+        "id": "Keahlian"
+      }
+    },
+    {
+      "key": "n.struggles",
+      "category": "ui_n",
+      "names": {
+        "vi": "Sở Đoản",
+        "en": "Struggles With",
+        "zh-CN": "不擅长",
+        "zh-TW": "不擅長",
+        "ja": "苦手",
+        "ko": "서투름",
+        "th": "ไม่ถนัด",
+        "id": "Kurang Pandai"
+      }
+    },
+    {
+      "key": "n.todo",
+      "category": "ui_n",
+      "names": {
+        "vi": "Việc cần làm",
+        "en": "What to do",
+        "zh-CN": "要做什么",
+        "zh-TW": "要做什麼",
+        "ja": "やること",
+        "ko": "할 일",
+        "th": "สิ่งที่ต้องทำ",
+        "id": "Yang harus dilakukan"
+      }
+    },
+    {
+      "key": "n.traits",
+      "category": "ui_n",
+      "names": {
+        "vi": "Tính cách",
+        "en": "Traits",
+        "zh-CN": "性格",
+        "zh-TW": "性格",
+        "ja": "性格",
+        "ko": "특성",
+        "th": "นิสัย",
+        "id": "Sifat"
+      }
+    },
+    {
+      "key": "n.yard",
+      "category": "ui_n",
+      "names": {
+        "vi": "Sân",
+        "en": "Yard",
+        "zh-CN": "庭院",
+        "zh-TW": "庭院",
+        "ja": "庭",
+        "ko": "마당",
+        "th": "สนาม",
+        "id": "Halaman"
+      }
+    },
+    {
+      "key": "nav.breeding",
+      "category": "ui_nav",
+      "names": {
+        "vi": "Lai Tạo Hoa",
+        "en": "Flower Breeding",
+        "zh-CN": "鲜花杂交",
+        "zh-TW": "鮮花雜交",
+        "ja": "花の交配",
+        "ko": "꽃 교배",
+        "th": "ผสมพันธุ์ดอกไม้",
+        "id": "Persilangan Bunga"
+      }
+    },
+    {
+      "key": "nav.clothes",
+      "category": "ui_nav",
+      "names": {
+        "vi": "Trang Phục",
+        "en": "Clothes",
+        "zh-CN": "服装",
+        "zh-TW": "服裝",
+        "ja": "服",
+        "ko": "의상",
+        "th": "เสื้อผ้า",
+        "id": "Pakaian"
+      }
+    },
+    {
+      "key": "nav.codes",
+      "category": "ui_nav",
+      "names": {
+        "vi": "Mã quà",
+        "en": "Codes",
+        "zh-CN": "兑换码",
+        "zh-TW": "兌換碼",
+        "ja": "交換コード",
+        "ko": "코드",
+        "th": "รหัส",
+        "id": "Kode"
+      }
+    },
+    {
+      "key": "nav.community",
+      "category": "ui_nav",
+      "names": {
+        "vi": "Cộng Đồng",
+        "en": "Community",
+        "zh-CN": "社区",
+        "zh-TW": "社群",
+        "ja": "コミュニティ",
+        "ko": "커뮤니티",
+        "th": "คอมมูนิตี้",
+        "id": "Komunitas"
+      }
+    },
+    {
+      "key": "nav.creatures",
+      "category": "ui_nav",
+      "names": {
+        "vi": "Sinh vật",
+        "en": "Creatures",
+        "zh-CN": "生物",
+        "zh-TW": "生物",
+        "ja": "生物",
+        "ko": "생물",
+        "th": "สิ่งมีชีวิต",
+        "id": "Makhluk"
+      }
+    },
+    {
+      "key": "nav.driftStar",
+      "category": "ui_nav",
+      "names": {
+        "vi": "Ngôi Sao Trôi Dạt",
+        "en": "Drifting Star",
+        "zh-CN": "漂流星",
+        "zh-TW": "漂流星",
+        "ja": "漂流星",
+        "ko": "표류별",
+        "th": "ดาวลอยล่อง",
+        "id": "Drifting Star"
+      }
+    },
+    {
+      "key": "nav.events",
+      "category": "ui_nav",
+      "names": {
+        "vi": "Sự kiện",
+        "en": "Events",
+        "zh-CN": "活动",
+        "zh-TW": "活動",
+        "ja": "イベント",
+        "ko": "이벤트",
+        "th": "กิจกรรม",
+        "id": "Event"
+      }
+    },
+    {
+      "key": "nav.furniture",
+      "category": "ui_nav",
+      "names": {
+        "vi": "Nội Thất",
+        "en": "Furniture",
+        "zh-CN": "家具",
+        "zh-TW": "家具",
+        "ja": "家具",
+        "ko": "가구",
+        "th": "เฟอร์นิเจอร์",
+        "id": "Furnitur"
+      }
+    },
+    {
+      "key": "nav.guides",
+      "category": "ui_nav",
+      "names": {
+        "vi": "Hướng dẫn",
+        "en": "Guides",
+        "zh-CN": "攻略",
+        "zh-TW": "攻略",
+        "ja": "攻略",
+        "ko": "공략",
+        "th": "คู่มือ",
+        "id": "Panduan"
+      }
+    },
+    {
+      "key": "nav.home",
+      "category": "ui_nav",
+      "names": {
+        "vi": "Trang chủ",
+        "en": "Home",
+        "zh-CN": "首页",
+        "zh-TW": "首頁",
+        "ja": "ホーム",
+        "ko": "홈",
+        "th": "หน้าแรก",
+        "id": "Beranda"
+      }
+    },
+    {
+      "key": "nav.info",
+      "category": "ui_nav",
+      "names": {
+        "vi": "Thông tin",
+        "en": "Info",
+        "zh-CN": "资讯",
+        "zh-TW": "資訊",
+        "ja": "情報",
+        "ko": "정보",
+        "th": "ข้อมูล",
+        "id": "Info"
+      }
+    },
+    {
+      "key": "nav.logoHome",
+      "category": "ui_nav",
+      "names": {
+        "vi": "Trang chủ Petit Planet",
+        "en": "Petit Planet home",
+        "zh-CN": "星布谷地首页",
+        "zh-TW": "星布谷地首頁",
+        "ja": "プチプラネット ホーム",
+        "ko": "쁘띠플래닛 홈",
+        "th": "หน้าแรก Petit Planet",
+        "id": "Beranda Petit Planet"
+      }
+    },
+    {
+      "key": "nav.menu",
+      "category": "ui_nav",
+      "names": {
+        "vi": "Menu",
+        "en": "Menu",
+        "zh-CN": "菜单",
+        "zh-TW": "選單",
+        "ja": "メニュー",
+        "ko": "메뉴",
+        "th": "เมนู",
+        "id": "Menu"
+      }
+    },
+    {
+      "key": "nav.menuLabel",
+      "category": "ui_nav",
+      "names": {
+        "vi": "Menu Petit Planet",
+        "en": "Petit Planet menu",
+        "zh-CN": "星布谷地菜单",
+        "zh-TW": "星布谷地選單",
+        "ja": "プチプラネット メニュー",
+        "ko": "쁘띠플래닛 메뉴",
+        "th": "เมนู Petit Planet",
+        "id": "Menu Petit Planet"
+      }
+    },
+    {
+      "key": "nav.miniCorner",
+      "category": "ui_nav",
+      "names": {
+        "vi": "Góc Phố Nhỏ",
+        "en": "MiniCorner",
+        "zh-CN": "小街角",
+        "zh-TW": "小街角",
+        "ja": "プラネタグラム",
+        "ko": "플래닛그램",
+        "th": "มุมถนน",
+        "id": "MiniCorner"
+      }
+    },
+    {
+      "key": "nav.omnidex",
+      "category": "ui_nav",
+      "names": {
+        "vi": "Bộ Sưu Tập",
+        "en": "Omnidex",
+        "zh-CN": "万象收藏",
+        "zh-TW": "萬象收藏",
+        "ja": "万象フォリオ",
+        "ko": "만물 아카이브",
+        "th": "บันทึกโอมนิ",
+        "id": "Omnidex"
+      }
+    },
+    {
+      "key": "nav.plants",
+      "category": "ui_nav",
+      "names": {
+        "vi": "Cây trồng",
+        "en": "Plants",
+        "zh-CN": "植物",
+        "zh-TW": "自然植物",
+        "ja": "植物",
+        "ko": "식물",
+        "th": "พืช",
+        "id": "Tanaman"
+      }
+    },
+    {
+      "key": "nav.recipes",
+      "category": "ui_nav",
+      "names": {
+        "vi": "Công Thức",
+        "en": "Recipes",
+        "zh-CN": "菜谱",
+        "zh-TW": "食譜",
+        "ja": "レシピ",
+        "ko": "레시피",
+        "th": "สูตรอาหาร",
+        "id": "Resep"
+      }
+    },
+    {
+      "key": "nav.sec.dishes",
+      "category": "ui_nav",
+      "names": {
+        "vi": "Món ăn",
+        "en": "Dishes",
+        "zh-CN": "菜肴",
+        "zh-TW": "料理",
+        "ja": "料理",
+        "ko": "요리",
+        "th": "อาหาร",
+        "id": "Hidangan"
+      }
+    },
+    {
+      "key": "nav.sec.misc",
+      "category": "ui_nav",
+      "names": {
+        "vi": "Khác",
+        "en": "Miscellaneous",
+        "zh-CN": "杂物",
+        "zh-TW": "雜物",
+        "ja": "その他",
+        "ko": "잡동사니",
+        "th": "ของเบ็ดเตล็ด",
+        "id": "Lain-lain"
+      }
+    },
+    {
+      "key": "nav.shootStar",
+      "category": "ui_nav",
+      "names": {
+        "vi": "Sao Băng",
+        "en": "Shooting Star",
+        "zh-CN": "飞流星",
+        "zh-TW": "飛流星",
+        "ja": "飛流星",
+        "ko": "슈팅스타",
+        "th": "ดาวพุ่งทะยาน",
+        "id": "Shooting Star"
+      }
+    },
+    {
+      "key": "nav.starsea",
+      "category": "ui_nav",
+      "names": {
+        "vi": "Bản Đồ Biển Sao",
+        "en": "Starsea Map",
+        "zh-CN": "星海地图",
+        "zh-TW": "星海地圖",
+        "ja": "星の海マップ",
+        "ko": "별바다 지도",
+        "th": "แผนที่ทะเลดาว",
+        "id": "Peta Starsea"
+      }
+    },
+    {
+      "key": "nav.tools",
+      "category": "ui_nav",
+      "names": {
+        "vi": "Công Cụ",
+        "en": "Tools",
+        "zh-CN": "工具",
+        "zh-TW": "工具",
+        "ja": "ツール",
+        "ko": "도구",
+        "th": "เครื่องมือ",
+        "id": "Alat"
+      }
+    },
+    {
+      "key": "nav.vignettes",
+      "category": "ui_nav",
+      "names": {
+        "vi": "Không Gian Sống",
+        "en": "Vignettes",
+        "zh-CN": "小栖地",
+        "zh-TW": "小棲地",
+        "ja": "ヴィネット",
+        "ko": "보금자리",
+        "th": "มุมพักผ่อน",
+        "id": "Vignette"
+      }
+    },
+    {
+      "key": "nav.visits",
+      "category": "ui_nav",
+      "names": {
+        "vi": "Chợ Mỗi Ngày",
+        "en": "Daily Market",
+        "zh-CN": "每日市集",
+        "zh-TW": "每日市集",
+        "ja": "デイリーマーケット",
+        "ko": "데일리 마켓",
+        "th": "ตลาดประจำวัน",
+        "id": "Pasar Harian"
+      }
+    },
+    {
+      "key": "nb.birthdays",
+      "category": "ui_nb",
+      "names": {
+        "vi": "Sinh Nhật Hàng Xóm Petit Planet",
+        "en": "Petit Planet neighbor birthdays",
+        "zh-CN": "星布谷地友邻生日",
+        "zh-TW": "星布谷地友鄰生日",
+        "ja": "プチプラネット ご近所さんの誕生日",
+        "ko": "쁘띠플래닛 이웃 생일",
+        "th": "วันเกิดเพื่อนบ้านใน Petit Planet",
+        "id": "Ulang tahun tetangga Petit Planet"
+      }
+    },
+    {
+      "key": "nb.byBday",
+      "category": "ui_nb",
+      "names": {
+        "vi": "Theo Sinh Nhật",
+        "en": "Birthday order",
+        "zh-CN": "按生日排序",
+        "zh-TW": "依生日排序",
+        "ja": "誕生日順",
+        "ko": "생일순",
+        "th": "เรียงตามวันเกิด",
+        "id": "Urutan ulang tahun"
+      }
+    },
+    {
+      "key": "nb.more",
+      "category": "ui_nb",
+      "names": {
+        "vi": "Thêm",
+        "en": "More",
+        "zh-CN": "更多",
+        "zh-TW": "更多",
+        "ja": "もっと見る",
+        "ko": "더 보기",
+        "th": "เพิ่มเติม",
+        "id": "Lainnya"
+      }
+    },
+    {
+      "key": "nb.regions",
+      "category": "ui_nb",
+      "names": {
+        "vi": "Khu vực",
+        "en": "Regions",
+        "zh-CN": "地区",
+        "zh-TW": "地區",
+        "ja": "エリア",
+        "ko": "지역",
+        "th": "ภูมิภาค",
+        "id": "Wilayah"
+      }
+    },
+    {
+      "key": "nb.thPlanet",
+      "category": "ui_nb",
+      "names": {
+        "vi": "Hành tinh quê nhà",
+        "en": "Home planet",
+        "zh-CN": "家乡星球",
+        "zh-TW": "家鄉星球",
+        "ja": "出身の星",
+        "ko": "고향 행성",
+        "th": "ดาวบ้านเกิด",
+        "id": "Planet asal"
+      }
+    },
+    {
+      "key": "nb.town",
+      "category": "ui_nb",
+      "names": {
+        "vi": "Hàng Xóm không chuyển đến",
+        "en": "Neighbors who never move in",
+        "zh-CN": "不会入住的友邻",
+        "zh-TW": "不會入住的友鄰",
+        "ja": "引っ越してこないご近所さん",
+        "ko": "이사 오지 않는 이웃",
+        "th": "เพื่อนบ้านที่ไม่ย้ายเข้ามาอยู่",
+        "id": "Tetangga yang tidak pernah pindah"
+      }
+    },
+    {
+      "key": "om.biggest",
+      "category": "ui_om",
+      "names": {
+        "vi": "Con lớn nhất của bạn",
+        "en": "Your biggest one",
+        "zh-CN": "你最大的一只",
+        "zh-TW": "你最大的一隻",
+        "ja": "最大サイズ",
+        "ko": "가장 큰 것",
+        "th": "ตัวใหญ่สุดของคุณ",
+        "id": "Yang terbesar milikmu"
+      }
+    },
+    {
+      "key": "om.done",
+      "category": "ui_om",
+      "names": {
+        "vi": "Bạn đã tìm thấy mọi thứ ở đây.",
+        "en": "You've found everything here.",
+        "zh-CN": "这里的都已发现。",
+        "zh-TW": "這裡的都已發現。",
+        "ja": "ここにあるものはすべて見つけました。",
+        "ko": "여기 있는 것을 모두 찾았어요.",
+        "th": "คุณพบทุกอย่างที่นี่แล้ว",
+        "id": "Kamu sudah menemukan semuanya di sini."
+      }
+    },
+    {
+      "key": "om.edit",
+      "category": "ui_om",
+      "names": {
+        "vi": "Đã tìm thấy (chạm để thay đổi)",
+        "en": "Found (tap to change)",
+        "zh-CN": "已发现（点按更改）",
+        "zh-TW": "已發現（點按更改）",
+        "ja": "見つけた（タップで変更）",
+        "ko": "찾음 (탭하면 변경)",
+        "th": "พบแล้ว (แตะเพื่อแก้ไข)",
+        "id": "Sudah ditemukan (ketuk untuk mengubah)"
+      }
+    },
+    {
+      "key": "om.found",
+      "category": "ui_om",
+      "names": {
+        "vi": "Đã tìm thấy (chạm để hoàn tác)",
+        "en": "Found (tap to undo)",
+        "zh-CN": "已发现（点按取消）",
+        "zh-TW": "已發現（點按取消）",
+        "ja": "見つけた（タップで取り消し）",
+        "ko": "찾음 (탭하면 취소)",
+        "th": "พบแล้ว (แตะเพื่อยกเลิก)",
+        "id": "Sudah ditemukan (ketuk untuk membatalkan)"
+      }
+    },
+    {
+      "key": "om.left",
+      "category": "ui_om",
+      "names": {
+        "vi": "Chưa tìm thấy",
+        "en": "Still to find",
+        "zh-CN": "未发现",
+        "zh-TW": "未發現",
+        "ja": "未発見",
+        "ko": "아직 못 찾음",
+        "th": "ยังไม่พบ",
+        "id": "Belum ditemukan"
+      }
+    },
+    {
+      "key": "om.mark",
+      "category": "ui_om",
+      "names": {
+        "vi": "Đánh dấu đã tìm thấy",
+        "en": "Mark as found",
+        "zh-CN": "标记为已发现",
+        "zh-TW": "標記為已發現",
+        "ja": "見つけたにする",
+        "ko": "찾음으로 표시",
+        "th": "ทำเครื่องหมายว่าพบแล้ว",
+        "id": "Tandai sudah ditemukan"
+      }
+    },
+    {
+      "key": "om.max",
+      "category": "ui_om",
+      "names": {
+        "vi": "Cỡ lớn nhất",
+        "en": "The biggest size there is",
+        "zh-CN": "最大尺寸",
+        "zh-TW": "最大尺寸",
+        "ja": "最大サイズ",
+        "ko": "가장 큰 크기",
+        "th": "ขนาดใหญ่ที่สุด",
+        "id": "Ukuran terbesar yang ada"
+      }
+    },
+    {
+      "key": "om.mine",
+      "category": "ui_om",
+      "names": {
+        "vi": "Bộ Sưu Tập của tôi",
+        "en": "My Omnidex",
+        "zh-CN": "我的万象收藏",
+        "zh-TW": "我的萬象收藏",
+        "ja": "マイ万象フォリオ",
+        "ko": "나의 만물 아카이브",
+        "th": "บันทึกโอมนิของฉัน",
+        "id": "Omnidex Saya"
+      }
+    },
+    {
+      "key": "om.noRadiant",
+      "category": "ui_om",
+      "names": {
+        "vi": "Chưa có Cá Thể Rực Rỡ",
+        "en": "No Radiant variant",
+        "zh-CN": "没有焕彩个体",
+        "zh-TW": "沒有煥彩個體",
+        "ja": "レインボーの個体なし",
+        "ko": "이색 개체 없음",
+        "th": "ยังไม่มีตัวประกายแสง",
+        "id": "Tanpa varian Radiant"
+      }
+    },
+    {
+      "key": "om.rest",
+      "category": "ui_om",
+      "names": {
+        "vi": "Công thức ngoài Bộ Sưu Tập",
+        "en": "Recipes outside the Omnidex",
+        "zh-CN": "万象收藏之外的食谱",
+        "zh-TW": "萬象收藏之外的食譜",
+        "ja": "万象フォリオにないレシピ",
+        "ko": "만물 아카이브에 없는 레시피",
+        "th": "สูตรอาหารที่ไม่อยู่ในบันทึกโอมนิ",
+        "id": "Resep di luar Omnidex"
+      }
+    },
+    {
+      "key": "om.restFsets",
+      "category": "ui_om",
+      "names": {
+        "vi": "Bộ nội thất ngoài Bộ Sưu Tập",
+        "en": "Furniture sets outside the Omnidex",
+        "zh-CN": "万象收藏之外的家具套装",
+        "zh-TW": "萬象收藏之外的家具套裝",
+        "ja": "万象フォリオにない家具セット",
+        "ko": "만물 아카이브에 없는 가구 세트",
+        "th": "ชุดเฟอร์นิเจอร์ที่ไม่อยู่ในบันทึกโอมนิ",
+        "id": "Set furnitur di luar Omnidex"
+      }
+    },
+    {
+      "key": "om.restOutfits",
+      "category": "ui_om",
+      "names": {
+        "vi": "Trang phục ngoài Bộ Sưu Tập",
+        "en": "Outfits outside the Omnidex",
+        "zh-CN": "万象收藏之外的服装",
+        "zh-TW": "萬象收藏之外的服裝",
+        "ja": "万象フォリオにない衣装",
+        "ko": "만물 아카이브에 없는 의상",
+        "th": "ชุดที่ไม่อยู่ในบันทึกโอมนิ",
+        "id": "Pakaian di luar Omnidex"
+      }
+    },
+    {
+      "key": "om.st1",
+      "category": "ui_om",
+      "names": {
+        "vi": "1 sao",
+        "en": "1 star",
+        "zh-CN": "1 星",
+        "zh-TW": "1 星",
+        "ja": "星1つ",
+        "ko": "별 1개",
+        "th": "1 ดาว",
+        "id": "1 bintang"
+      }
+    },
+    {
+      "key": "om.st2",
+      "category": "ui_om",
+      "names": {
+        "vi": "2 sao",
+        "en": "2 stars",
+        "zh-CN": "2 星",
+        "zh-TW": "2 星",
+        "ja": "星2つ",
+        "ko": "별 2개",
+        "th": "2 ดาว",
+        "id": "2 bintang"
+      }
+    },
+    {
+      "key": "om.st3",
+      "category": "ui_om",
+      "names": {
+        "vi": "3 sao",
+        "en": "3 stars",
+        "zh-CN": "3 星",
+        "zh-TW": "3 星",
+        "ja": "星3つ",
+        "ko": "별 3개",
+        "th": "3 ดาว",
+        "id": "3 bintang"
+      }
+    },
+    {
+      "key": "om.under3",
+      "category": "ui_om",
+      "names": {
+        "vi": "Dưới 3 sao",
+        "en": "Under 3 stars",
+        "zh-CN": "不足3星",
+        "zh-TW": "不足3星",
+        "ja": "星3つ未満",
+        "ko": "별 3개 미만",
+        "th": "ต่ำกว่า 3 ดาว",
+        "id": "Di bawah 3 bintang"
+      }
+    },
+    {
+      "key": "pl.anyLevel",
+      "category": "ui_pl",
+      "names": {
+        "vi": "Mọi cấp trồng trọt",
+        "en": "Any farming level",
+        "zh-CN": "任意种植等级",
+        "zh-TW": "任意種植等級",
+        "ja": "すべての栽培レベル",
+        "ko": "농사 레벨 전체",
+        "th": "ทุกระดับการปลูก",
+        "id": "Semua level bertani"
+      }
+    },
+    {
+      "key": "pl.breedFirst",
+      "category": "ui_pl",
+      "names": {
+        "vi": "Lai màu này trước",
+        "en": "Breed it first",
+        "zh-CN": "需先杂交",
+        "zh-TW": "需先雜交",
+        "ja": "先に交配",
+        "ko": "먼저 교배",
+        "th": "ผสมพันธุ์ก่อน",
+        "id": "Silangkan dulu"
+      }
+    },
+    {
+      "key": "pl.breedHow",
+      "category": "ui_pl",
+      "names": {
+        "vi": "Có thể nhận, tưới nước mỗi ngày",
+        "en": "By chance, water them every day",
+        "zh-CN": "概率获得，每天浇水",
+        "zh-TW": "機率獲得，每天澆水",
+        "ja": "確率で入手、毎日水やり",
+        "ko": "확률로 획득, 매일 물 주기",
+        "th": "มีโอกาสได้รับ รดน้ำทุกวัน",
+        "id": "Kalau beruntung, siram setiap hari"
+      }
+    },
+    {
+      "key": "pl.breedNew",
+      "category": "ui_pl",
+      "names": {
+        "vi": "Màu mới",
+        "en": "New color",
+        "zh-CN": "新颜色",
+        "zh-TW": "新顏色",
+        "ja": "新しい色",
+        "ko": "새 색",
+        "th": "สีใหม่",
+        "id": "Warna baru"
+      }
+    },
+    {
+      "key": "pl.breedSeed",
+      "category": "ui_pl",
+      "names": {
+        "vi": "Từ Hạt Giống",
+        "en": "From seeds",
+        "zh-CN": "用种子种",
+        "zh-TW": "用種子種",
+        "ja": "種から育てる",
+        "ko": "씨앗으로",
+        "th": "จากเมล็ดพันธุ์",
+        "id": "Dari benih"
+      }
+    },
+    {
+      "key": "pl.breedSub",
+      "category": "ui_pl",
+      "names": {
+        "vi": "Trồng hai màu cạnh nhau",
+        "en": "Plant two colors side by side",
+        "zh-CN": "将两种颜色并排种下",
+        "zh-TW": "將兩種顏色並排種下",
+        "ja": "2色を隣り合わせに植える",
+        "ko": "두 가지 색을 나란히 심기",
+        "th": "ปลูกสองสีไว้ข้างกัน",
+        "id": "Tanam dua warna berdampingan"
+      }
+    },
+    {
+      "key": "pl.breedTwo",
+      "category": "ui_pl",
+      "names": {
+        "vi": "Trồng hai bông này",
+        "en": "Plant these two",
+        "zh-CN": "种下这两朵",
+        "zh-TW": "種下這兩朵",
+        "ja": "この2つを植える",
+        "ko": "이 두 꽃을 심기",
+        "th": "ปลูกสองดอกนี้",
+        "id": "Tanam dua ini"
+      }
+    },
+    {
+      "key": "pl.byChance",
+      "category": "ui_pl",
+      "names": {
+        "vi": "Có thể nhận",
+        "en": "By chance",
+        "zh-CN": "概率获得",
+        "zh-TW": "機率獲得",
+        "ja": "確率で入手",
+        "ko": "확률로 획득",
+        "th": "มีโอกาสได้รับ",
+        "id": "Kalau beruntung"
+      }
+    },
+    {
+      "key": "pl.crops.crumb",
+      "category": "ui_pl",
+      "names": {
+        "vi": "Nông sản",
+        "en": "Crops",
+        "zh-CN": "作物",
+        "zh-TW": "作物",
+        "ja": "作物",
+        "ko": "작물",
+        "th": "พืชผล",
+        "id": "Hasil Panen"
+      }
+    },
+    {
+      "key": "pl.flowers.crumb",
+      "category": "ui_pl",
+      "names": {
+        "vi": "Hoa",
+        "en": "Flowers",
+        "zh-CN": "鲜花",
+        "zh-TW": "鮮花",
+        "ja": "花",
+        "ko": "꽃",
+        "th": "ดอกไม้",
+        "id": "Bunga"
+      }
+    },
+    {
+      "key": "pl.fromEvent",
+      "category": "ui_pl",
+      "names": {
+        "vi": "Từ sự kiện",
+        "en": "From the event",
+        "zh-CN": "完成事件获得",
+        "zh-TW": "完成事件獲得",
+        "ja": "イベントで入手",
+        "ko": "이벤트로 획득",
+        "th": "จากอีเวนต์",
+        "id": "Dari event"
+      }
+    },
+    {
+      "key": "pl.fruit",
+      "category": "ui_pl",
+      "names": {
+        "vi": "Trái cây",
+        "en": "Fruit crops",
+        "zh-CN": "水果作物",
+        "zh-TW": "水果作物",
+        "ja": "果物",
+        "ko": "과일 작물",
+        "th": "พืชผลผลไม้",
+        "id": "Hasil panen buah-buahan"
+      }
+    },
+    {
+      "key": "pl.grain",
+      "category": "ui_pl",
+      "names": {
+        "vi": "Ngũ cốc",
+        "en": "Grain crops",
+        "zh-CN": "谷类作物",
+        "zh-TW": "穀類作物",
+        "ja": "穀物",
+        "ko": "곡물 작물",
+        "th": "พืชผลธัญพืช",
+        "id": "Hasil panen biji-bijian"
+      }
+    },
+    {
+      "key": "pl.hair",
+      "category": "ui_pl",
+      "names": {
+        "vi": "Màu nhuộm tóc bằng hoa",
+        "en": "Flower hair dye colors",
+        "zh-CN": "鲜花染发颜色",
+        "zh-TW": "鮮花染髮顏色",
+        "ja": "フラワーカラーの髪色",
+        "ko": "꽃 염색 머리 색상",
+        "th": "สีย้อมผมจากดอกไม้",
+        "id": "Warna rambut dari bunga"
+      }
+    },
+    {
+      "key": "pl.hairColor",
+      "category": "ui_pl",
+      "names": {
+        "vi": "Màu tóc",
+        "en": "Hair color",
+        "zh-CN": "发色",
+        "zh-TW": "髮色",
+        "ja": "髪色",
+        "ko": "머리 색",
+        "th": "สีผม",
+        "id": "Warna rambut"
+      }
+    },
+    {
+      "key": "pl.hairPairs",
+      "category": "ui_pl",
+      "names": {
+        "vi": "Hai màu hoa tạo ra nó",
+        "en": "Two flower colors that make it",
+        "zh-CN": "调出该发色的两种花色",
+        "zh-TW": "調出該髮色的兩種花色",
+        "ja": "その色を作る2つの花の色",
+        "ko": "이 색을 만드는 두 꽃 색",
+        "th": "สีดอกไม้สองสีที่ผสมได้",
+        "id": "Dua warna bunga pembentuknya"
+      }
+    },
+    {
+      "key": "pl.k.crown",
+      "category": "ui_pl",
+      "names": {
+        "vi": "Cây Trồng Vua Rực Rỡ",
+        "en": "Radiant Crown",
+        "zh-CN": "焕彩果王",
+        "zh-TW": "煥彩果王",
+        "ja": "レインボーの王様作物",
+        "ko": "반짝반짝 환상의 과일",
+        "th": "ราชาพืชผลประกายแสง",
+        "id": "Radiant Crown"
+      }
+    },
+    {
+      "key": "pl.k.dreamcrown",
+      "category": "ui_pl",
+      "names": {
+        "vi": "Cây Trồng Vua Mộng Ảo",
+        "en": "Dreamcrown",
+        "zh-CN": "梦幻果王",
+        "zh-TW": "夢幻果王",
+        "ja": "夢幻の王様",
+        "ko": "환상의",
+        "th": "ราชาพืชผลแดนฝัน",
+        "id": "Dreamcrown"
+      }
+    },
+    {
+      "key": "pl.k.normal",
+      "category": "ui_pl",
+      "names": {
+        "vi": "Thường",
+        "en": "Plain",
+        "zh-CN": "普通",
+        "zh-TW": "普通",
+        "ja": "普通",
+        "ko": "일반",
+        "th": "ธรรมดา",
+        "id": "Biasa"
+      }
+    },
+    {
+      "key": "pl.k.plump",
+      "category": "ui_pl",
+      "names": {
+        "vi": "Mập mạp",
+        "en": "Plump",
+        "zh-CN": "丰硕",
+        "zh-TW": "豐碩",
+        "ja": "大きな",
+        "ko": "풍성한",
+        "th": "ผลสมบูรณ์",
+        "id": "Plump"
+      }
+    },
+    {
+      "key": "pl.k.strange",
+      "category": "ui_pl",
+      "names": {
+        "vi": "Kỳ lạ",
+        "en": "Strange",
+        "zh-CN": "怪怪的",
+        "zh-TW": "怪怪的",
+        "ja": "おかしな",
+        "ko": "이상한",
+        "th": "แปลกๆ",
+        "id": "Aneh"
+      }
+    },
+    {
+      "key": "pl.k.stunted",
+      "category": "ui_pl",
+      "names": {
+        "vi": "Còi cọc",
+        "en": "Stunted",
+        "zh-CN": "瘦小",
+        "zh-TW": "瘦小",
+        "ja": "小さな",
+        "ko": "비실한",
+        "th": "แคระแกร็น",
+        "id": "Stunted"
+      }
+    },
+    {
+      "key": "pl.kinds",
+      "category": "ui_pl",
+      "names": {
+        "vi": "Loại cây",
+        "en": "Plant kinds",
+        "zh-CN": "植物种类",
+        "zh-TW": "植物種類",
+        "ja": "植物の種類",
+        "ko": "식물 종류",
+        "th": "ชนิดของพืช",
+        "id": "Jenis tanaman"
+      }
+    },
+    {
+      "key": "pl.more.fruit",
+      "category": "ui_pl",
+      "names": {
+        "vi": "Thêm trái cây",
+        "en": "More fruit crops",
+        "zh-CN": "更多水果作物",
+        "zh-TW": "更多水果作物",
+        "ja": "ほかの果物",
+        "ko": "과일 작물 더 보기",
+        "th": "พืชผลผลไม้อื่น ๆ",
+        "id": "Hasil panen buah-buahan lainnya"
+      }
+    },
+    {
+      "key": "pl.more.grain",
+      "category": "ui_pl",
+      "names": {
+        "vi": "Thêm ngũ cốc",
+        "en": "More grain crops",
+        "zh-CN": "更多谷类作物",
+        "zh-TW": "更多穀類作物",
+        "ja": "ほかの穀物",
+        "ko": "곡물 작물 더 보기",
+        "th": "พืชผลธัญพืชอื่น ๆ",
+        "id": "Hasil panen biji-bijian lainnya"
+      }
+    },
+    {
+      "key": "pl.more.veg",
+      "category": "ui_pl",
+      "names": {
+        "vi": "Thêm rau củ",
+        "en": "More vegetable crops",
+        "zh-CN": "更多蔬菜作物",
+        "zh-TW": "更多蔬菜作物",
+        "ja": "ほかの野菜",
+        "ko": "야채 작물 더 보기",
+        "th": "พืชผลผักอื่น ๆ",
+        "id": "Hasil panen sayuran lainnya"
+      }
+    },
+    {
+      "key": "pl.moreFl",
+      "category": "ui_pl",
+      "names": {
+        "vi": "Thêm hoa",
+        "en": "More flowers",
+        "zh-CN": "更多鲜花",
+        "zh-TW": "更多鮮花",
+        "ja": "ほかの花",
+        "ko": "꽃 더 보기",
+        "th": "ดอกไม้อื่น ๆ",
+        "id": "Bunga lainnya"
+      }
+    },
+    {
+      "key": "pl.need",
+      "category": "ui_pl",
+      "names": {
+        "vi": "Số hoa mỗi lần nhuộm",
+        "en": "How many flowers a dye takes",
+        "zh-CN": "每次染发需要多少朵花",
+        "zh-TW": "每次染髮需要多少朵花",
+        "ja": "1回の染色に必要な花の数",
+        "ko": "염색 1번에 필요한 꽃 수",
+        "th": "จำนวนดอกไม้ที่ใช้ต่อการย้อม",
+        "id": "Jumlah bunga per pewarnaan"
+      }
+    },
+    {
+      "key": "pl.noShop",
+      "category": "ui_pl",
+      "names": {
+        "vi": "Không bán hạt giống",
+        "en": "No seed shop",
+        "zh-CN": "无种子商店",
+        "zh-TW": "無種子商店",
+        "ja": "種の販売なし",
+        "ko": "씨앗 상점 없음",
+        "th": "ไม่มีขายในร้าน",
+        "id": "Tidak dijual di toko"
+      }
+    },
+    {
+      "key": "pl.seeds",
+      "category": "ui_pl",
+      "names": {
+        "vi": "Hạt Giống",
+        "en": "Seeds",
+        "zh-CN": "种子",
+        "zh-TW": "種子",
+        "ja": "種",
+        "ko": "씨앗",
+        "th": "เมล็ดพันธุ์",
+        "id": "Benih"
+      }
+    },
+    {
+      "key": "pl.seedsAfter",
+      "category": "ui_pl",
+      "names": {
+        "vi": "Hạt Giống, sau sự kiện",
+        "en": "Seeds, after the event",
+        "zh-CN": "种子，事件完成后",
+        "zh-TW": "種子，事件完成後",
+        "ja": "種（イベント後）",
+        "ko": "씨앗, 이벤트 후",
+        "th": "เมล็ดพันธุ์ หลังอีเวนต์",
+        "id": "Benih, setelah event"
+      }
+    },
+    {
+      "key": "pl.th.color",
+      "category": "ui_pl",
+      "names": {
+        "vi": "Màu Sắc",
+        "en": "Color",
+        "zh-CN": "颜色",
+        "zh-TW": "顏色",
+        "ja": "色",
+        "ko": "색상",
+        "th": "สี",
+        "id": "Warna"
+      }
+    },
+    {
+      "key": "pl.th.crown",
+      "category": "ui_pl",
+      "names": {
+        "vi": "Cây Trồng Vua Rực Rỡ nó giúp ra",
+        "en": "Radiant Crowns it helps grow",
+        "zh-CN": "可助长的焕彩果王",
+        "zh-TW": "可助長的煥彩果王",
+        "ja": "育ちやすくなるレインボーの王様作物",
+        "ko": "자라게 돕는 반짝반짝 환상의 과일",
+        "th": "ราชาพืชผลประกายแสงที่ช่วยให้งอก",
+        "id": "Radiant Crown yang dibantu tumbuh"
+      }
+    },
+    {
+      "key": "pl.th.dye",
+      "category": "ui_pl",
+      "names": {
+        "vi": "Màu nhuộm tóc",
+        "en": "Hair dye",
+        "zh-CN": "染发",
+        "zh-TW": "染髮",
+        "ja": "髪の染色",
+        "ko": "머리 염색",
+        "th": "สีย้อมผม",
+        "id": "Pewarna rambut"
+      }
+    },
+    {
+      "key": "pl.th.harvest",
+      "category": "ui_pl",
+      "names": {
+        "vi": "Thu hoạch",
+        "en": "Harvest",
+        "zh-CN": "收成",
+        "zh-TW": "收成",
+        "ja": "収穫物",
+        "ko": "수확물",
+        "th": "ผลผลิต",
+        "id": "Panen"
+      }
+    },
+    {
+      "key": "pl.th.market",
+      "category": "ui_pl",
+      "names": {
+        "vi": "Giá chợ",
+        "en": "Market price",
+        "zh-CN": "市场价",
+        "zh-TW": "市場價",
+        "ja": "相場",
+        "ko": "시장 가격",
+        "th": "ราคาตลาด",
+        "id": "Harga pasar"
+      }
+    },
+    {
+      "key": "pl.toBreed",
+      "category": "ui_pl",
+      "names": {
+        "vi": "Mọi cặp lai hoa",
+        "en": "Every flower breeding pair",
+        "zh-CN": "全部鲜花杂交组合",
+        "zh-TW": "全部鮮花雜交組合",
+        "ja": "花の交配ペア一覧",
+        "ko": "모든 꽃 교배 조합",
+        "th": "คู่ผสมพันธุ์ดอกไม้ทั้งหมด",
+        "id": "Semua pasangan persilangan bunga"
+      }
+    },
+    {
+      "key": "pl.toDye",
+      "category": "ui_pl",
+      "names": {
+        "vi": "Hoa nào tạo ra từng màu tóc",
+        "en": "Which flowers make each hair color",
+        "zh-CN": "各发色需要哪些花",
+        "zh-TW": "各髮色需要哪些花",
+        "ja": "髪色ごとの花の組み合わせ",
+        "ko": "머리 색별 꽃 조합",
+        "th": "ดอกไม้ไหนให้สีผมอะไร",
+        "id": "Bunga mana yang menghasilkan tiap warna rambut"
+      }
+    },
+    {
+      "key": "pl.veg",
+      "category": "ui_pl",
+      "names": {
+        "vi": "Rau củ",
+        "en": "Vegetable crops",
+        "zh-CN": "蔬菜作物",
+        "zh-TW": "蔬菜作物",
+        "ja": "野菜",
+        "ko": "야채 작물",
+        "th": "พืชผลผัก",
+        "id": "Hasil panen sayuran"
+      }
+    },
+    {
+      "key": "rc.all",
+      "category": "ui_rc",
+      "names": {
+        "vi": "Tất cả Công Thức",
+        "en": "All recipes",
+        "zh-CN": "全部菜谱",
+        "zh-TW": "全部食譜",
+        "ja": "すべてのレシピ",
+        "ko": "모든 레시피",
+        "th": "สูตรอาหารทั้งหมด",
+        "id": "Semua resep"
+      }
+    },
+    {
+      "key": "rc.base",
+      "category": "ui_rc",
+      "names": {
+        "vi": "giá gốc",
+        "en": "base price",
+        "zh-CN": "基础价格",
+        "zh-TW": "基礎價格",
+        "ja": "基本価格",
+        "ko": "기본 가격",
+        "th": "ราคาพื้นฐาน",
+        "id": "harga dasar"
+      }
+    },
+    {
+      "key": "rc.better",
+      "category": "ui_rc",
+      "names": {
+        "vi": "Phiên bản tốt hơn",
+        "en": "Better version",
+        "zh-CN": "升级版",
+        "zh-TW": "升級版",
+        "ja": "上位版",
+        "ko": "상위 버전",
+        "th": "เวอร์ชันที่ดีกว่า",
+        "id": "Versi lebih baik"
+      }
+    },
+    {
+      "key": "rc.book",
+      "category": "ui_rc",
+      "names": {
+        "vi": "Sách",
+        "en": "Book",
+        "zh-CN": "菜谱",
+        "zh-TW": "食譜",
+        "ja": "レシピ帳",
+        "ko": "레시피북",
+        "th": "สมุด",
+        "id": "Buku"
+      }
+    },
+    {
+      "key": "rc.chef",
+      "category": "ui_rc",
+      "names": {
+        "vi": "Cấp nấu ăn",
+        "en": "Chef level",
+        "zh-CN": "烹饪等级",
+        "zh-TW": "烹飪等級",
+        "ja": "料理スキル",
+        "ko": "요리 레벨",
+        "th": "ระดับการทำอาหาร",
+        "id": "Level memasak"
+      }
+    },
+    {
+      "key": "rc.cookware",
+      "category": "ui_rc",
+      "names": {
+        "vi": "Dụng Cụ Nấu Ăn",
+        "en": "Cookware",
+        "zh-CN": "烹饪用具",
+        "zh-TW": "烹飪用具",
+        "ja": "調理器具",
+        "ko": "요리 도구",
+        "th": "อุปกรณ์ทำครัว",
+        "id": "Peralatan Memasak"
+      }
+    },
+    {
+      "key": "rc.does",
+      "category": "ui_rc",
+      "names": {
+        "vi": "Tác dụng",
+        "en": "What it does",
+        "zh-CN": "效果",
+        "zh-TW": "效果",
+        "ja": "効果",
+        "ko": "효과",
+        "th": "ผลของเมนู",
+        "id": "Fungsinya"
+      }
+    },
+    {
+      "key": "rc.effect",
+      "category": "ui_rc",
+      "names": {
+        "vi": "Hiệu ứng",
+        "en": "Effect",
+        "zh-CN": "效果",
+        "zh-TW": "效果",
+        "ja": "効果",
+        "ko": "효과",
+        "th": "ผล",
+        "id": "Efek"
+      }
+    },
+    {
+      "key": "rc.groups",
+      "category": "ui_rc",
+      "names": {
+        "vi": "Nhóm trong sách Công Thức",
+        "en": "Recipe book groups",
+        "zh-CN": "菜谱分类",
+        "zh-TW": "食譜分類",
+        "ja": "レシピ帳の分類",
+        "ko": "레시피북 분류",
+        "th": "หมวดในสมุดสูตรอาหาร",
+        "id": "Kelompok buku resep"
+      }
+    },
+    {
+      "key": "rc.keeps",
+      "category": "ui_rc",
+      "names": {
+        "vi": "Để được",
+        "en": "Keeps for",
+        "zh-CN": "保质期",
+        "zh-TW": "保存期限",
+        "ja": "保存期間",
+        "ko": "보관 기간",
+        "th": "เก็บได้",
+        "id": "Tahan selama"
+      }
+    },
+    {
+      "key": "rc.noFx",
+      "category": "ui_rc",
+      "names": {
+        "vi": "Không có hiệu ứng",
+        "en": "No effect",
+        "zh-CN": "无效果",
+        "zh-TW": "無效果",
+        "ja": "効果なし",
+        "ko": "효과 없음",
+        "th": "ไม่มีผล",
+        "id": "Tanpa efek"
+      }
+    },
+    {
+      "key": "rc.noSet",
+      "category": "ui_rc",
+      "names": {
+        "vi": "Không cố định nguyên liệu",
+        "en": "No set ingredients",
+        "zh-CN": "无固定食材",
+        "zh-TW": "無固定食材",
+        "ja": "指定の食材なし",
+        "ko": "정해진 식재료 없음",
+        "th": "ไม่มีวัตถุดิบตายตัว",
+        "id": "Tanpa bahan tetap"
+      }
+    },
+    {
+      "key": "rc.pcChance",
+      "category": "ui_rc",
+      "names": {
+        "vi": "Tỉ lệ theo cấp nấu ăn",
+        "en": "Chance by Chef level",
+        "zh-CN": "各烹饪等级的概率",
+        "zh-TW": "各烹飪等級的機率",
+        "ja": "料理スキル別の確率",
+        "ko": "요리 레벨별 확률",
+        "th": "โอกาสตามระดับการทำอาหาร",
+        "id": "Peluang per level memasak"
+      }
+    },
+    {
+      "key": "rc.pcCook",
+      "category": "ui_rc",
+      "names": {
+        "vi": "Nấu món này",
+        "en": "Cook this",
+        "zh-CN": "烹饪这道菜",
+        "zh-TW": "烹飪這道料理",
+        "ja": "作る料理",
+        "ko": "만들 요리",
+        "th": "ทำเมนูนี้",
+        "id": "Masak ini"
+      }
+    },
+    {
+      "key": "rc.pcFrom",
+      "category": "ui_rc",
+      "names": {
+        "vi": "Tự khám phá",
+        "en": "Discover it yourself",
+        "zh-CN": "自己探索",
+        "zh-TW": "自己探索",
+        "ja": "自分で探求する",
+        "ko": "직접 발견하기",
+        "th": "ค้นคว้าเอง",
+        "id": "Temukan sendiri"
+      }
+    },
+    {
+      "key": "rc.pcNeeds",
+      "category": "ui_rc",
+      "names": {
+        "vi": "Cần có",
+        "en": "It needs",
+        "zh-CN": "所需食材",
+        "zh-TW": "所需食材",
+        "ja": "必要な食材",
+        "ko": "필요한 식재료",
+        "th": "สิ่งที่ต้องใช้",
+        "id": "Yang dibutuhkan"
+      }
+    },
+    {
+      "key": "rc.quality",
+      "category": "ui_rc",
+      "names": {
+        "vi": "Chất lượng nấu",
+        "en": "Cooking quality",
+        "zh-CN": "烹饪品质",
+        "zh-TW": "烹飪品質",
+        "ja": "料理の品質",
+        "ko": "요리 품질",
+        "th": "คุณภาพการทำอาหาร",
+        "id": "Kualitas masakan"
+      }
+    },
+    {
+      "key": "rc.rank",
+      "category": "ui_rc",
+      "names": {
+        "vi": "Hạng",
+        "en": "Rank",
+        "zh-CN": "等阶",
+        "zh-TW": "等階",
+        "ja": "評価",
+        "ko": "등급",
+        "th": "ระดับขั้น",
+        "id": "Peringkat"
+      }
+    },
+    {
+      "key": "rc.start",
+      "category": "ui_rc",
+      "names": {
+        "vi": "khởi đầu",
+        "en": "start",
+        "zh-CN": "初始",
+        "zh-TW": "初始",
+        "ja": "開始",
+        "ko": "시작",
+        "th": "เริ่มต้น",
+        "id": "awal"
+      }
+    },
+    {
+      "key": "rc.strength",
+      "category": "ui_rc",
+      "names": {
+        "vi": "Độ mạnh",
+        "en": "Strength",
+        "zh-CN": "浓度",
+        "zh-TW": "濃度",
+        "ja": "濃さ",
+        "ko": "포만감",
+        "th": "ความเข้มข้น",
+        "id": "Kekuatan"
+      }
+    },
+    {
+      "key": "rc.taste",
+      "category": "ui_rc",
+      "names": {
+        "vi": "Hương vị",
+        "en": "Taste",
+        "zh-CN": "口味",
+        "zh-TW": "口味",
+        "ja": "味",
+        "ko": "맛",
+        "th": "รสชาติ",
+        "id": "Rasa"
+      }
+    },
+    {
+      "key": "rc.thChance",
+      "category": "ui_rc",
+      "names": {
+        "vi": "tỉ lệ",
+        "en": "chance",
+        "zh-CN": "概率",
+        "zh-TW": "機率",
+        "ja": "確率",
+        "ko": "확률",
+        "th": "โอกาส",
+        "id": "peluang"
+      }
+    },
+    {
+      "key": "rc.thProf",
+      "category": "ui_rc",
+      "names": {
+        "vi": "Độ Thuần Thục",
+        "en": "Proficiency",
+        "zh-CN": "熟练度",
+        "zh-TW": "熟練度",
+        "ja": "上達度",
+        "ko": "숙련도",
+        "th": "ความชำนาญ",
+        "id": "Keahlian"
+      }
+    },
+    {
+      "key": "rc.time",
+      "category": "ui_rc",
+      "names": {
+        "vi": "Thời gian nấu",
+        "en": "Cooking time",
+        "zh-CN": "烹饪时间",
+        "zh-TW": "烹飪時間",
+        "ja": "調理時間",
+        "ko": "요리 시간",
+        "th": "เวลาปรุง",
+        "id": "Waktu memasak"
+      }
+    },
+    {
+      "key": "rc.type",
+      "category": "ui_rc",
+      "names": {
+        "vi": "Kiểu",
+        "en": "Type",
+        "zh-CN": "类型",
+        "zh-TW": "類型",
+        "ja": "タイプ",
+        "ko": "유형",
+        "th": "ชนิด",
+        "id": "Tipe"
+      }
+    },
+    {
+      "key": "sp.button",
+      "category": "ui_sp",
+      "names": {
+        "vi": "Chia sẻ ảnh",
+        "en": "Share picture",
+        "zh-CN": "分享图片",
+        "zh-TW": "分享圖片",
+        "ja": "画像でシェア",
+        "ko": "이미지로 공유",
+        "th": "แชร์รูป",
+        "id": "Bagikan gambar"
+      }
+    },
+    {
+      "key": "sp.d.board",
+      "category": "ui_sp",
+      "names": {
+        "vi": "Bảng tin",
+        "en": "Board",
+        "zh-CN": "留言板",
+        "zh-TW": "留言板",
+        "ja": "掲示板",
+        "ko": "게시판",
+        "th": "บอร์ด",
+        "id": "Papan"
+      }
+    },
+    {
+      "key": "sp.d.paper",
+      "category": "ui_sp",
+      "names": {
+        "vi": "Giấy",
+        "en": "Paper",
+        "zh-CN": "纸张",
+        "zh-TW": "紙張",
+        "ja": "ペーパー",
+        "ko": "종이",
+        "th": "กระดาษ",
+        "id": "Kertas"
+      }
+    },
+    {
+      "key": "sp.d.shelves",
+      "category": "ui_sp",
+      "names": {
+        "vi": "Kệ hàng",
+        "en": "Shelves",
+        "zh-CN": "货架",
+        "zh-TW": "貨架",
+        "ja": "棚",
+        "ko": "선반",
+        "th": "ชั้นวาง",
+        "id": "Rak"
+      }
+    },
+    {
+      "key": "sp.dcH",
+      "category": "ui_sp",
+      "names": {
+        "vi": "Trước khi tải xuống",
+        "en": "Before you download",
+        "zh-CN": "下载前请注意",
+        "zh-TW": "下載前請注意",
+        "ja": "ダウンロードの前に",
+        "ko": "다운로드하기 전에",
+        "th": "ก่อนดาวน์โหลด",
+        "id": "Sebelum mengunduh"
+      }
+    },
+    {
+      "key": "sp.dcHShare",
+      "category": "ui_sp",
+      "names": {
+        "vi": "Trước khi chia sẻ",
+        "en": "Before you share",
+        "zh-CN": "分享前请注意",
+        "zh-TW": "分享前請注意",
+        "ja": "共有の前に",
+        "ko": "공유하기 전에",
+        "th": "ก่อนแชร์",
+        "id": "Sebelum membagikan"
+      }
+    },
+    {
+      "key": "sp.dcNo",
+      "category": "ui_sp",
+      "names": {
+        "vi": "Hủy",
+        "en": "Cancel",
+        "zh-CN": "取消",
+        "zh-TW": "取消",
+        "ja": "キャンセル",
+        "ko": "취소",
+        "th": "ยกเลิก",
+        "id": "Batal"
+      }
+    },
+    {
+      "key": "sp.dcOk",
+      "category": "ui_sp",
+      "names": {
+        "vi": "Đã hiểu, tải xuống",
+        "en": "Got it, download",
+        "zh-CN": "知道了，下载",
+        "zh-TW": "知道了，下載",
+        "ja": "了解、ダウンロード",
+        "ko": "알겠어요, 다운로드",
+        "th": "เข้าใจแล้ว ดาวน์โหลด",
+        "id": "Oke, unduh"
+      }
+    },
+    {
+      "key": "sp.dcOkShare",
+      "category": "ui_sp",
+      "names": {
+        "vi": "Đã hiểu, chia sẻ",
+        "en": "Got it, share",
+        "zh-CN": "知道了，分享",
+        "zh-TW": "知道了，分享",
+        "ja": "了解、共有",
+        "ko": "알겠어요, 공유",
+        "th": "เข้าใจแล้ว แชร์",
+        "id": "Oke, bagikan"
+      }
+    },
+    {
+      "key": "sp.groups",
+      "category": "ui_sp",
+      "names": {
+        "vi": "Nhóm cửa hàng",
+        "en": "Shop groups",
+        "zh-CN": "商店分类",
+        "zh-TW": "商店分類",
+        "ja": "ショップの分類",
+        "ko": "상점 분류",
+        "th": "กลุ่มร้านค้า",
+        "id": "Grup toko"
+      }
+    },
+    {
+      "key": "sp.hide",
+      "category": "ui_sp",
+      "names": {
+        "vi": "Ẩn",
+        "en": "Hide",
+        "zh-CN": "隐藏",
+        "zh-TW": "隱藏",
+        "ja": "非表示",
+        "ko": "숨기기",
+        "th": "ซ่อน",
+        "id": "Sembunyikan"
+      }
+    },
+    {
+      "key": "sp.make",
+      "category": "ui_sp",
+      "names": {
+        "vi": "Tạo ảnh của tôi",
+        "en": "Make my picture",
+        "zh-CN": "生成我的图片",
+        "zh-TW": "生成我的圖片",
+        "ja": "画像を作る",
+        "ko": "내 이미지 만들기",
+        "th": "สร้างภาพของฉัน",
+        "id": "Buat gambarku"
+      }
+    },
+    {
+      "key": "sp.s.ig",
+      "category": "ui_sp",
+      "names": {
+        "vi": "4:5",
+        "en": "4:5",
+        "zh-CN": "4:5",
+        "zh-TW": "4:5",
+        "ja": "4:5",
+        "ko": "4:5",
+        "th": "4:5",
+        "id": "4:5"
+      }
+    },
+    {
+      "key": "sp.s.long",
+      "category": "ui_sp",
+      "names": {
+        "vi": "Dài",
+        "en": "Long",
+        "zh-CN": "长图",
+        "zh-TW": "長圖",
+        "ja": "ロング",
+        "ko": "긴 이미지",
+        "th": "ยาว",
+        "id": "Panjang"
+      }
+    },
+    {
+      "key": "sp.s.x",
+      "category": "ui_sp",
+      "names": {
+        "vi": "16:9",
+        "en": "16:9",
+        "zh-CN": "16:9",
+        "zh-TW": "16:9",
+        "ja": "16:9",
+        "ko": "16:9",
+        "th": "16:9",
+        "id": "16:9"
+      }
+    },
+    {
+      "key": "sp.save",
+      "category": "ui_sp",
+      "names": {
+        "vi": "Tải về",
+        "en": "Download",
+        "zh-CN": "下载",
+        "zh-TW": "下載",
+        "ja": "ダウンロード",
+        "ko": "다운로드",
+        "th": "ดาวน์โหลด",
+        "id": "Unduh"
+      }
+    },
+    {
+      "key": "sp.share",
+      "category": "ui_sp",
+      "names": {
+        "vi": "Chia sẻ",
+        "en": "Share",
+        "zh-CN": "分享",
+        "zh-TW": "分享",
+        "ja": "シェア",
+        "ko": "공유",
+        "th": "แชร์",
+        "id": "Bagikan"
+      }
+    },
+    {
+      "key": "sp.show",
+      "category": "ui_sp",
+      "names": {
+        "vi": "Hiện",
+        "en": "Show",
+        "zh-CN": "显示",
+        "zh-TW": "顯示",
+        "ja": "表示",
+        "ko": "표시",
+        "th": "แสดง",
+        "id": "Tampilkan"
+      }
+    },
+    {
+      "key": "sp.size",
+      "category": "ui_sp",
+      "names": {
+        "vi": "Kích thước ảnh",
+        "en": "Picture size",
+        "zh-CN": "图片尺寸",
+        "zh-TW": "圖片尺寸",
+        "ja": "画像サイズ",
+        "ko": "이미지 크기",
+        "th": "ขนาดภาพ",
+        "id": "Ukuran gambar"
+      }
+    },
+    {
+      "key": "ss.islets",
+      "category": "ui_ss",
+      "names": {
+        "vi": "Các đảo",
+        "en": "Islets",
+        "zh-CN": "星屿",
+        "zh-TW": "星嶼",
+        "ja": "スターランド",
+        "ko": "섬",
+        "th": "เกาะ",
+        "id": "Pulau"
+      }
+    },
+    {
+      "key": "ss.nbs",
+      "category": "ui_ss",
+      "names": {
+        "vi": "Hàng Xóm giỏi công việc này",
+        "en": "Neighbors good at its work",
+        "zh-CN": "擅长这项工作的友邻",
+        "zh-TW": "擅長這項工作的友鄰",
+        "ja": "この仕事が得意なご近所さん",
+        "ko": "이 일을 잘하는 이웃",
+        "th": "เพื่อนบ้านที่ถนัดงานนี้",
+        "id": "Tetangga yang ahli dalam pekerjaan ini"
+      }
+    },
+    {
+      "key": "ss.open0",
+      "category": "ui_ss",
+      "names": {
+        "vi": "Từ chuyến đi đầu tiên",
+        "en": "From your first voyage",
+        "zh-CN": "第一次旅行起",
+        "zh-TW": "第一次旅行起",
+        "ja": "最初の旅から",
+        "ko": "첫 여행부터",
+        "th": "ตั้งแต่การเดินทางครั้งแรก",
+        "id": "Sejak perjalanan pertamamu"
+      }
+    },
+    {
+      "key": "ss.open8",
+      "category": "ui_ss",
+      "names": {
+        "vi": "Sau 8 đảo khác nhau",
+        "en": "After 8 different islets",
+        "zh-CN": "拜访8座星屿后",
+        "zh-TW": "拜訪8座星嶼後",
+        "ja": "8か所訪問後",
+        "ko": "섬 8곳 방문 후",
+        "th": "หลังไปเยือน 8 เกาะ",
+        "id": "Setelah 8 pulau berbeda"
+      }
+    },
+    {
+      "key": "ss.sk1",
+      "category": "ui_ss",
+      "names": {
+        "vi": "Đập Quặng",
+        "en": "Mining",
+        "zh-CN": "敲矿",
+        "zh-TW": "敲礦",
+        "ja": "採掘",
+        "ko": "채굴",
+        "th": "ขุดแร่",
+        "id": "Menambang"
+      }
+    },
+    {
+      "key": "ss.sk2",
+      "category": "ui_ss",
+      "names": {
+        "vi": "Đốn Cây",
+        "en": "Woodcutting",
+        "zh-CN": "伐木",
+        "zh-TW": "伐木",
+        "ja": "伐採",
+        "ko": "벌목",
+        "th": "ตัดต้นไม้",
+        "id": "Tebang Pohon"
+      }
+    },
+    {
+      "key": "ss.sk3",
+      "category": "ui_ss",
+      "names": {
+        "vi": "Câu Cá",
+        "en": "Fishing",
+        "zh-CN": "钓鱼",
+        "zh-TW": "釣魚",
+        "ja": "釣り",
+        "ko": "낚시",
+        "th": "ตกปลา",
+        "id": "Memancing Ikan"
+      }
+    },
+    {
+      "key": "ss.sk4",
+      "category": "ui_ss",
+      "names": {
+        "vi": "Bắt Bọ",
+        "en": "Bug Catching",
+        "zh-CN": "捕虫",
+        "zh-TW": "捕蟲",
+        "ja": "虫捕り",
+        "ko": "곤충 채집",
+        "th": "จับแมลง",
+        "id": "Menangkap Serangga"
+      }
+    },
+    {
+      "key": "ss.sk5",
+      "category": "ui_ss",
+      "names": {
+        "vi": "Nhặt Nhạnh Ven Biển",
+        "en": "Beachcombing",
+        "zh-CN": "赶海",
+        "zh-TW": "拾潮",
+        "ja": "潮干狩り",
+        "ko": "해변 채집",
+        "th": "เก็บสัตว์น้ำ",
+        "id": "Mencari Kerang"
+      }
+    },
+    {
+      "key": "ss.zonesLabel",
+      "category": "ui_ss",
+      "names": {
+        "vi": "Các khu Biển Sao",
+        "en": "Starsea zones",
+        "zh-CN": "星海星域",
+        "zh-TW": "星海星域",
+        "ja": "星の海のエリア",
+        "ko": "별바다 구역",
+        "th": "โซนทะเลดาว",
+        "id": "Zona Starsea"
+      }
+    },
+    {
+      "key": "st.each",
+      "category": "ui_st",
+      "names": {
+        "vi": "Tỉ lệ cho mỗi ngôi sao bạn mở.",
+        "en": "Chances for each star you open.",
+        "zh-CN": "每打开一颗星星的概率。",
+        "zh-TW": "每打開一顆星星的機率。",
+        "ja": "星を1つ開けるごとの確率です。",
+        "ko": "별 하나를 열 때마다의 확률이에요.",
+        "th": "โอกาสต่อดาว 1 ดวงที่เปิด",
+        "id": "Peluang untuk setiap bintang yang kamu buka."
+      }
+    },
+    {
+      "key": "st.how",
+      "category": "ui_st",
+      "names": {
+        "vi": "Cách nhận:",
+        "en": "How to get:",
+        "zh-CN": "获取方式：",
+        "zh-TW": "取得方式：",
+        "ja": "入手方法：",
+        "ko": "얻는 법:",
+        "th": "วิธีได้รับ:",
+        "id": "Cara mendapatkan:"
+      }
+    },
+    {
+      "key": "st.howShoot",
+      "category": "ui_st",
+      "names": {
+        "vi": "Bắt bằng Vợt Côn Trùng.",
+        "en": "Catch it with your Insect Net.",
+        "zh-CN": "用捕虫网捕捉。",
+        "zh-TW": "用捕蟲網捕捉。",
+        "ja": "虫捕り網で捕まえる。",
+        "ko": "잠자리채로 잡아요.",
+        "th": "จับด้วยสวิงจับแมลง",
+        "id": "Tangkap dengan Insect Net."
+      }
+    },
+    {
+      "key": "tre.chop",
+      "category": "ui_tre",
+      "names": {
+        "vi": "Chặt cây",
+        "en": "Chop it",
+        "zh-CN": "砍树",
+        "zh-TW": "砍樹",
+        "ja": "伐採する",
+        "ko": "베기",
+        "th": "ตัดต้น",
+        "id": "Tebang"
+      }
+    },
+    {
+      "key": "tre.crumb",
+      "category": "ui_tre",
+      "names": {
+        "vi": "Cây cối",
+        "en": "Trees",
+        "zh-CN": "树木",
+        "zh-TW": "樹木",
+        "ja": "木",
+        "ko": "나무",
+        "th": "ต้นไม้",
+        "id": "Pohon"
+      }
+    },
+    {
+      "key": "tre.f.crown",
+      "category": "ui_tre",
+      "names": {
+        "vi": "Màu vương miện",
+        "en": "Crown color",
+        "zh-CN": "冠色",
+        "zh-TW": "冠色",
+        "ja": "クラウンの色",
+        "ko": "크라운 색",
+        "th": "สีมงกุฎ",
+        "id": "Warna mahkota"
+      }
+    },
+    {
+      "key": "tre.f.from",
+      "category": "ui_tre",
+      "names": {
+        "vi": "Hái từ",
+        "en": "Gathered from",
+        "zh-CN": "采摘自",
+        "zh-TW": "採摘自",
+        "ja": "採集元",
+        "ko": "채집하는 곳",
+        "th": "เก็บจาก",
+        "id": "Dikumpulkan dari"
+      }
+    },
+    {
+      "key": "tre.f.region",
+      "category": "ui_tre",
+      "names": {
+        "vi": "Mọc ở",
+        "en": "Grows on",
+        "zh-CN": "生长地点",
+        "zh-TW": "生長地點",
+        "ja": "生える場所",
+        "ko": "자라는 곳",
+        "th": "ขึ้นที่",
+        "id": "Tumbuh di"
+      }
+    },
+    {
+      "key": "tre.g.bush",
+      "category": "ui_tre",
+      "names": {
+        "vi": "Bụi cây",
+        "en": "Bushes",
+        "zh-CN": "灌木",
+        "zh-TW": "灌木",
+        "ja": "低木",
+        "ko": "관목",
+        "th": "ไม้พุ่ม",
+        "id": "Semak"
+      }
+    },
+    {
+      "key": "tre.g.forage",
+      "category": "ui_tre",
+      "names": {
+        "vi": "Nguyên liệu hái lượm",
+        "en": "Forageables",
+        "zh-CN": "采摘材料",
+        "zh-TW": "採摘素材",
+        "ja": "採集素材",
+        "ko": "채집 재료",
+        "th": "วัสดุเก็บได้",
+        "id": "Material yang dikumpulkan"
+      }
+    },
+    {
+      "key": "tre.g.fruit",
+      "category": "ui_tre",
+      "names": {
+        "vi": "Cây ăn quả",
+        "en": "Fruit trees",
+        "zh-CN": "果树",
+        "zh-TW": "果樹",
+        "ja": "果樹",
+        "ko": "과일나무",
+        "th": "ไม้ผล",
+        "id": "Pohon buah"
+      }
+    },
+    {
+      "key": "tre.g.tree",
+      "category": "ui_tre",
+      "names": {
+        "vi": "Cây khác",
+        "en": "Other trees",
+        "zh-CN": "其他树木",
+        "zh-TW": "其他樹木",
+        "ja": "その他の木",
+        "ko": "다른 나무",
+        "th": "ต้นไม้อื่น ๆ",
+        "id": "Pohon lainnya"
+      }
+    },
+    {
+      "key": "tre.more.bush",
+      "category": "ui_tre",
+      "names": {
+        "vi": "Thêm bụi cây",
+        "en": "More bushes",
+        "zh-CN": "更多灌木",
+        "zh-TW": "更多灌木",
+        "ja": "ほかの低木",
+        "ko": "관목 더 보기",
+        "th": "ไม้พุ่มอื่น ๆ",
+        "id": "Semak lainnya"
+      }
+    },
+    {
+      "key": "tre.more.forage",
+      "category": "ui_tre",
+      "names": {
+        "vi": "Thêm nguyên liệu hái lượm",
+        "en": "More forageables",
+        "zh-CN": "更多采摘材料",
+        "zh-TW": "更多採摘素材",
+        "ja": "ほかの採集素材",
+        "ko": "채집 재료 더 보기",
+        "th": "วัสดุเก็บได้อื่น ๆ",
+        "id": "Material lainnya"
+      }
+    },
+    {
+      "key": "tre.more.fruit",
+      "category": "ui_tre",
+      "names": {
+        "vi": "Thêm cây ăn quả",
+        "en": "More fruit trees",
+        "zh-CN": "更多果树",
+        "zh-TW": "更多果樹",
+        "ja": "ほかの果樹",
+        "ko": "과일나무 더 보기",
+        "th": "ไม้ผลอื่น ๆ",
+        "id": "Pohon buah lainnya"
+      }
+    },
+    {
+      "key": "tre.more.tree",
+      "category": "ui_tre",
+      "names": {
+        "vi": "Thêm cây",
+        "en": "More trees",
+        "zh-CN": "更多树木",
+        "zh-TW": "更多樹木",
+        "ja": "ほかの木",
+        "ko": "나무 더 보기",
+        "th": "ต้นไม้อื่น ๆ",
+        "id": "Pohon lainnya"
+      }
+    },
+    {
+      "key": "tre.nth1",
+      "category": "ui_tre",
+      "names": {
+        "vi": "Quả thứ 1",
+        "en": "1st fruit",
+        "zh-CN": "第1个果实",
+        "zh-TW": "第1個果實",
+        "ja": "1個目の果実",
+        "ko": "1번째 열매",
+        "th": "ผลที่ 1",
+        "id": "Buah ke-1"
+      }
+    },
+    {
+      "key": "tre.nth2",
+      "category": "ui_tre",
+      "names": {
+        "vi": "Quả thứ 2",
+        "en": "2nd fruit",
+        "zh-CN": "第2个果实",
+        "zh-TW": "第2個果實",
+        "ja": "2個目の果実",
+        "ko": "2번째 열매",
+        "th": "ผลที่ 2",
+        "id": "Buah ke-2"
+      }
+    },
+    {
+      "key": "tre.nth3",
+      "category": "ui_tre",
+      "names": {
+        "vi": "Quả thứ 3",
+        "en": "3rd fruit",
+        "zh-CN": "第3个果实",
+        "zh-TW": "第3個果實",
+        "ja": "3個目の果実",
+        "ko": "3번째 열매",
+        "th": "ผลที่ 3",
+        "id": "Buah ke-3"
+      }
+    },
+    {
+      "key": "tre.shake",
+      "category": "ui_tre",
+      "names": {
+        "vi": "Rung cây",
+        "en": "Shake it",
+        "zh-CN": "摇树",
+        "zh-TW": "搖樹",
+        "ja": "揺らす",
+        "ko": "흔들기",
+        "th": "เขย่าต้น",
+        "id": "Goyangkan"
+      }
+    },
+    {
+      "key": "tre.wood",
+      "category": "ui_tre",
+      "names": {
+        "vi": "Gỗ",
+        "en": "Wood",
+        "zh-CN": "木材",
+        "zh-TW": "木材",
+        "ja": "木材",
+        "ko": "목재",
+        "th": "ไม้",
+        "id": "Kayu"
+      }
+    }
+  ]
+}

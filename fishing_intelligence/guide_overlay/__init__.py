@@ -10,8 +10,11 @@ from .flower_engine import FlowerBreedingEngine
 from .recipe_engine import RecipeLookupEngine
 from .repository import GuideRepository, get_default_repository
 from .scanner import FlowerGridVisionScanner, TooltipOcrScanner
+from .screen_text_scanner import ScreenTextScanner
+from .translator_engine import AsiaTranslationEngine
 
 __all__ = [
+    "AsiaTranslationEngine",
     "CommunityGuideEngine",
     "CreatureGuideEngine",
     "CropTreeGuideEngine",
@@ -20,6 +23,7 @@ __all__ = [
     "GuideOverlayController",
     "GuideRepository",
     "RecipeLookupEngine",
+    "ScreenTextScanner",
     "TooltipOcrScanner",
     "get_default_repository",
     "main",

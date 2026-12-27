@@ -7,9 +7,11 @@ from __future__ import annotations
 import argparse
 import queue
 import sys
+import threading
 import tkinter as tk
 from typing import Any, Callable, Sequence
 
+from ..app_paths import resolve_data_dir
 from .community_engine import CommunityGuideEngine
 from .creature_engine import CreatureGuideEngine
 from .crop_tree_engine import CropTreeGuideEngine
@@ -19,11 +21,14 @@ from .hotkeys import (
     HOTKEY_DRAWER_LABEL,
     HOTKEY_PIN_LABEL,
     HOTKEY_SCAN_LABEL,
+    HOTKEY_TRANSLATE_LABEL,
 )
-from .models import GridScanResult, OcrMatchResult
+from .models import GridScanResult, OcrMatchResult, TranslatedBubble
 from .recipe_engine import RecipeLookupEngine
 from .repository import GuideRepository, get_default_repository
 from .scanner import FlowerGridVisionScanner, TooltipOcrScanner
+from .screen_text_scanner import ScreenTextScanner
+from .translator_engine import AsiaTranslationEngine
 from .views.community_view import CommunityGuideView
 from .views.creature_view import CreatureGuideView
 from .views.crop_tree_view import CropTreeGuideView
@@ -31,6 +36,8 @@ from .views.flower_view import FlowerGuideView
 from .views.pin_card import PinCardWindow
 from .views.recipe_view import RecipeGuideView
 from .views.scan_reticle import ScanReticleWindow
+from .views.spatial_bubbles import SpatialBubbleOverlay
+from .views.translator_view import TranslatorGuideView
 from .views.window import (
     GuidePalette,
     IconLoader,
@@ -67,6 +74,20 @@ class GuideOverlayController:
         self.community_engine = CommunityGuideEngine(self.repo)
         self.ocr_scanner = TooltipOcrScanner(self.repo, self.recipe_engine, self.flower_engine, self.crop_engine)
         self.grid_scanner = FlowerGridVisionScanner(self.repo)
+        self.screen_text_scanner = ScreenTextScanner()
+        try:
+            _data_dir = resolve_data_dir(create=False, migrate=False)
+            _tr_settings = _data_dir / "translator-settings.json"
+            _tr_cache = _data_dir / "asia-translate-cache.json"
+        except Exception:
+            _tr_settings = None
+            _tr_cache = None
+        self.translator_engine = AsiaTranslationEngine(
+            self.repo,
+            settings_path=_tr_settings,
+            cache_path=_tr_cache,
+        )
+        self._translate_busy = False
 
         self._state = "hidden"  # "hidden" | "drawer" | "pin" | "reticle"
         self._active_tab = "flowers"
@@ -86,6 +107,7 @@ class GuideOverlayController:
 
         # Auxiliary windows
         self.pin_card = PinCardWindow(master, theme=self.theme)
+        self.spatial_bubbles = SpatialBubbleOverlay(master, theme=self.theme)
         self.reticle = ScanReticleWindow(
             master,
             on_capture=self._on_grid_capture_done,
@@ -101,6 +123,7 @@ class GuideOverlayController:
                 on_toggle_drawer=self.toggle_drawer,
                 on_toggle_pin=self.toggle_pin,
                 on_trigger_scan=self.trigger_quick_scan,
+                on_trigger_translate=self.trigger_screen_translate,
                 dispatch=lambda fn: self._ui_queue.put(fn),
             )
             self.hotkeys.start()
@@ -161,16 +184,17 @@ class GuideOverlayController:
         )
         self._btn_scan.pack(side="right")
 
-        # Tabs
-        self._tab_bar = tk.Frame(self._outer, bg=p.header_bg, padx=8, pady=3)
+        # Tabs (compact labels so all 6 fit cleanly inside 464px drawer width)
+        self._tab_bar = tk.Frame(self._outer, bg=p.header_bg, padx=6, pady=3)
         self._tab_bar.pack(fill="x")
         self._tab_btns: dict[str, tk.Button] = {}
         for key, label in (
-            ("flowers", "🌸 Hoa"),
-            ("recipes", "🍳 Món"),
-            ("crops", "🌱 Cây"),
-            ("creatures", "🐟 Sinh Vật"),
-            ("community", "🤝 Cộng Đồng"),
+            ("flowers", "🌸Hoa"),
+            ("recipes", "🍳Món"),
+            ("crops", "🌱Cây"),
+            ("creatures", "🐟Vật"),
+            ("community", "🤝Bạn"),
+            ("translate", "🌐Dịch"),
         ):
             b = tk.Button(
                 self._tab_bar,
@@ -227,16 +251,25 @@ class GuideOverlayController:
             p,
             on_pin_payload=self.pin_payload,
         )
+        self.translator_view = TranslatorGuideView(
+            self._tab_host,
+            self.translator_engine,
+            p,
+            on_pin_payload=self.pin_payload,
+            on_request_screen_translate=self.trigger_screen_translate,
+            on_clear_bubbles=self.clear_translation_bubbles,
+        )
         self._views = {
             "flowers": self.flower_view,
             "recipes": self.recipe_view,
             "crops": self.crop_view,
             "creatures": self.creature_view,
             "community": self.community_view,
+            "translate": self.translator_view,
         }
 
         self._status_var = tk.StringVar(
-            value=f"100% chỉ đọc · {HOTKEY_DRAWER_LABEL} ẩn/hiện · {HOTKEY_PIN_LABEL} ghim · {HOTKEY_SCAN_LABEL} quét · ✕ tắt hẳn"
+            value=f"100% chỉ đọc · {HOTKEY_DRAWER_LABEL} ẩn/hiện · {HOTKEY_PIN_LABEL} ghim · {HOTKEY_SCAN_LABEL} quét · {HOTKEY_TRANSLATE_LABEL} dịch"
         )
         self._status_lbl = tk.Label(
             self._outer,
@@ -303,6 +336,12 @@ class GuideOverlayController:
     def _pulse_topmost(self) -> None:
         self._topmost_job = None
         if self._destroyed or self._state not in ("drawer", "pin", "reticle"):
+            if not self._destroyed and self.spatial_bubbles.visible:
+                self.spatial_bubbles.raise_topmost()
+                try:
+                    self._topmost_job = self.master.after(500, self._pulse_topmost)
+                except tk.TclError:
+                    self._topmost_job = None
             return
         target = (
             self.window
@@ -310,6 +349,8 @@ class GuideOverlayController:
             else (self.pin_card.window if self._state == "pin" else self.reticle.window)
         )
         raise_window_topmost(target)
+        if self.spatial_bubbles.visible:
+            self.spatial_bubbles.raise_topmost()
         try:
             self._topmost_job = self.master.after(500, self._pulse_topmost)
         except tk.TclError:
@@ -352,6 +393,8 @@ class GuideOverlayController:
             return self.creature_view.get_pin_payload()
         if self._active_tab == "community":
             return self.community_view.get_pin_payload()
+        if self._active_tab == "translate":
+            return self.translator_view.get_pin_payload()
         return self.flower_view.get_pin_payload()
 
     def pin_payload(self, payload: dict[str, Any]) -> None:
@@ -425,6 +468,61 @@ class GuideOverlayController:
             self._status_var.set(f"⚠ Lỗi quét OCR: {exc}")
         self.show_drawer()
 
+    def clear_translation_bubbles(self) -> None:
+        self.spatial_bubbles.clear()
+        self._status_var.set("✓ Đã xóa các ô dịch nổi trên màn hình.")
+
+    def trigger_screen_translate(self, target_lang: str | None = None, ocr_preset: str | None = None) -> None:
+        """Toggle side-by-side spatial translation bubbles for foreign text on screen (Ctrl+F9)."""
+        if self._destroyed or self._translate_busy:
+            return
+        if self.spatial_bubbles.visible and target_lang is None:
+            self.clear_translation_bubbles()
+            return
+        use_target = target_lang or self.translator_view.target_lang
+        use_preset = ocr_preset or self.translator_view.ocr_preset
+        was_drawer = self._state == "drawer"
+        self.spatial_bubbles.clear()
+        if was_drawer:
+            self.window.withdraw()
+            self.window.update()
+        self._translate_busy = True
+        self._status_var.set("⏳ Đang quét & dịch chữ nước ngoài trên màn hình...")
+
+        def _worker() -> None:
+            try:
+                blocks = self.screen_text_scanner.scan_screen(target_lang=use_target, ocr_preset=use_preset)
+                bubbles: list[TranslatedBubble] = (
+                    self.translator_engine.translate_blocks(blocks, target_lang=use_target) if blocks else []
+                )
+                self._ui_queue.put(lambda b=bubbles, wd=was_drawer: self._finish_screen_translate(b, wd))
+            except Exception as exc:
+                self._ui_queue.put(lambda e=str(exc), wd=was_drawer: self._fail_screen_translate(e, wd))
+
+        threading.Thread(target=_worker, name="asia-screen-translate", daemon=True).start()
+
+    def _finish_screen_translate(self, bubbles: list[TranslatedBubble], restore_drawer: bool) -> None:
+        self._translate_busy = False
+        if self._destroyed:
+            return
+        if bubbles:
+            self.spatial_bubbles.show_bubbles(bubbles)
+            self.translator_view.record_screen_bubbles(bubbles)
+            self._status_var.set(f"✓ Đã tạo {len(bubbles)} ô dịch bên cạnh chữ nước ngoài ({HOTKEY_TRANSLATE_LABEL} để xóa).")
+            self._start_topmost_guard()
+        else:
+            self._status_var.set("ℹ Không phát hiện chữ nước ngoài nào khác ngôn ngữ đích trên màn hình.")
+        if restore_drawer:
+            self.show_drawer()
+
+    def _fail_screen_translate(self, error_msg: str, restore_drawer: bool) -> None:
+        self._translate_busy = False
+        if self._destroyed:
+            return
+        self._status_var.set(f"⚠ Lỗi quét dịch màn hình: {error_msg}")
+        if restore_drawer:
+            self.show_drawer()
+
     def trigger_quick_scan(self) -> None:
         if self._active_tab == "flowers":
             self.start_grid_scan(self.flower_view._species_key, self.flower_view._grid_size, self.flower_view._grid_size)
@@ -463,8 +561,10 @@ class GuideOverlayController:
         self.crop_view.apply_theme(p)
         self.creature_view.apply_theme(p)
         self.community_view.apply_theme(p)
+        self.translator_view.apply_theme(p)
         self.pin_card.set_theme(self.theme)
         self.reticle.set_theme(self.theme)
+        self.spatial_bubbles.set_theme(self.theme)
         self.switch_tab(self._active_tab)
 
     def destroy(self) -> None:
@@ -481,8 +581,9 @@ class GuideOverlayController:
         if self.hotkeys is not None:
             self.hotkeys.stop()
             self.hotkeys = None
+        self.screen_text_scanner.release()
         self.icons.clear()
-        for win in (self.pin_card, self.reticle):
+        for win in (self.pin_card, self.reticle, self.spatial_bubbles):
             win.destroy()
         try:
             self.window.destroy()
@@ -498,7 +599,7 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--theme", choices=("dark", "light"), default="dark", help="overlay color theme")
     parser.add_argument(
         "--tab",
-        choices=("flowers", "recipes", "crops", "creatures", "community"),
+        choices=("flowers", "recipes", "crops", "creatures", "community", "translate"),
         default="flowers",
         help="initial tab",
     )
@@ -506,7 +607,7 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument(
         "--no-hotkeys",
         action="store_true",
-        help=f"disable global {HOTKEY_DRAWER_LABEL}/{HOTKEY_PIN_LABEL}/{HOTKEY_SCAN_LABEL} hotkeys",
+        help=f"disable global {HOTKEY_DRAWER_LABEL}/{HOTKEY_PIN_LABEL}/{HOTKEY_SCAN_LABEL}/{HOTKEY_TRANSLATE_LABEL} hotkeys",
     )
     return parser
 
@@ -526,12 +627,13 @@ def main(argv: Sequence[str] | None = None) -> int:
 
     if args.smoke_seconds > 0:
         ms = max(200, int(args.smoke_seconds * 1000))
-        # Cycle through tabs and pin card to smoke-check all views before exiting.
-        root.after(max(100, ms // 6), lambda: ctrl.switch_tab("recipes"))
-        root.after(max(140, (ms * 2) // 6), lambda: ctrl.switch_tab("crops"))
-        root.after(max(180, (ms * 3) // 6), lambda: ctrl.switch_tab("creatures"))
-        root.after(max(220, (ms * 4) // 6), lambda: ctrl.switch_tab("community"))
-        root.after(max(260, (ms * 5) // 6), lambda: ctrl.toggle_pin())
+        # Cycle through all 6 tabs and pin card to smoke-check all views before exiting.
+        root.after(max(100, ms // 7), lambda: ctrl.switch_tab("recipes"))
+        root.after(max(140, (ms * 2) // 7), lambda: ctrl.switch_tab("crops"))
+        root.after(max(180, (ms * 3) // 7), lambda: ctrl.switch_tab("creatures"))
+        root.after(max(220, (ms * 4) // 7), lambda: ctrl.switch_tab("community"))
+        root.after(max(260, (ms * 5) // 7), lambda: ctrl.switch_tab("translate"))
+        root.after(max(300, (ms * 6) // 7), lambda: ctrl.toggle_pin())
         root.after(ms, lambda: (ctrl.destroy(), root.quit()))
     try:
         root.mainloop()

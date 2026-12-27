@@ -274,3 +274,65 @@ class StarseaZoneGuide:
     encounters: tuple[str, ...]
     islands: tuple[str, ...]
     exclusive_creature_count: int = 0
+
+
+# ── Asia Spatial AI Translator Models ───────────────────────────────────────
+
+
+@dataclass(frozen=True, slots=True)
+class GlossaryTermEntry:
+    term_id: str
+    category: str
+    names: dict[str, str]  # {"vi": ..., "zh-CN": ..., "zh-TW": ..., "ja": ..., "ko": ..., "th": ..., "id": ..., "en": ...}
+    entity_id: int | None = None
+    domain_tab: str = ""  # optional jump tab: "flowers" | "recipes" | "crops" | "creatures" | "community"
+
+
+@dataclass(frozen=True, slots=True)
+class SlangMatch:
+    term: str
+    lang: str
+    meaning_vi: str
+    meaning_en: str
+
+
+@dataclass(frozen=True, slots=True)
+class QuickPhraseItem:
+    phrase_id: str
+    category: str
+    texts: dict[str, str]
+
+
+@dataclass(frozen=True, slots=True)
+class DetectedTextBlock:
+    text: str
+    bbox: tuple[int, int, int, int]  # (x0, y0, x1, y1) in screen pixels
+    confidence: float
+    detected_lang: str
+
+
+@dataclass(frozen=True, slots=True)
+class TranslationResult:
+    source_text: str
+    translated_text: str
+    source_lang: str
+    target_lang: str
+    provider: str  # "cache" | "gemini" | "google-gtx" | "mymemory" | "offline-glossary"
+    slang_notes: tuple[SlangMatch, ...] = ()
+    matched_terms: tuple[GlossaryTermEntry, ...] = ()
+    back_translation: str = ""
+    ai_note: str = ""
+
+
+@dataclass(frozen=True, slots=True)
+class TranslatedBubble:
+    block: DetectedTextBlock
+    result: TranslationResult
+
+
+@dataclass(frozen=True, slots=True)
+class BubblePlacement:
+    bubble: TranslatedBubble
+    rect: tuple[int, int, int, int]  # (x0, y0, x1, y1) on overlay screen
+    anchor_side: str  # "right" | "left" | "below" | "above"
+    connector: tuple[int, int, int, int]  # (sx, sy, tx, ty) line connecting source box -> bubble

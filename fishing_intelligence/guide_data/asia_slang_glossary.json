@@ -1,0 +1,563 @@
+{
+  "version": "1.0.0",
+  "updated_at": "2026-12-27",
+  "languages": [
+    {"code": "vi", "label": "Tiếng Việt", "short": "VI", "flag": "🇻🇳", "ocr_preset": "latin", "gtx_code": "vi"},
+    {"code": "zh-CN", "label": "简体中文", "short": "ZH-S", "flag": "🇨🇳", "ocr_preset": "cjk", "gtx_code": "zh-CN"},
+    {"code": "zh-TW", "label": "繁體中文", "short": "ZH-T", "flag": "🇹🇼", "ocr_preset": "cjk", "gtx_code": "zh-TW"},
+    {"code": "ja", "label": "日本語", "short": "JA", "flag": "🇯🇵", "ocr_preset": "cjk", "gtx_code": "ja"},
+    {"code": "ko", "label": "한국어", "short": "KO", "flag": "🇰🇷", "ocr_preset": "ko", "gtx_code": "ko"},
+    {"code": "th", "label": "ภาษาไทย", "short": "TH", "flag": "🇹🇭", "ocr_preset": "th", "gtx_code": "th"},
+    {"code": "id", "label": "Bahasa Indonesia", "short": "ID", "flag": "🇮🇩", "ocr_preset": "latin", "gtx_code": "id"},
+    {"code": "en", "label": "English", "short": "EN", "flag": "🇬🇧", "ocr_preset": "latin", "gtx_code": "en"}
+  ],
+  "slang_entries": [
+    {"term": "yyds", "lang": "zh-CN", "meaning_vi": "mãi đỉnh / huyền thoại", "meaning_en": "GOAT / forever legendary"},
+    {"term": "666", "lang": "zh-CN", "meaning_vi": "đỉnh quá / xịn quá", "meaning_en": "pro / awesome"},
+    {"term": "6666", "lang": "zh-CN", "meaning_vi": "quá đỉnh / cực xịn", "meaning_en": "super awesome"},
+    {"term": "xswl", "lang": "zh-CN", "meaning_vi": "cười xỉu / cười muốn ngất", "meaning_en": "laughing to death / LMAO"},
+    {"term": "awsl", "lang": "zh-CN", "meaning_vi": "dễ thương xỉu / chết mất thôi", "meaning_en": "so cute I died"},
+    {"term": "u1s1", "lang": "zh-CN", "meaning_vi": "nói thật thì / công bằng mà nói", "meaning_en": "to be honest / TBH"},
+    {"term": "nsdd", "lang": "zh-CN", "meaning_vi": "bạn nói đúng đó", "meaning_en": "you're right"},
+    {"term": "srds", "lang": "zh-CN", "meaning_vi": "dù là vậy nhưng mà...", "meaning_en": "even though / still"},
+    {"term": "nb", "lang": "zh-CN", "meaning_vi": "quá đỉnh / bá đạo", "meaning_en": "insanely good / badass"},
+    {"term": "牛逼", "lang": "zh-CN", "meaning_vi": "quá đỉnh / bá đạo", "meaning_en": "awesome / OP"},
+    {"term": "绝了", "lang": "zh-CN", "meaning_vi": "tuyệt đỉnh / hết nước chấm", "meaning_en": "amazing / unreal"},
+    {"term": "真香", "lang": "zh-CN", "meaning_vi": "quay xe mê tít", "meaning_en": "ended up loving it"},
+    {"term": "破防", "lang": "zh-CN", "meaning_vi": "bị đụng chạm / xúc động quá", "meaning_en": "emotionally hit / triggered"},
+    {"term": "摸鱼", "lang": "zh-CN", "meaning_vi": "chill / lười một chút", "meaning_en": "slacking off / chilling"},
+    {"term": "肝", "lang": "zh-CN", "meaning_vi": "cày cuốc (game)", "meaning_en": "grinding"},
+    {"term": "氪金", "lang": "zh-CN", "meaning_vi": "nạp tiền (game)", "meaning_en": "top-up / spending money"},
+    {"term": "欧皇", "lang": "zh-CN", "meaning_vi": "nhân phẩm siêu đỏ / hên", "meaning_en": "super lucky player"},
+    {"term": "非酋", "lang": "zh-CN", "meaning_vi": "số nhọ / đen đủi", "meaning_en": "unlucky player"},
+    {"term": "保底", "lang": "zh-CN", "meaning_vi": "bảo hiểm (pity)", "meaning_en": "pity guarantee"},
+    {"term": "互浇", "lang": "zh-CN", "meaning_vi": "tưới nước giúp nhau / tưới chéo", "meaning_en": "water each other's flowers"},
+    {"term": "浇水", "lang": "zh-CN", "meaning_vi": "tưới nước", "meaning_en": "watering"},
+    {"term": "串门", "lang": "zh-CN", "meaning_vi": "qua đảo chơi / ghé thăm", "meaning_en": "visit someone's island"},
+    {"term": "杂交", "lang": "zh-CN", "meaning_vi": "lai tạo hoa", "meaning_en": "flower breeding"},
+    {"term": "种花", "lang": "zh-CN", "meaning_vi": "trồng hoa", "meaning_en": "planting flowers"},
+    {"term": "果王", "lang": "zh-CN", "meaning_vi": "Quả Vương (Vua Mộng Ảo)", "meaning_en": "King Fruit"},
+    {"term": "焕彩", "lang": "zh-CN", "meaning_vi": "Hoán Thải (đổi màu)", "meaning_en": "Chromatic variant"},
+    {"term": "大佬", "lang": "zh-CN", "meaning_vi": "cao thủ / pro", "meaning_en": "veteran / pro"},
+    {"term": "萌新", "lang": "zh-CN", "meaning_vi": "người mới chơi (newbie)", "meaning_en": "newbie"},
+    {"term": "救命", "lang": "zh-CN", "meaning_vi": "trời ơi cứu với / xỉu luôn", "meaning_en": "help / OMG"},
+    {"term": "谢谢", "lang": "zh-CN", "meaning_vi": "cảm ơn", "meaning_en": "thank you"},
+    {"term": "谢啦", "lang": "zh-CN", "meaning_vi": "cảm ơn nha", "meaning_en": "thanks!"},
+    {"term": "辛苦了", "lang": "zh-CN", "meaning_vi": "bạn vất vả rồi / cảm ơn nhiều", "meaning_en": "thanks for the hard work"},
+    {"term": "来啦", "lang": "zh-CN", "meaning_vi": "tới liền đây", "meaning_en": "coming!"},
+    {"term": "稍等", "lang": "zh-CN", "meaning_vi": "đợi mình một chút nhé", "meaning_en": "wait a moment"},
+    {"term": "互关", "lang": "zh-CN", "meaning_vi": "kết bạn chéo nhé", "meaning_en": "add each other"},
+    {"term": "星码", "lang": "zh-CN", "meaning_vi": "Star Code (mã đảo)", "meaning_en": "Star Code"},
+    {"term": "菜价", "lang": "zh-CN", "meaning_vi": "giá Chợ Xanh (Greenmarket)", "meaning_en": "Greenmarket price"},
+    {"term": "晚安", "lang": "zh-CN", "meaning_vi": "chúc ngủ ngon", "meaning_en": "good night"},
+    {"term": "拜拜", "lang": "zh-CN", "meaning_vi": "tạm biệt nha", "meaning_en": "bye bye"},
+    {"term": "哈哈", "lang": "zh-CN", "meaning_vi": "haha", "meaning_en": "haha"},
+    {"term": "呜呜", "lang": "zh-CN", "meaning_vi": "huhu (buồn/nũng)", "meaning_en": "sob / crying"},
+    {"term": "貼貼", "lang": "zh-TW", "meaning_vi": "ôm/dính lấy dễ thương", "meaning_en": "snuggle / affectionate"},
+    {"term": "貼心", "lang": "zh-TW", "meaning_vi": "chu đáo / dễ thương quá", "meaning_en": "thoughtful / sweet"},
+    {"term": "超讚", "lang": "zh-TW", "meaning_vi": "siêu tuyệt vời", "meaning_en": "super awesome"},
+    {"term": "超強", "lang": "zh-TW", "meaning_vi": "quá xịn / quá giỏi", "meaning_en": "super strong / amazing"},
+    {"term": "笑死", "lang": "zh-TW", "meaning_vi": "cười xỉu", "meaning_en": "LMAO"},
+    {"term": "互澆", "lang": "zh-TW", "meaning_vi": "tưới nước chéo cho nhau", "meaning_en": "water each other's flowers"},
+    {"term": "謝謝", "lang": "zh-TW", "meaning_vi": "cảm ơn", "meaning_en": "thank you"},
+    {"term": "88", "lang": "zh-TW", "meaning_vi": "bye bye (tạm biệt)", "meaning_en": "bye bye"},
+    {"term": "886", "lang": "zh-TW", "meaning_vi": "tạm biệt nha", "meaning_en": "bye bye"},
+    {"term": "www", "lang": "ja", "meaning_vi": "haha (cười)", "meaning_en": "lol"},
+    {"term": "草", "lang": "ja", "meaning_vi": "cười bể bụng / haha", "meaning_en": "hilarious / lol"},
+    {"term": "あざす", "lang": "ja", "meaning_vi": "cảm ơn nhiều nha (thân mật)", "meaning_en": "thanks (casual)"},
+    {"term": "あざます", "lang": "ja", "meaning_vi": "cảm ơn nhiều nhé", "meaning_en": "thanks a lot"},
+    {"term": "あり", "lang": "ja", "meaning_vi": "cảm ơn (viết tắt)", "meaning_en": "ty"},
+    {"term": "おつ", "lang": "ja", "meaning_vi": "vất vả rồi / cảm ơn bạn", "meaning_en": "good job / thanks"},
+    {"term": "おつかれ", "lang": "ja", "meaning_vi": "bạn vất vả rồi nha", "meaning_en": "thanks for your effort"},
+    {"term": "よろ", "lang": "ja", "meaning_vi": "rất vui được gặp / nhờ bạn nhé", "meaning_en": "nice to meet you / please"},
+    {"term": "りょ", "lang": "ja", "meaning_vi": "rõ rồi / OK", "meaning_en": "roger / got it"},
+    {"term": "りょうかい", "lang": "ja", "meaning_vi": "OK / mình hiểu rồi", "meaning_en": "got it"},
+    {"term": "おk", "lang": "ja", "meaning_vi": "OK", "meaning_en": "OK"},
+    {"term": "すいません", "lang": "ja", "meaning_vi": "xin lỗi / làm phiền chút", "meaning_en": "excuse me / sorry"},
+    {"term": "ごめん", "lang": "ja", "meaning_vi": "xin lỗi nha", "meaning_en": "sorry"},
+    {"term": "神", "lang": "ja", "meaning_vi": "đỉnh như thần / quá xịn", "meaning_en": "godlike / awesome"},
+    {"term": "やばい", "lang": "ja", "meaning_vi": "đỉnh quá / trời ơi xịn quá (hoặc nguy to)", "meaning_en": "insane / crazy good or bad"},
+    {"term": "えぐい", "lang": "ja", "meaning_vi": "khủng khiếp / quá đỉnh", "meaning_en": "crazy / unbelievable"},
+    {"term": "尊い", "lang": "ja", "meaning_vi": "đáng yêu hết nấc / trân quý", "meaning_en": "precious / wholesome"},
+    {"term": "かわいい", "lang": "ja", "meaning_vi": "dễ thương quá", "meaning_en": "so cute"},
+    {"term": "水やり", "lang": "ja", "meaning_vi": "tưới nước", "meaning_en": "watering"},
+    {"term": "お水", "lang": "ja", "meaning_vi": "tưới nước (ngắn gọn)", "meaning_en": "water"},
+    {"term": "フレ", "lang": "ja", "meaning_vi": "bạn bè (friend)", "meaning_en": "friend"},
+    {"term": "おやすみ", "lang": "ja", "meaning_vi": "chúc ngủ ngon", "meaning_en": "good night"},
+    {"term": "またね", "lang": "ja", "meaning_vi": "hẹn gặp lại nhé", "meaning_en": "see you later"},
+    {"term": "ㅋㅋㅋ", "lang": "ko", "meaning_vi": "hahaha (cười)", "meaning_en": "lol"},
+    {"term": "ㅎㅎ", "lang": "ko", "meaning_vi": "hihi (cười nhẹ)", "meaning_en": "hehe"},
+    {"term": "ㄱㅅ", "lang": "ko", "meaning_vi": "cảm ơn (viết tắt)", "meaning_en": "thanks (ty)"},
+    {"term": "ㄳ", "lang": "ko", "meaning_vi": "cảm ơn nha", "meaning_en": "ty"},
+    {"term": "ㅈㅅ", "lang": "ko", "meaning_vi": "xin lỗi (viết tắt)", "meaning_en": "sorry"},
+    {"term": "ㅇㅋ", "lang": "ko", "meaning_vi": "OK", "meaning_en": "OK"},
+    {"term": "ㅇㅇ", "lang": "ko", "meaning_vi": "ừ / đúng rồi", "meaning_en": "yeah / yep"},
+    {"term": "ㄴㄴ", "lang": "ko", "meaning_vi": "không đâu (no no)", "meaning_en": "no no"},
+    {"term": "ㄹㅇ", "lang": "ko", "meaning_vi": "thật sự luôn (real)", "meaning_en": "for real"},
+    {"term": "ㄱㄱ", "lang": "ko", "meaning_vi": "đi thôi / triển thôi (go go)", "meaning_en": "let's go"},
+    {"term": "ㅂㅂ", "lang": "ko", "meaning_vi": "tạm biệt (bye bye)", "meaning_en": "bye bye"},
+    {"term": "ㅅㄱ", "lang": "ko", "meaning_vi": "vất vả rồi / cảm ơn bạn", "meaning_en": "good job / thanks"},
+    {"term": "ㅈㅁ", "lang": "ko", "meaning_vi": "chờ chút nhé", "meaning_en": "wait a sec"},
+    {"term": "잠만", "lang": "ko", "meaning_vi": "đợi mình một chút", "meaning_en": "hold on"},
+    {"term": "대박", "lang": "ko", "meaning_vi": "đỉnh quá / bất ngờ thật", "meaning_en": "awesome / daebak"},
+    {"term": "존예", "lang": "ko", "meaning_vi": "xinh xỉu luôn", "meaning_en": "super pretty"},
+    {"term": "귀여워", "lang": "ko", "meaning_vi": "dễ thương quá", "meaning_en": "so cute"},
+    {"term": "물주기", "lang": "ko", "meaning_vi": "tưới nước", "meaning_en": "watering"},
+    {"term": "고마워", "lang": "ko", "meaning_vi": "cảm ơn nha", "meaning_en": "thank you"},
+    {"term": "감사합니다", "lang": "ko", "meaning_vi": "cảm ơn bạn rất nhiều", "meaning_en": "thank you very much"},
+    {"term": "친추", "lang": "ko", "meaning_vi": "gửi lời mời kết bạn", "meaning_en": "add friend"},
+    {"term": "555", "lang": "th", "meaning_vi": "hahaha (số 5 đọc là ha)", "meaning_en": "haha"},
+    {"term": "5555", "lang": "th", "meaning_vi": "hahahaha (cười nhiều)", "meaning_en": "hahaha"},
+    {"term": "ขอบคุณ", "lang": "th", "meaning_vi": "cảm ơn", "meaning_en": "thank you"},
+    {"term": "ขอบคุณครับ", "lang": "th", "meaning_vi": "cảm ơn nhiều (nam)", "meaning_en": "thank you"},
+    {"term": "ขอบคุณค่ะ", "lang": "th", "meaning_vi": "cảm ơn nhiều (nữ)", "meaning_en": "thank you"},
+    {"term": "จ้า", "lang": "th", "meaning_vi": "nha / vâng (thân mật)", "meaning_en": "sure / okay"},
+    {"term": "ปังมาก", "lang": "th", "meaning_vi": "đỉnh quá / đẹp xuất sắc", "meaning_en": "so amazing"},
+    {"term": "น่ารักมาก", "lang": "th", "meaning_vi": "dễ thương quá trời", "meaning_en": "super cute"},
+    {"term": "รดน้ำ", "lang": "th", "meaning_vi": "tưới nước", "meaning_en": "watering"},
+    {"term": "แอดเพื่อน", "lang": "th", "meaning_vi": "kết bạn nhé", "meaning_en": "add friend"},
+    {"term": "รอแป๊บ", "lang": "th", "meaning_vi": "đợi mình chút xíu", "meaning_en": "wait a sec"},
+    {"term": "wkwk", "lang": "id", "meaning_vi": "hahaha (cười)", "meaning_en": "lol"},
+    {"term": "wkwkwk", "lang": "id", "meaning_vi": "hahahaha", "meaning_en": "hahaha"},
+    {"term": "mabar", "lang": "id", "meaning_vi": "chơi chung cùng nhau", "meaning_en": "play together"},
+    {"term": "gaskeun", "lang": "id", "meaning_vi": "triển luôn / đi ngay nào", "meaning_en": "let's go!"},
+    {"term": "gas", "lang": "id", "meaning_vi": "đi luôn / triển nào", "meaning_en": "let's go"},
+    {"term": "mksh", "lang": "id", "meaning_vi": "cảm ơn (viết tắt)", "meaning_en": "thanks"},
+    {"term": "makasih", "lang": "id", "meaning_vi": "cảm ơn nha", "meaning_en": "thanks"},
+    {"term": "mantap", "lang": "id", "meaning_vi": "tuyệt vời / đỉnh quá", "meaning_en": "awesome"},
+    {"term": "keren", "lang": "id", "meaning_vi": "ngầu / đẹp quá", "meaning_en": "cool / awesome"},
+    {"term": "lucu", "lang": "id", "meaning_vi": "dễ thương quá", "meaning_en": "cute"},
+    {"term": "tunggu", "lang": "id", "meaning_vi": "chờ chút nha", "meaning_en": "wait"},
+    {"term": "bentar", "lang": "id", "meaning_vi": "đợi mình 1 tí", "meaning_en": "one sec"},
+    {"term": "siram", "lang": "id", "meaning_vi": "tưới nước", "meaning_en": "water plants"},
+    {"term": "mampir", "lang": "id", "meaning_vi": "ghé thăm đảo", "meaning_en": "drop by / visit"},
+    {"term": "y", "lang": "id", "meaning_vi": "ừ / OK", "meaning_en": "yes / ok"},
+    {"term": "ty", "lang": "en", "meaning_vi": "cảm ơn", "meaning_en": "thank you"},
+    {"term": "tysm", "lang": "en", "meaning_vi": "cảm ơn bạn rất nhiều", "meaning_en": "thank you so much"},
+    {"term": "yw", "lang": "en", "meaning_vi": "không có chi", "meaning_en": "you're welcome"},
+    {"term": "np", "lang": "en", "meaning_vi": "không vấn đề gì", "meaning_en": "no problem"},
+    {"term": "brb", "lang": "en", "meaning_vi": "quay lại ngay", "meaning_en": "be right back"},
+    {"term": "afk", "lang": "en", "meaning_vi": "tạm rời máy", "meaning_en": "away from keyboard"},
+    {"term": "gtg", "lang": "en", "meaning_vi": "mình phải đi rồi", "meaning_en": "got to go"},
+    {"term": "rn", "lang": "en", "meaning_vi": "ngay bây giờ", "meaning_en": "right now"},
+    {"term": "fr", "lang": "en", "meaning_vi": "thật sự luôn", "meaning_en": "for real"},
+    {"term": "ngl", "lang": "en", "meaning_vi": "nói thật nhé", "meaning_en": "not gonna lie"},
+    {"term": "tbh", "lang": "en", "meaning_vi": "thành thật mà nói", "meaning_en": "to be honest"},
+    {"term": "idk", "lang": "en", "meaning_vi": "mình không biết", "meaning_en": "I don't know"},
+    {"term": "imo", "lang": "en", "meaning_vi": "theo ý mình", "meaning_en": "in my opinion"},
+    {"term": "lmk", "lang": "en", "meaning_vi": "nhắn mình biết nha", "meaning_en": "let me know"},
+    {"term": "omg", "lang": "en", "meaning_vi": "ôi trời ơi", "meaning_en": "oh my god"},
+    {"term": "gg", "lang": "en", "meaning_vi": "chơi hay lắm / tuyệt vời", "meaning_en": "good game"},
+    {"term": "gl", "lang": "en", "meaning_vi": "chúc may mắn nha", "meaning_en": "good luck"},
+    {"term": "wp", "lang": "en", "meaning_vi": "làm tốt lắm", "meaning_en": "well played"},
+    {"term": "gz", "lang": "en", "meaning_vi": "chúc mừng nhé", "meaning_en": "congrats"},
+    {"term": "gratz", "lang": "en", "meaning_vi": "chúc mừng nha", "meaning_en": "congrats"},
+    {"term": "pls", "lang": "en", "meaning_vi": "làm ơn / giúp mình nhé", "meaning_en": "please"},
+    {"term": "plz", "lang": "en", "meaning_vi": "giúp mình với nhé", "meaning_en": "please"},
+    {"term": "thx", "lang": "en", "meaning_vi": "cảm ơn nha", "meaning_en": "thanks"},
+    {"term": "sry", "lang": "en", "meaning_vi": "xin lỗi nha", "meaning_en": "sorry"},
+    {"term": "mb", "lang": "en", "meaning_vi": "lỗi mình nha", "meaning_en": "my bad"},
+    {"term": "omw", "lang": "en", "meaning_vi": "đang tới liền", "meaning_en": "on my way"},
+    {"term": "wtb", "lang": "en", "meaning_vi": "cần mua", "meaning_en": "want to buy"},
+    {"term": "wts", "lang": "en", "meaning_vi": "cần bán", "meaning_en": "want to sell"},
+    {"term": "wtt", "lang": "en", "meaning_vi": "muốn trao đổi", "meaning_en": "want to trade"},
+    {"term": "lf", "lang": "en", "meaning_vi": "đang tìm", "meaning_en": "looking for"},
+    {"term": "pity", "lang": "en", "meaning_vi": "bảo hiểm (pity)", "meaning_en": "guaranteed pity"},
+    {"term": "rng", "lang": "en", "meaning_vi": "nhân phẩm / may rủi", "meaning_en": "random luck"},
+    {"term": "smol", "lang": "en", "meaning_vi": "nhỏ xíu dễ thương", "meaning_en": "tiny and cute"}
+  ],
+  "quick_phrases": [
+    {
+      "id": "hi_vn_translator",
+      "category": "Chào hỏi & Phá băng",
+      "texts": {
+        "vi": "Chào bạn! Mình là người Việt Nam, mình đang dùng tool dịch để trò chuyện nhé!",
+        "zh-CN": "你好呀！我是越南玩家，正在用翻译工具和你聊天~",
+        "zh-TW": "你好呀！我是越南玩家，正在用翻譯工具和你聊天~",
+        "ja": "こんにちは！ベトナムのプレイヤーです。翻訳ツールを使って話しています！",
+        "ko": "안녕하세요! 베트남 유저입니다. 번역기를 써서 대화하고 있어요!",
+        "th": "สวัสดีค่ะ/ครับ! เราเป็นผู้เล่นเวียดนาม ใช้เครื่องมือแปลคุยอยู่นะ!",
+        "id": "Halo! Aku pemain dari Vietnam, aku pakai alat terjemahan untuk ngobrol ya!",
+        "en": "Hi! I'm from Vietnam and using a translator tool to chat with you!"
+      }
+    },
+    {
+      "id": "hello",
+      "category": "Chào hỏi & Phá băng",
+      "texts": {
+        "vi": "Xin chào! Rất vui được gặp bạn!",
+        "zh-CN": "你好呀！很高兴认识你！",
+        "zh-TW": "你好呀！很高興認識你！",
+        "ja": "こんにちは！よろしくお願いします！",
+        "ko": "안녕하세요! 만나서 반가워요!",
+        "th": "สวัสดี! ยินดีที่ได้รู้จักนะ!",
+        "id": "Halo! Senang bertemu denganmu!",
+        "en": "Hello! Nice to meet you!"
+      }
+    },
+    {
+      "id": "wait_sec",
+      "category": "Chào hỏi & Phá băng",
+      "texts": {
+        "vi": "Chờ mình một chút nhé!",
+        "zh-CN": "稍等我一下下哦！",
+        "zh-TW": "稍等我一下下喔！",
+        "ja": "ちょっと待ってね！",
+        "ko": "잠시만 기다려 주세요!",
+        "th": "รอแป๊บนึงนะ!",
+        "id": "Tunggu sebentar ya!",
+        "en": "Wait a moment please!"
+      }
+    },
+    {
+      "id": "thanks_much",
+      "category": "Chào hỏi & Phá băng",
+      "texts": {
+        "vi": "Cảm ơn bạn rất nhiều!",
+        "zh-CN": "太谢谢你啦！",
+        "zh-TW": "太謝謝你啦！",
+        "ja": "本当にありがとう！",
+        "ko": "정말 감사합니다!",
+        "th": "ขอบคุณมากเลยนะ!",
+        "id": "Terima kasih banyak ya!",
+        "en": "Thank you so much!"
+      }
+    },
+    {
+      "id": "sorry_late",
+      "category": "Chào hỏi & Phá băng",
+      "texts": {
+        "vi": "Xin lỗi để bạn chờ lâu nhé!",
+        "zh-CN": "不好意思让你久等啦！",
+        "zh-TW": "不好意思讓你久等啦！",
+        "ja": "お待たせしてごめんね！",
+        "ko": "기다리게 해서 죄송해요!",
+        "th": "ขอโทษที่ให้รอนานนะ!",
+        "id": "Maaf sudah bikin menunggu lama ya!",
+        "en": "Sorry to keep you waiting!"
+      }
+    },
+    {
+      "id": "bye_gn",
+      "category": "Chào hỏi & Phá băng",
+      "texts": {
+        "vi": "Mình offline đây, tạm biệt và chúc ngủ ngon nhé!",
+        "zh-CN": "我先下线啦，拜拜晚安！",
+        "zh-TW": "我先下線啦，掰掰晚安！",
+        "ja": "そろそろ落ちますね、またねおやすみ！",
+        "ko": "저 이제 나갈게요, 다음에 또 봐요 잘 자요!",
+        "th": "ขอไปก่อนนะ บ๊ายบาย ฝันดีจ้า!",
+        "id": "Aku off dulu ya, dadah selamat malam!",
+        "en": "Logging off now, bye and good night!"
+      }
+    },
+    {
+      "id": "water_help",
+      "category": "Tưới hoa & Nông trại",
+      "texts": {
+        "vi": "Bạn có thể qua tưới hoa giúp mình được không?",
+        "zh-CN": "可以帮我浇一下花吗？谢谢~",
+        "zh-TW": "可以幫我澆一下花嗎？謝謝~",
+        "ja": "お花に水やりを手伝ってもらえますか？",
+        "ko": "꽃에 물 좀 줄 수 있나요? 감사해요~",
+        "th": "ช่วยรดน้ำดอกไม้ให้หน่อยได้ไหม?",
+        "id": "Boleh bantu siram bungaku nggak? Makasih~",
+        "en": "Could you help water my flowers please?"
+      }
+    },
+    {
+      "id": "water_exchange",
+      "category": "Tưới hoa & Nông trại",
+      "texts": {
+        "vi": "Mình tưới chéo hoa giúp nhau nhé! Xong mình qua đảo bạn ngay.",
+        "zh-CN": "我们来互浇花吧！我现在就去你岛上浇~",
+        "zh-TW": "我們來互澆花吧！我現在就去你島上澆~",
+        "ja": "お互いに水やりしましょう！すぐそっちに行きますね！",
+        "ko": "서로 물주기 해요! 지금 바로 갈게요~",
+        "th": "มาแลกกันรดน้ำไหม? เดี๋ยวเราไปเกาะเธอให้เลย!",
+        "id": "Yuk saling siram bunga! Aku langsung ke pulaumu ya~",
+        "en": "Let's trade flower watering! I'll come to yours right after!"
+      }
+    },
+    {
+      "id": "water_done",
+      "category": "Tưới hoa & Nông trại",
+      "texts": {
+        "vi": "Mình tưới xong hoa cho bạn rồi nhé!",
+        "zh-CN": "帮你浇完花啦！",
+        "zh-TW": "幫你澆完花啦！",
+        "ja": "水やり終わったよ！",
+        "ko": "물 다 줬어요!",
+        "th": "รดน้ำให้ครบแล้วนะ!",
+        "id": "Sudah selesai siram bungamu ya!",
+        "en": "I finished watering your flowers!"
+      }
+    },
+    {
+      "id": "spare_seeds",
+      "category": "Tưới hoa & Nông trại",
+      "texts": {
+        "vi": "Bạn có dư hạt giống hoa này để lai tạo không?",
+        "zh-CN": "请问你有多余的这个花种吗？想用来杂交~",
+        "zh-TW": "請問你有多餘的這個花種嗎？想用來雜交~",
+        "ja": "この花の種、余っていたら譲ってもらえますか？",
+        "ko": "혹시 이 꽃 씨앗 남는 거 있으신가요?",
+        "th": "มีเมล็ดดอกไม้นี้เหลือไหมคะ/ครับ?",
+        "id": "Ada bibit bunga ini lebih nggak ya?",
+        "en": "Do you have any spare seeds for this flower?"
+      }
+    },
+    {
+      "id": "dont_speed_fert",
+      "category": "Tưới hoa & Nông trại",
+      "texts": {
+        "vi": "Nhớ đừng bón phân tăng tốc lên cây mẹ khi đang kích Quả Vương nhé!",
+        "zh-CN": "记得别给刷果王的母株施催熟肥哦！",
+        "zh-TW": "記得別給刷果王的母株施催熟肥喔！",
+        "ja": "果王狙いの親株には加速肥料を使わないでね！",
+        "ko": "왕열매 모체에는 성장 촉진 비료 주지 마세요!",
+        "th": "อย่าใส่ปุ๋ยเร่งโตให้ต้นแม่ตอนทำผลไม้วังนะ!",
+        "id": "Jangan kasih pupuk cepat tumbuh ke pohon induk pas bikin buah raja ya!",
+        "en": "Remember not to put speed fertilizer on mother crops for King Fruits!"
+      }
+    },
+    {
+      "id": "nice_garden",
+      "category": "Tưới hoa & Nông trại",
+      "texts": {
+        "vi": "Vườn hoa của bạn phối màu đẹp quá trời!",
+        "zh-CN": "你的花园配色好好看呀！",
+        "zh-TW": "你的花園配色好好看呀！",
+        "ja": "お庭の配色すごく素敵ですね！",
+        "ko": "정원 색감 너무 예쁘네요!",
+        "th": "สวนดอกไม้จัดสีสวยมากเลย!",
+        "id": "Kebun bungamu cantik banget!",
+        "en": "Your flower garden looks so pretty!"
+      }
+    },
+    {
+      "id": "add_friend",
+      "category": "Kết bạn & Đảo",
+      "texts": {
+        "vi": "Mình kết bạn trong game nhé!",
+        "zh-CN": "我们加个好友吧！",
+        "zh-TW": "我們加個好友吧！",
+        "ja": "フレンドになりませんか？",
+        "ko": "친구 추가해요!",
+        "th": "แอดเพื่อนกันนะ!",
+        "id": "Ayo temanan di game ya!",
+        "en": "Let's add each other as friends!"
+      }
+    },
+    {
+      "id": "love_island",
+      "category": "Kết bạn & Đảo",
+      "texts": {
+        "vi": "Hành tinh của bạn trang trí dễ thương quá!",
+        "zh-CN": "你的星球装饰得好可爱呀！",
+        "zh-TW": "你的星球裝飾得好可愛呀！",
+        "ja": "あなたの星、すごく可愛いですね！",
+        "ko": "플래닛 꾸민 거 너무 귀여워요!",
+        "th": "ดาวของเธอแต่งน่ารักมากเลย!",
+        "id": "Planetmu didekorasi lucu banget!",
+        "en": "Your planet is decorated so adorably!"
+      }
+    },
+    {
+      "id": "invite_home",
+      "category": "Kết bạn & Đảo",
+      "texts": {
+        "vi": "Mời bạn qua đảo mình chơi nha!",
+        "zh-CN": "欢迎来我的岛上玩呀！",
+        "zh-TW": "歡迎來我的島上玩呀！",
+        "ja": "ぜひ私の星にも遊びに来てください！",
+        "ko": "제 플래닛에도 놀러 오세요!",
+        "th": "แวะมาเที่ยวเกาะเราได้นะ!",
+        "id": "Yuk main ke pulauku!",
+        "en": "Feel free to visit my island!"
+      }
+    },
+    {
+      "id": "ask_starcode",
+      "category": "Kết bạn & Đảo",
+      "texts": {
+        "vi": "Bạn có thể chia sẻ Star Code của bạn được không?",
+        "zh-CN": "方便分享一下你的星码吗？",
+        "zh-TW": "方便分享一下你的星碼嗎？",
+        "ja": "スターコードを教えてもらえますか？",
+        "ko": "스타 코드 공유해 주실 수 있나요?",
+        "th": "ขอ Star Code หน่อยได้ไหม?",
+        "id": "Boleh bagi Star Code kamu nggak?",
+        "en": "Could you share your Star Code?"
+      }
+    },
+    {
+      "id": "coming_now",
+      "category": "Kết bạn & Đảo",
+      "texts": {
+        "vi": "Mình đang bay qua đảo bạn đây!",
+        "zh-CN": "我正飞去你岛上啦！",
+        "zh-TW": "我正飛去你島上啦！",
+        "ja": "今そっちに向かってるよ！",
+        "ko": "지금 바로 가고 있어요!",
+        "th": "กำลังไปเกาะเธอแล้วนะ!",
+        "id": "Aku lagi otw ke pulaumu ya!",
+        "en": "I'm on my way to your island!"
+      }
+    },
+    {
+      "id": "go_starsea",
+      "category": "Câu cá & Biển Sao",
+      "texts": {
+        "vi": "Đi Biển Sao cùng mình không?",
+        "zh-CN": "要不要一起去星海玩？",
+        "zh-TW": "要不要一起去星海玩？",
+        "ja": "一緒に星の海へ行きませんか？",
+        "ko": "같이 별바다 가실래요?",
+        "th": "ไปทะเลดวงดาวด้วยกันไหม?",
+        "id": "Mau bareng ke Lautan Bintang nggak?",
+        "en": "Want to go to the Starsea together?"
+      }
+    },
+    {
+      "id": "rare_fish_here",
+      "category": "Câu cá & Biển Sao",
+      "texts": {
+        "vi": "Đang có cá hiếm xuất hiện ở đây nè!",
+        "zh-CN": "这边刷出稀有鱼啦！",
+        "zh-TW": "這邊刷出稀有魚啦！",
+        "ja": "ここにレアな魚が出てますよ！",
+        "ko": "여기 희귀 물고기 떴어요!",
+        "th": "ตรงนี้มีปลาหายากออกมาแล้ว!",
+        "id": "Ada ikan langka muncul di sini!",
+        "en": "A rare fish just appeared here!"
+      }
+    },
+    {
+      "id": "meteor_shower",
+      "category": "Câu cá & Biển Sao",
+      "texts": {
+        "vi": "Đang có Sao Băng kìa, cầm vợt ra bắt thôi!",
+        "zh-CN": "有飞流星啦！快拿捕虫网抓！",
+        "zh-TW": "有飛流星啦！快拿捕蟲網抓！",
+        "ja": "飛流星が来てますよ！網で捕まえましょう！",
+        "ko": "슈팅스타 왔어요! 잠자리채로 잡아요!",
+        "th": "มีดาวตกมาแล้ว รีบถือสวิงจับกันเถอะ!",
+        "id": "Ada bintang jatuh! Ayo tangkap pakai jaring!",
+        "en": "Shooting stars are here, grab your net!"
+      }
+    },
+    {
+      "id": "ask_weather",
+      "category": "Câu cá & Biển Sao",
+      "texts": {
+        "vi": "Đảo bạn hôm nay có đang mưa không?",
+        "zh-CN": "请问你岛上现在在下雨吗？",
+        "zh-TW": "請問你島上現在在下雨嗎？",
+        "ja": "今あなたの星は雨が降ってますか？",
+        "ko": "지금 거기 비 오고 있나요?",
+        "th": "เกาะเธอตอนนี้ฝนตกอยู่ไหม?",
+        "id": "Di pulaumu lagi hujan nggak sekarang?",
+        "en": "Is it raining on your island right now?"
+      }
+    },
+    {
+      "id": "ask_market_price",
+      "category": "Chợ & Quà tặng",
+      "texts": {
+        "vi": "Giá Chợ Xanh trên đảo bạn hôm nay bao nhiêu vậy?",
+        "zh-CN": "请问你岛上今天菜价多少呀？",
+        "zh-TW": "請問你島上今天菜價多少呀？",
+        "ja": "今日のマーケットの値段はいくらですか？",
+        "ko": "오늘 마켓 시세가 어떻게 되나요?",
+        "th": "วันนี้ราคาตลาดที่เกาะเธอเท่าไหร่เหรอ?",
+        "id": "Harga pasar di pulaumu hari ini berapa ya?",
+        "en": "What's your Greenmarket price today?"
+      }
+    },
+    {
+      "id": "ask_pick_permission",
+      "category": "Chợ & Quà tặng",
+      "texts": {
+        "vi": "Mình xin phép hái chút trái cây / thu thập ở đây được không?",
+        "zh-CN": "请问我可以在这里摘点水果/采集吗？",
+        "zh-TW": "請問我可以在這裡摘點水果/採集嗎？",
+        "ja": "ここのフルーツや素材を少し採ってもいいですか？",
+        "ko": "여기서 과일이나 재료 조금 채집해도 될까요?",
+        "th": "ขอเก็บผลไม้หรือของตรงนี้หน่อยได้ไหม?",
+        "id": "Boleh nggak aku petik buah atau kumpul bahan di sini?",
+        "en": "May I gather some fruit or materials here?"
+      }
+    },
+    {
+      "id": "thanks_gift",
+      "category": "Chợ & Quà tặng",
+      "texts": {
+        "vi": "Cảm ơn bạn đã tặng quà cho mình nhé!",
+        "zh-CN": "谢谢你的礼物！好开心~",
+        "zh-TW": "謝謝你的禮物！好開心~",
+        "ja": "プレゼントありがとう！嬉しいです！",
+        "ko": "선물 정말 고마워요!",
+        "th": "ขอบคุณสำหรับของขวัญนะ!",
+        "id": "Makasih ya buat hadiahnya!",
+        "en": "Thank you so much for the gift!"
+      }
+    },
+    {
+      "id": "take_anything",
+      "category": "Chợ & Quà tặng",
+      "texts": {
+        "vi": "Bạn cứ tự nhiên hái trái cây hoặc câu cá thoải mái nha!",
+        "zh-CN": "水果和鱼都可以随便拿随便钓哦！",
+        "zh-TW": "水果和魚都可以隨便拿隨便釣喔！",
+        "ja": "フルーツも釣りも自由に楽しんでね！",
+        "ko": "과일도 낚시도 편하게 하세요!",
+        "th": "เก็บผลไม้หรือตกปลาได้ตามสบายเลยนะ!",
+        "id": "Silakan petik buah atau memancing bebas aja ya!",
+        "en": "Feel free to pick fruit or fish as much as you like!"
+      }
+    },
+    {
+      "id": "where_shop",
+      "category": "Chợ & Quà tặng",
+      "texts": {
+        "vi": "Cho mình ghé Tiệm của Glenn mua đồ một lát nhé!",
+        "zh-CN": "我去格伦商店买点东西~",
+        "zh-TW": "我去格倫商店買點東西~",
+        "ja": "グレンのお店で少しお買い物してもいいですか？",
+        "ko": "글렌 상점에서 물건 좀 사도 될까요?",
+        "th": "ขอแวะซื้อของที่ร้าน Glenn หน่อยนะ!",
+        "id": "Boleh mampir belanja sebentar di tokonya Glenn?",
+        "en": "Mind if I visit Glenn's shop for a bit?"
+      }
+    },
+    {
+      "id": "photo_time",
+      "category": "Kết bạn & Đảo",
+      "texts": {
+        "vi": "Chụp chung một tấm ảnh kỷ niệm nha!",
+        "zh-CN": "我们来一起拍张合照吧！",
+        "zh-TW": "我們來一起拍張合照吧！",
+        "ja": "一緒に記念写真を撮りましょう！",
+        "ko": "같이 사진 한 장 찍어요!",
+        "th": "มาถ่ายรูปด้วยกันหน่อยนะ!",
+        "id": "Ayo foto bareng yuk!",
+        "en": "Let's take a photo together!"
+      }
+    },
+    {
+      "id": "good_luck",
+      "category": "Câu cá & Biển Sao",
+      "texts": {
+        "vi": "Chúc bạn sớm ra hoa hiếm / Vua Hoán Thải nhé!",
+        "zh-CN": "祝你早日开出稀有花和焕彩果王！",
+        "zh-TW": "祝你早日開出稀有花和煥彩果王！",
+        "ja": "レアな花や彩果の王が出ますように！",
+        "ko": "희귀 꽃이랑 무지개 왕열매 꼭 뜨길 바랄게요!",
+        "th": "ขอให้ได้ดอกไม้หายากกับผลไม้วังสีรุ้งไวๆ นะ!",
+        "id": "Semoga cepat dapat bunga langka dan buah raja warna-warni ya!",
+        "en": "Good luck getting rare flowers and Chromatic King Fruits!"
+      }
+    }
+  ]
+}

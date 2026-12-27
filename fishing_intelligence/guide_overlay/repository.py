@@ -21,11 +21,14 @@ from .models import (
     FlowerBreedingRule,
     FlowerVariant,
     GiftCodeEntry,
+    GlossaryTermEntry,
     HairDyeRecipe,
     LucaFruitItem,
     NeighborProfile,
+    QuickPhraseItem,
     RecipeDetail,
     RecipeIngredient,
+    SlangMatch,
     StarseaZoneGuide,
     TreeGuideItem,
 )
@@ -33,6 +36,10 @@ from .models import (
 
 DEFAULT_RULES_PATH = Path(__file__).resolve().parent.parent / "guide_data" / "farming_rules.json"
 DEFAULT_WIKI_PATH = Path(__file__).resolve().parent.parent / "guide_data" / "gameta_wiki_data.json"
+DEFAULT_GAMETA_TERMS_PATH = Path(__file__).resolve().parent.parent / "guide_data" / "asia_gameta_terms.json"
+DEFAULT_SLANG_PATH = Path(__file__).resolve().parent.parent / "guide_data" / "asia_slang_glossary.json"
+
+ASIA_LANG_CODES: tuple[str, ...] = ("vi", "zh-CN", "zh-TW", "ja", "ko", "th", "id", "en")
 
 _RARITY_ORDER = {"base": 0, "q-blue": 1, "q-purple": 2, "q-gold": 3}
 _RARITY_LABELS_VI = {
@@ -185,16 +192,26 @@ class GuideRepository:
         catalog_path: Path | None = None,
         rules_path: Path | None = None,
         wiki_path: Path | None = None,
+        gameta_terms_path: Path | None = None,
+        slang_path: Path | None = None,
         asset_root: Path | None = None,
     ) -> None:
         self.catalog_path = Path(catalog_path or BUNDLED_CATALOG).resolve()
         self.rules_path = Path(rules_path or DEFAULT_RULES_PATH).resolve()
         self.wiki_path = Path(wiki_path or DEFAULT_WIKI_PATH).resolve()
+        self.gameta_terms_path = Path(gameta_terms_path or DEFAULT_GAMETA_TERMS_PATH).resolve()
+        self.slang_path = Path(slang_path or DEFAULT_SLANG_PATH).resolve()
         self.asset_root = resolve_asset_root() if asset_root is None else Path(asset_root).resolve()
 
         self.rules: dict[str, Any] = json.loads(self.rules_path.read_text(encoding="utf-8"))
         self.wiki_data: dict[str, Any] = (
             json.loads(self.wiki_path.read_text(encoding="utf-8")) if self.wiki_path.is_file() else {}
+        )
+        self.gameta_terms_data: dict[str, Any] = (
+            json.loads(self.gameta_terms_path.read_text(encoding="utf-8")) if self.gameta_terms_path.is_file() else {}
+        )
+        self.slang_data: dict[str, Any] = (
+            json.loads(self.slang_path.read_text(encoding="utf-8")) if self.slang_path.is_file() else {}
         )
         self._signature_cache: dict[int, tuple[tuple[float, float, float] | None, tuple[float, float, float] | None]] = {}
 
@@ -227,6 +244,12 @@ class GuideRepository:
         self.redeem_steps_vi: tuple[str, ...] = ()
         self.starsea_zones: list[StarseaZoneGuide] = []
         self.star_drop_tables: list[dict[str, Any]] = []
+
+        # Asia Translator offline bundles
+        self.asia_languages: list[dict[str, str]] = []
+        self.glossary_terms: list[GlossaryTermEntry] = []
+        self.slang_entries: list[SlangMatch] = []
+        self.quick_phrases: list[QuickPhraseItem] = []
 
         self._load_all()
 
@@ -275,7 +298,9 @@ class GuideRepository:
             self._load_crops(con, i18n_en)
             self._load_trees_and_luca(con, i18n_en)
             self._load_creatures(con, i18n_en)
+            self._load_asia_glossary(con)
         self._load_gameta_wiki_bundle()
+        self._load_asia_slang_bundle()
 
     def _load_flowers(
         self,
@@ -713,6 +738,114 @@ class GuideRepository:
                 )
             )
         self.star_drop_tables = list(w.get("star_drop_tables") or ())
+
+    def _load_asia_glossary(self, con: sqlite3.Connection) -> None:
+        cat_to_tab = {
+            "flowers": "flowers",
+            "recipes": "recipes",
+            "crops": "crops",
+            "trees": "crops",
+            "luca_fruits": "crops",
+            "fish": "creatures",
+            "insects": "creatures",
+            "shore_creatures": "creatures",
+        }
+        entity_cats: dict[int, str] = {
+            int(row["id"]): str(row["category"] or "")
+            for row in con.execute("SELECT id, category FROM catalog_entities").fetchall()
+        }
+        names_by_eid: dict[int, dict[str, str]] = {}
+        placeholders = ",".join("?" for _ in ASIA_LANG_CODES)
+        for row in con.execute(
+            f"SELECT entity_id, lang, name FROM entity_i18n WHERE lang IN ({placeholders})",
+            ASIA_LANG_CODES,
+        ).fetchall():
+            eid = int(row["entity_id"])
+            lang = str(row["lang"])
+            name = _clean_text(row["name"])
+            if name:
+                names_by_eid.setdefault(eid, {})[lang] = name
+
+        seen_vi: set[str] = set()
+        for eid in sorted(names_by_eid):
+            nms = names_by_eid[eid]
+            if not nms.get("vi") or len(nms) < 2:
+                continue
+            cat = entity_cats.get(eid, "item")
+            seen_vi.add(normalize_search_text(nms["vi"]))
+            self.glossary_terms.append(
+                GlossaryTermEntry(
+                    term_id=f"ent:{eid}",
+                    category=cat,
+                    names=nms,
+                    entity_id=eid,
+                    domain_tab=cat_to_tab.get(cat, ""),
+                )
+            )
+
+        gdata = self.gameta_terms_data or {}
+        for nb in (gdata.get("neighbors") or ()):
+            nms = {str(k): _clean_text(v) for k, v in (nb.get("names") or {}).items() if _clean_text(v)}
+            if nms.get("vi"):
+                self.glossary_terms.append(
+                    GlossaryTermEntry(
+                        term_id=f"nb:{nb.get('slug', '')}",
+                        category="neighbors",
+                        names=nms,
+                        domain_tab="community",
+                    )
+                )
+        for zn in (gdata.get("starsea_zones") or ()):
+            nms = {str(k): _clean_text(v) for k, v in (zn.get("names") or {}).items() if _clean_text(v)}
+            if nms.get("vi"):
+                self.glossary_terms.append(
+                    GlossaryTermEntry(
+                        term_id=f"zone:{zn.get('zone_code', '')}",
+                        category="starsea",
+                        names=nms,
+                        domain_tab="community",
+                    )
+                )
+        for gt in (gdata.get("game_terms") or ()):
+            nms = {str(k): _clean_text(v) for k, v in (gt.get("names") or {}).items() if _clean_text(v)}
+            vi_name = nms.get("vi", "")
+            if not vi_name or normalize_search_text(vi_name) in seen_vi:
+                continue
+            seen_vi.add(normalize_search_text(vi_name))
+            self.glossary_terms.append(
+                GlossaryTermEntry(
+                    term_id=f"ui:{gt.get('key', '')}",
+                    category=str(gt.get("category") or "ui"),
+                    names=nms,
+                )
+            )
+
+    def _load_asia_slang_bundle(self) -> None:
+        sd = self.slang_data or {}
+        self.asia_languages = [
+            {str(k): str(v) for k, v in row.items()}
+            for row in (sd.get("languages") or ())
+            if isinstance(row, dict) and row.get("code")
+        ]
+        for row in (sd.get("slang_entries") or ()):
+            if isinstance(row, dict) and row.get("term"):
+                self.slang_entries.append(
+                    SlangMatch(
+                        term=str(row["term"]).strip(),
+                        lang=str(row.get("lang") or "en"),
+                        meaning_vi=_clean_text(row.get("meaning_vi")),
+                        meaning_en=_clean_text(row.get("meaning_en")),
+                    )
+                )
+        for row in (sd.get("quick_phrases") or ()):
+            if isinstance(row, dict) and row.get("id") and isinstance(row.get("texts"), dict):
+                self.quick_phrases.append(
+                    QuickPhraseItem(
+                        phrase_id=str(row["id"]),
+                        category=_clean_text(row.get("category") or "Khác"),
+                        texts={str(k): str(v) for k, v in row["texts"].items() if v},
+                    )
+                )
 
 
 @lru_cache(maxsize=1)

@@ -36,7 +36,12 @@ def verify_installed_package(install: Path, wheel: Path, source: Path) -> None:
         for name in sorted(
             expected
             | {f"{package}/catalog_data/{file}" for file in ("catalog.sqlite3", "source-manifest.json")}
-            | {f"{package}/guide_data/{file}" for file in ("farming_rules.json", "gameta_wiki_data.json")}
+            | {f"{package}/guide_data/{file}" for file in (
+                "farming_rules.json",
+                "gameta_wiki_data.json",
+                "asia_gameta_terms.json",
+                "asia_slang_glossary.json",
+            )}
         ):
             path = installed.parent / name
             digest = hashlib.sha256((source / name).read_bytes()).digest()

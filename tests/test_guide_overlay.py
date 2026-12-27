@@ -273,8 +273,9 @@ class GuideOverlayTests(unittest.TestCase):
 
     def test_gift_codes_and_offline_html_parser(self) -> None:
         codes = self.community_engine.list_codes()
-        self.assertGreaterEqual(len(codes), 16)
-        self.assertTrue(any(c.code == "PEPXMAS1225" and c.is_new for c in codes))
+        self.assertGreaterEqual(len(codes), 17)
+        self.assertTrue(any(c.code == "PEPXMAS1225" for c in codes))
+        self.assertTrue(any(c.code == "QB6TGE3Q4R4V" and c.is_new for c in codes))
 
         sample_html = """
         <main>

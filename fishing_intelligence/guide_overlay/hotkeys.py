@@ -25,15 +25,17 @@ _VK_F9 = 0x78
 _HK_TOGGLE_DRAWER = 0x7101
 _HK_TOGGLE_PIN = 0x7102
 _HK_TRIGGER_SCAN = 0x7103
+_HK_TRIGGER_TRANSLATE = 0x7104
 
 # Single-source-of-truth labels (chosen to avoid Alt+G Gemini and Alt+Shift IME conflicts).
 HOTKEY_DRAWER_LABEL = "F8"
 HOTKEY_PIN_LABEL = "F9"
 HOTKEY_SCAN_LABEL = "Ctrl+F8"
+HOTKEY_TRANSLATE_LABEL = "Ctrl+F9"
 
 
 class GlobalHotkeyManager:
-    """Listens for F8, F9, and Ctrl+F8 without hooking keyboard input."""
+    """Listens for F8, F9, Ctrl+F8, and Ctrl+F9 without hooking keyboard input."""
 
     def __init__(
         self,
@@ -41,12 +43,14 @@ class GlobalHotkeyManager:
         on_toggle_drawer: Callable[[], None] | None = None,
         on_toggle_pin: Callable[[], None] | None = None,
         on_trigger_scan: Callable[[], None] | None = None,
+        on_trigger_translate: Callable[[], None] | None = None,
         dispatch: Callable[[Callable[[], None]], None] | None = None,
     ) -> None:
         self._actions: dict[int, Callable[[], None] | None] = {
             _HK_TOGGLE_DRAWER: on_toggle_drawer,
             _HK_TOGGLE_PIN: on_toggle_pin,
             _HK_TRIGGER_SCAN: on_trigger_scan,
+            _HK_TRIGGER_TRANSLATE: on_trigger_translate,
         }
         self._dispatch = dispatch
         self._thread: threading.Thread | None = None
@@ -107,6 +111,7 @@ class GlobalHotkeyManager:
             (_HK_TOGGLE_DRAWER, _MOD_NOREPEAT, _VK_F8, HOTKEY_DRAWER_LABEL),
             (_HK_TOGGLE_PIN, _MOD_NOREPEAT, _VK_F9, HOTKEY_PIN_LABEL),
             (_HK_TRIGGER_SCAN, _MOD_CONTROL | _MOD_NOREPEAT, _VK_F8, HOTKEY_SCAN_LABEL),
+            (_HK_TRIGGER_TRANSLATE, _MOD_CONTROL | _MOD_NOREPEAT, _VK_F9, HOTKEY_TRANSLATE_LABEL),
         )
         active_ids: list[int] = []
         self.registered_hotkeys = []

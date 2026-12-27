@@ -209,6 +209,8 @@ def run_self_check(
     guide_data_dir = Path(__file__).resolve().parent / "guide_data"
     guide_rules_path = guide_data_dir / "farming_rules.json"
     guide_wiki_path = guide_data_dir / "gameta_wiki_data.json"
+    guide_gameta_terms_path = guide_data_dir / "asia_gameta_terms.json"
+    guide_slang_path = guide_data_dir / "asia_slang_glossary.json"
 
     def _is_valid_json_dict(path: Path) -> bool:
         try:
@@ -218,6 +220,8 @@ def run_self_check(
 
     guide_rules_ok = _is_valid_json_dict(guide_rules_path)
     guide_wiki_ok = _is_valid_json_dict(guide_wiki_path)
+    guide_terms_ok = _is_valid_json_dict(guide_gameta_terms_path)
+    guide_slang_ok = _is_valid_json_dict(guide_slang_path)
 
     # Verify assets (bundled SIL OFL font, branding, icons)
     asset_root = resolve_asset_root()
@@ -258,6 +262,8 @@ def run_self_check(
             and bool(sample_en)
             and guide_rules_ok
             and guide_wiki_ok
+            and guide_terms_ok
+            and guide_slang_ok
             and (runtime_checks is None or bool(runtime_checks.get("ok")))
         ),
         "app": "PEP HUD",
@@ -288,6 +294,8 @@ def run_self_check(
         "guide_overlay": {
             "rules_available": guide_rules_ok,
             "wiki_data_available": guide_wiki_ok,
+            "asia_terms_available": guide_terms_ok,
+            "asia_slang_available": guide_slang_ok,
         },
     }
     if runtime_checks is not None:
