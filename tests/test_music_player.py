@@ -5,15 +5,25 @@
 from __future__ import annotations
 
 import ctypes
+import io
+import math
+import struct
 import sys
 import tempfile
 import time
 import tkinter as tk
 import unittest
+import wave
 from pathlib import Path
 
 from music_player.app import MusicPlayerApp
-from music_player.audio_preview import synthesize_flute_wav
+from music_player.audio_preview import (
+    FluteAudioPreview,
+    midi_to_freq,
+    render_schedule_wav,
+    render_song_wav,
+    synthesize_flute_wav,
+)
 from music_player.key_sender import INPUT, MockKeySender, get_scan_code
 from music_player.library import SongLibrary
 from music_player.midi_parser import (
@@ -200,7 +210,7 @@ class MusicPlayerTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as td:
             lib = SongLibrary(data_dir=Path(td))
             builtins = lib.list_songs()
-            self.assertEqual(len(builtins), 12)
+            self.assertEqual(len(builtins), 19)
             for s in builtins:
                 self.assertGreater(len(s.events), 4, f"Built-in song empty: {s.title}")
 
@@ -221,6 +231,130 @@ class MusicPlayerTests(unittest.TestCase):
             self.assertEqual(wav[:4], b"RIFF")
             self.assertEqual(wav[8:12], b"WAVE")
             self.assertGreater(len(wav), 2000)
+
+    def test_vietnamese_songs_notation_rhythm_and_pitch_integrity(self) -> None:
+        preset = PRESETS["petit_7key"]
+        expected = {
+            "builtin_bac_kim_thang": (130.0, 49, 24.0, (6, 5, 4, 2)),
+            "builtin_trong_com": (93.0, 57, 23.226, (5, 5, 5, 6)),
+            "builtin_kia_con_buom_vang": (132.0, 32, 14.545, (1, 2, 3, 1)),
+            "builtin_noi_nay_co_anh": (92.0, 54, 20.870, (3, 4, 5, 3)),
+        }
+        with tempfile.TemporaryDirectory() as td:
+            lib = SongLibrary(data_dir=Path(td))
+            by_id = {s.song_id: s for s in lib.list_songs()}
+            for sid, (exp_bpm, exp_notes, exp_dur, exp_head) in expected.items():
+                self.assertIn(sid, by_id)
+                song = by_id[sid]
+                reparsed, warnings = parse_notation(song.notation, default_bpm=song.bpm, preset=preset)
+                self.assertEqual(warnings, [], f"Unexpected parse warnings for {sid}: {warnings}")
+                self.assertAlmostEqual(song.bpm, exp_bpm, places=1)
+                self.assertEqual(len(reparsed.events), exp_notes, f"Note count mismatch for {sid}")
+                self.assertAlmostEqual(reparsed.duration_s, exp_dur, delta=0.08, msg=f"Duration mismatch for {sid}")
+                self.assertEqual(tuple(e.degrees[0] for e in reparsed.events[:4]), exp_head)
+                # Strictly monotonic start times (zero overlapping/drift corruption)
+                for a, b in zip(reparsed.events, reparsed.events[1:]):
+                    self.assertGreater(b.start_s, a.start_s)
+                # Clean WAV rendering output
+                wav = render_song_wav(reparsed, preset)
+                self.assertEqual(wav[:4], b"RIFF")
+                self.assertEqual(wav[8:12], b"WAVE")
+                self.assertGreater(len(wav), 500_000)
+
+    def test_preview_warm_cache_and_action_durations(self) -> None:
+        preset = PRESETS["petit_7key"]
+        song, warnings = parse_notation("1/2 2 3 - | 4.", default_bpm=120.0, preset=preset)
+        self.assertEqual(warnings, [])
+        actions, _total = compile_key_schedule(song, preset, PlaybackConfig(speed=1.0, hold_ratio=0.80))
+        downs = [a for a in actions if a.kind == "down"]
+        self.assertEqual(len(downs), 4)
+        # Durations must reflect true eighth/quarter/half/dotted note lengths (not hardcoded 0.30)
+        self.assertLess(downs[0].duration_s, downs[1].duration_s)
+        self.assertLess(downs[1].duration_s, downs[2].duration_s)
+        self.assertGreater(downs[2].duration_s, 0.70)
+
+        preview = FluteAudioPreview(enabled=False)
+        pairs = [(a.midi_pitch, max(0.12, min(1.45, a.duration_s * 1.15))) for a in downs]
+        preview.warm_cache(pairs)
+        t0 = time.perf_counter()
+        for pitch, dur in pairs:
+            wav = preview.get_wav(pitch, duration_s=dur)
+            self.assertEqual(wav[:4], b"RIFF")
+        elapsed_ms = (time.perf_counter() - t0) * 1000.0
+        self.assertLess(elapsed_ms, 5.0, f"Cache hits should be near-instant, got {elapsed_ms:.2f}ms")
+
+    def test_vpop_songs_schedule_holds_rests_and_goertzel_pitch(self) -> None:
+        preset = PRESETS["petit_7key"]
+        expected = {
+            "builtin_cat_doi_noi_sau": (121.5, 50, 15.80),
+            "builtin_see_tinh": (98.0, 53, 19.59),
+            "builtin_nhat_ky_cua_me": (139.5, 33, 13.76),
+            "builtin_bui_phan": (125.0, 48, 17.28),
+            "builtin_thang_tu_la_loi_noi_doi": (134.0, 39, 14.33),
+            "builtin_song_gio": (120.0, 52, 16.00),
+        }
+
+        def _goertzel(samples: list[float], target_hz: float, sr: int = 22050) -> float:
+            n = len(samples)
+            if n == 0:
+                return 0.0
+            k = round(n * target_hz / sr)
+            coeff = 2.0 * math.cos((2.0 * math.pi * k) / n)
+            sp = sp2 = 0.0
+            for x in samples:
+                s = x + coeff * sp - sp2
+                sp2 = sp
+                sp = s
+            return sp2 * sp2 + sp * sp - coeff * sp * sp2
+
+        with tempfile.TemporaryDirectory() as td:
+            lib = SongLibrary(data_dir=Path(td))
+            by_id = {s.song_id: s for s in lib.list_songs()}
+            cfg = PlaybackConfig(speed=1.0, hold_ratio=0.82, min_hold_ms=48, retrigger_gap_ms=35, monophonic=True)
+            for sid, (exp_bpm, exp_notes, exp_dur) in expected.items():
+                self.assertIn(sid, by_id)
+                song = by_id[sid]
+                reparsed, warnings = parse_notation(song.notation, default_bpm=song.bpm, preset=preset)
+                self.assertEqual(warnings, [], f"{sid} warnings: {warnings}")
+                self.assertAlmostEqual(song.bpm, exp_bpm, places=1)
+                self.assertEqual(len(reparsed.events), exp_notes, f"{sid} note count mismatch")
+                self.assertAlmostEqual(reparsed.duration_s, exp_dur, delta=0.10, msg=f"{sid} duration mismatch")
+                for ev in reparsed.events:
+                    self.assertTrue(all(1 <= d <= 7 for d in ev.degrees))
+                for a, b in zip(reparsed.events, reparsed.events[1:]):
+                    self.assertGreater(b.start_s, a.start_s)
+
+                actions, _total_s = compile_key_schedule(reparsed, preset, cfg)
+                downs = [a for a in actions if a.kind == "down"]
+                ups = [a for a in actions if a.kind == "up"]
+                self.assertEqual(len(downs), exp_notes)
+                self.assertEqual(len(ups), exp_notes)
+                prev_up: dict[str, float] = {}
+                for act in actions:
+                    if act.kind == "down":
+                        self.assertGreaterEqual(act.duration_s, 0.045, f"{sid} short hold on {act.key_name}")
+                        if act.key_name in prev_up:
+                            self.assertGreaterEqual(act.time_s - prev_up[act.key_name], 0.032)
+                    else:
+                        prev_up[act.key_name] = act.time_s
+
+                # Self-record WAV via render_schedule_wav and verify Goertzel dominant pitch on sampled notes
+                wav_bytes = render_schedule_wav(actions)
+                with wave.open(io.BytesIO(wav_bytes), "rb") as wf:
+                    sr = wf.getframerate()
+                    raw = wf.readframes(wf.getnframes())
+                samples = [s / 32768.0 for (s,) in struct.iter_unpack("<h", raw)]
+                self.assertGreater(max(abs(x) for x in samples), 0.15)
+                step_pick = max(1, len(downs) // 8)
+                for ev in downs[::step_pick]:
+                    i0 = int((ev.time_s + 0.015) * sr)
+                    wlen = min(int(0.14 * sr), int(ev.duration_s * 0.72 * sr))
+                    win = samples[i0 : i0 + wlen]
+                    best_deg = max(
+                        range(1, 8),
+                        key=lambda d: _goertzel(win, midi_to_freq(degree_to_midi_pitch(preset, d)), sr),
+                    )
+                    self.assertEqual(best_deg, ev.degrees[0] if hasattr(ev, "degrees") else ev.degree)
 
     def test_tkinter_app_lifecycle_smoke(self) -> None:
         with tempfile.TemporaryDirectory() as td:

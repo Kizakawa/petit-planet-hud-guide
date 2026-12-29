@@ -42,6 +42,7 @@ class ScheduledKeyAction:
     degree: int
     key_name: str
     midi_pitch: int
+    duration_s: float = 0.30
 
 
 def compile_key_schedule(
@@ -123,8 +124,9 @@ def compile_key_schedule(
     actions: list[ScheduledKeyAction] = []
     total_s = 0.0
     for st, en, deg, key_name, pitch in adjusted:
-        actions.append(ScheduledKeyAction(st, "down", deg, key_name, pitch))
-        actions.append(ScheduledKeyAction(en, "up", deg, key_name, pitch))
+        span_dur = max(0.018, en - st)
+        actions.append(ScheduledKeyAction(st, "down", deg, key_name, pitch, duration_s=span_dur))
+        actions.append(ScheduledKeyAction(en, "up", deg, key_name, pitch, duration_s=span_dur))
         if en > total_s:
             total_s = en
 
@@ -243,6 +245,12 @@ class PlaybackEngine:
                 self._emit("error", message="Không tạo được chuỗi phím hợp lệ.")
                 return
 
+            # Pre-warm preview WAV cache before playback starts to eliminate synthesis jitter
+            if config.preview_only and self._preview is not None:
+                self._preview.warm_cache(
+                    [(a.midi_pitch, max(0.12, min(1.45, a.duration_s * 1.15))) for a in actions if a.kind == "down"]
+                )
+
             # Countdown (skipped in preview-only mode if user wants instant sound, else honor config)
             countdown_s = 0.0 if config.preview_only else max(0.0, float(config.countdown_s))
             if countdown_s > 0.0:
@@ -329,7 +337,10 @@ class PlaybackEngine:
                             if not config.preview_only:
                                 self._sender.key_down(action.key_name)
                             if config.preview_only and self._preview is not None:
-                                self._preview.play_pitch(action.midi_pitch, duration_s=0.30)
+                                self._preview.play_pitch(
+                                    action.midi_pitch,
+                                    duration_s=max(0.12, min(1.45, action.duration_s * 1.15)),
+                                )
                             active_notes[action.degree] = action.time_s
                             self._emit("note_on", degree=action.degree, key_name=action.key_name)
                         else:

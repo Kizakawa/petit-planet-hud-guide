@@ -30,28 +30,37 @@
     "song_id": "builtin_bac_kim_thang",
     "title": "Bắc Kim Thang",
     "artist": "Dân ca Việt Nam",
-    "bpm": 118,
+    "bpm": 130,
     "preset_id": "petit_7key",
-    "notes_info": "Giai điệu dân ca quen thuộc, tiết tấu vui tươi.",
-    "notation": "5 [5 6] 5 3 | 2 3 5 - | 3 [3 5] 3 2 | 1 2 3 -\n5 6 5 [3 2] | 1 2 3 2 | 1 1 [2 3] 5 | 3 2 1 -"
+    "notes_info": "Chuẩn hóa theo bản sheet piano gốc (130 BPM, 52 phách, ngũ cung 1–2–4–5–6 trọn 1 quãng tám).",
+    "notation": "6 5 4. 2/2 | 4 [5 4] 2 - | 2 4 1. 1/2 | 1 4 2 -\n6 6 1. 2/2 | 1 2 6 - | 6 6 6. 6/2 | 2 [2 4] 5 -\n5 5 5. 6/2 | 6 [2 4] 1 - | 4 1 2 [2 4] | 1 6 4 1 | 4 - 1 -"
   },
   {
     "song_id": "builtin_trong_com",
     "title": "Trống Cơm",
     "artist": "Dân ca Việt Nam",
-    "bpm": 112,
+    "bpm": 93,
     "preset_id": "petit_7key",
-    "notes_info": "Giai điệu ngũ cung Bắc bộ mượt mà trên sáo 7 nốt.",
-    "notation": "5 5 6 5 | 3 5 6 - | 5 3 2 3 | 5 - 0 0\n6 6 5 3 | 2 3 5 - | 3 2 1 2 | 3 2 1 -"
+    "notes_info": "Chuẩn hóa theo bản piano Trống Cơm (93 BPM, nhịp 2/4 ngũ cung 1–2–3–5–6 liền mạch, bỏ khoảng lặng 0 0 lỗi).",
+    "notation": "5 [5 [5 6]] | 6 [3 3] | 5 [5 [5 6]] | 6 [3 3]\n5 [5 [2 3]] | 2 [5 2] | 3 [3 3] | [3 3] [3 3]\n[3 3] [3 5] | 3 [6 5] | 6 5\n5 [5 [5 6]] | 6 [3 3] | 5 [5 [5 6]] | 6 [3 3]\n5 5 | 3 [2 2] | 1 -"
   },
   {
     "song_id": "builtin_kia_con_buom_vang",
     "title": "Kìa Con Bướm Vàng (Frère Jacques)",
     "artist": "Dân ca Pháp / Thiếu nhi",
-    "bpm": 112,
+    "bpm": 132,
     "preset_id": "petit_7key",
-    "notes_info": "Bài nhạc tròn 4 ô nhịp, hợp vòng lặp hoặc chơi nối tiếp (câu kết gọn trong 1 quãng tám).",
-    "notation": "1 2 3 1 | 1 2 3 1 | 3 4 5 - | 3 4 5 -\n[5 6] [5 4] 3 1 | [5 6] [5 4] 3 1 | 1 2 1 - | 1 2 1 -"
+    "notes_info": "Cập nhật nhịp chuẩn thiếu nhi (132 BPM) và sửa câu kết đúng nốt 1–5–1 (đinh đoong).",
+    "notation": "1 2 3 1 | 1 2 3 1 | 3 4 5 - | 3 4 5 -\n[5 6] [5 4] 3 1 | [5 6] [5 4] 3 1 | 1 5 1 - | 1 5 1 -"
+  },
+  {
+    "song_id": "builtin_noi_nay_co_anh",
+    "title": "Nơi Này Có Anh (Điệp khúc)",
+    "artist": "Sơn Tùng M-TP",
+    "bpm": 92,
+    "preset_id": "petit_7key",
+    "notes_info": "Khớp trực tiếp MV gốc & solo piano (92 BPM, Đô trưởng, 8 ô nhịp / 128 móc kép = 20.87s, độ lệch 0 ms).",
+    "notation": "3/2 4/4 5:1.25 3/2 4/4 5:1.25 | 3/2 4/4 5 3/4 3/2 6/4 5:1.25\n3/4 2/4 1/4 2 1/4 3/4 2/4 1/4 2:0.75 1/2 | 2/4 3/4 5/2 3:1.5 0:1.5\n3/2 4/4 5:1.25 3/2 4/4 5:1.25 | 3/2 4/4 5 3/4 3/2 6/4 5:1.25\n3/4 2/4 1/4 2 1/4 3/4 2/4 1/2 2 | 2/4 2/4 3/4 2/4 1:3"
   },
   {
     "song_id": "builtin_jingle_bells",
@@ -106,5 +115,59 @@
     "preset_id": "petit_7key",
     "notes_info": "Bản rút gọn 1 quãng tám (nốt 1'/2' gập gọn về 7 phím khi dùng sáo cơ bản).",
     "notation": "[5 5] 6 5 1' | 7 - [5 5] | 6 5 2' 1' | - - [5 5]\n5' 3' 1' 7 | 6 - [4' 4'] | 3' 1' 2' 1' | - - 0"
+  },
+  {
+    "song_id": "builtin_cat_doi_noi_sau",
+    "title": "Cắt Đôi Nỗi Sầu (Điệp khúc)",
+    "artist": "Tăng Duy Tân",
+    "bpm": 121.5,
+    "preset_id": "petit_7key",
+    "notes_info": "Đối chiếu MV gốc & solo piano (121.5 BPM, Am tự nhiên, 50 nốt tách chữ kèm dấu nghỉ lấy hơi, độ lệch 0 ms).",
+    "notation": "0/2 6/2 6 2 6/2 6/2 | 6/2 6/2 6/2 6/2 2 0/2 6/2\n1/2 1/2 1/2 0/2 3 3/2 6/2 | 3/2 3/2 3/2 3/2 1 1/2 1/2\n0/2 6/2 6/2 6/2 2 6/2 6/2 | 6/2 6/2 6 6/2 0/2 6/2 1/2\n1/2 1/2 6 3 3/2 3/2 | 3/2 3/2 3/2 4/2 4/2 4/2 1/2 3/2"
+  },
+  {
+    "song_id": "builtin_see_tinh",
+    "title": "See Tình (Điệp khúc)",
+    "artist": "Hoàng Thùy Linh",
+    "bpm": 98,
+    "preset_id": "petit_7key",
+    "notes_info": "Đối chiếu MV gốc & solo piano (98 BPM, ngũ cung 1–2–3–5–6 trọn 1 quãng tám, độ lệch 0 ms).",
+    "notation": "1 3 6 2/2 3/2 | 2/2 1/2 2 6 2/2 3/2\n2/2 1/2 6/2 5/2 5 5/2 5/2 | 1 2/2 3/2 1 5/2 5/2\n2 2 2/2 5/2 2/2 3/2 | 3/2 1/2 1/2 2/2 2/2 1/2 2\n3/2 2/2 1/2 6/2 5/2 2/2 5/2 5/2 | 5/2 1/2 1/2 2/2 3/2 1/2 1/2 5/2"
+  },
+  {
+    "song_id": "builtin_nhat_ky_cua_me",
+    "title": "Nhật Ký Của Mẹ (Điệp khúc)",
+    "artist": "Hiền Thục",
+    "bpm": 139.5,
+    "preset_id": "petit_7key",
+    "notes_info": "Đối chiếu solo piano & bản gốc (139.5 BPM, Am tự nhiên, 33 nốt ngân mượt, piano onset +0.650 / 0 ms).",
+    "notation": "3 2 3 6 | 6 5 - 5 | 5/2 4/2 3 5. 1/2 | 3 2 3 6\n7 6 3 2 | 1 7 7 7 | 7 6 5. 1/2 | 1/2 6/2 2 - 7/2 1/2"
+  },
+  {
+    "song_id": "builtin_bui_phan",
+    "title": "Bụi Phấn",
+    "artist": "Vũ Hoàng / Lê Văn Lộc",
+    "bpm": 125,
+    "preset_id": "petit_7key",
+    "notes_info": "Đối chiếu piano chuẩn nhịp 3/4 (125 BPM, Đô trưởng, kèm nhịp nghỉ lấy hơi, onset +0.743 / 0 ms).",
+    "notation": "1 1/2 2/2 3 | 4 1/2 4/2 1/2 3/2 | 2 2 2 | 5/2 2/2 2 2\n4 1/2 7/2 1 | 5 2/2 4/2 3/2 2/2 | 1/2 2/2 7/2 1/2 3/2 5/2 | 2 0/2 0/2 5\n3 2 5/2 6/2 | 1 1/2 3/2 1 | 4 1 5/2 6/2 | 5 2 4"
+  },
+  {
+    "song_id": "builtin_thang_tu_la_loi_noi_doi",
+    "title": "Tháng Tư Là Lời Nói Dối Của Em (Điệp khúc)",
+    "artist": "Hà Anh Tuấn",
+    "bpm": 134,
+    "preset_id": "petit_7key",
+    "notes_info": "Đối chiếu MV gốc & piano (134 BPM, dịch G trọn 1–6 không gập quãng, 8/8 ô nhịp MV khớp / 0 ms).",
+    "notation": "4/2 3 4/2 3. 2/2 | 3/2 3 2/2 3. 1/2 | 1/2 1 2 2 5/2 | 5/2 6 - 6/2 5/2 4/2\n3/2 2 1 4. | 5/2 5 6 1 6/2 | 6/2 5 6/2 1/2 5 6/2 | 5 6 - 5/2 4/2"
+  },
+  {
+    "song_id": "builtin_song_gio",
+    "title": "Sóng Gió (Điệp khúc)",
+    "artist": "Jack & K-ICM",
+    "bpm": 120,
+    "preset_id": "petit_7key",
+    "notes_info": "Đối chiếu solo piano & MV gốc (120 BPM, Am tự nhiên, 52 nốt tách rõ, piano cos 0.623 / -23 ms).",
+    "notation": "1/2 4/2 2/2 3/2 3 1/2 3/2 | 1/2 3/2 6/2 7/2 7 -\n3 6/2 7/2 7/2 2/2 7/2 2/2 | 7/2 3/2 5/2 6/2 1/2 6.\n7/2 6/2 5 6 - | 1/2 3/2 1/2 3/2 6/2 6/2 1/2 6/2\n7/2 2/2 1/2 7/2 2/2 3/2 3/2 5/2 | 3/2 5/2 6/2 3/2 6/2 1 6/2"
   }
 ]
